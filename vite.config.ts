@@ -11,7 +11,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 function codeBlock(code: string, lang: string | null | undefined): string {
 	const cls = lang ? ` class="language-${lang}"` : '';
 	const html = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-	return `<pre${cls} tabindex="0"><code${cls}>{@html ${JSON.stringify(html)}}</code></pre>`;
+	// The tabindex is deliberate (see above), so Svelte's a11y warning about it is silenced.
+	const ignore = '<!-- svelte-ignore a11y_no_noninteractive_tabindex -->';
+	return `${ignore}<pre${cls} tabindex="0"><code${cls}>{@html ${JSON.stringify(html)}}</code></pre>`;
 }
 
 // Cross-origin isolation, so input() can ask while a program runs (SharedArrayBuffer). GitHub Pages

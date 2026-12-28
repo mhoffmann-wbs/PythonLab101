@@ -8,7 +8,12 @@ import { hasVenvPython } from './testing.ts';
 // All Python in the app follows PEP 8 (pycodestyle in .venv): every snippet a module shows
 // (examples.ts, traces.ts) and the app's own .py files. A snippet that has to break a rule on
 // purpose goes in ALLOWED with the reason.
-const ALLOWED: Record<string, string> = {};
+const ALLOWED: Record<string, string> = {
+	'start/reading-error-messages/syntax': 'a deliberate SyntaxError (`3 +)`) the text explains',
+	'values/literals-and-types/quotes': "a deliberate SyntaxError (`'It's'`) the text explains",
+	'decisions/if-else/noIndent': 'a deliberate IndentationError the text explains',
+	'decisions/if-else/noColon': 'a deliberate SyntaxError (missing colon) the text explains'
+};
 
 const snippetFiles = import.meta.glob<Record<string, unknown>>(
 	'../modules/*/*/{examples,traces}.ts',
