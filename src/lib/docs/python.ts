@@ -84,6 +84,19 @@ export const pythonDocs = {
 		'api'
 	],
 	AttributeError: ['library/exceptions.html#AttributeError', 'AttributeError', 'api'],
+	ZeroDivisionError: ['library/exceptions.html#ZeroDivisionError', 'ZeroDivisionError', 'api'],
+	NameError: ['library/exceptions.html#NameError', 'NameError', 'api'],
+	AssertionError: ['library/exceptions.html#AssertionError', 'AssertionError', 'api'],
+	LookupError: ['library/exceptions.html#LookupError', 'LookupError', 'api'],
+	ArithmeticError: ['library/exceptions.html#ArithmeticError', 'ArithmeticError', 'api'],
+	Exception: ['library/exceptions.html#Exception', 'Exception', 'api'],
+	BaseException: ['library/exceptions.html#BaseException', 'BaseException', 'api'],
+	'exceptions:hierarchy': [
+		'library/exceptions.html#exception-hierarchy',
+		'Exception hierarchy',
+		'guide'
+	],
+	isinstance: ['library/functions.html#isinstance', 'isinstance()', 'api'],
 	'math.sqrt': ['library/math.html#math.sqrt', 'math.sqrt()', 'api'],
 	'math.isclose': ['library/math.html#math.isclose', 'math.isclose()', 'api'],
 	'random.seed': ['library/random.html#random.seed', 'random.seed()', 'api'],
@@ -215,6 +228,11 @@ export const pythonDocs = {
 	],
 	'tutorial:syntax-errors': ['tutorial/errors.html#syntax-errors', 'Syntax errors', 'guide'],
 	'tutorial:exceptions': ['tutorial/errors.html#exceptions', 'Exceptions', 'guide'],
+	'tutorial:handling-exceptions': [
+		'tutorial/errors.html#handling-exceptions',
+		'Handling exceptions',
+		'guide'
+	],
 	'tutorial:if': ['tutorial/controlflow.html#if-statements', 'if statements', 'guide'],
 	'tutorial:for': ['tutorial/controlflow.html#for-statements', 'for statements', 'guide'],
 	'tutorial:range': [
@@ -357,6 +375,16 @@ export const pythonDocs = {
 	'reference:subscriptions': ['reference/expressions.html#subscriptions', 'Subscriptions', 'guide'],
 	'reference:slicings': ['reference/expressions.html#slicings', 'Slicings', 'guide'],
 	'reference:del': ['reference/simple_stmts.html#the-del-statement', 'The del statement', 'guide'],
+	'reference:try': [
+		'reference/compound_stmts.html#the-try-statement',
+		'The try statement',
+		'guide'
+	],
+	'reference:assert': [
+		'reference/simple_stmts.html#the-assert-statement',
+		'The assert statement',
+		'guide'
+	],
 	'reference:import': [
 		'reference/simple_stmts.html#the-import-statement',
 		'The import statement',
@@ -428,6 +456,8 @@ export const pythonDocs = {
 	'glossary:hashable': ['glossary.html#term-hashable', 'hashable', 'guide'],
 	'glossary:dictionary': ['glossary.html#term-dictionary', 'dictionary', 'guide'],
 	'glossary:module': ['glossary.html#term-module', 'module', 'guide'],
+	'glossary:eafp': ['glossary.html#term-EAFP', 'EAFP', 'guide'],
+	'glossary:lbyl': ['glossary.html#term-LBYL', 'LBYL', 'guide'],
 	'glossary:f-string': ['glossary.html#term-f-string', 'f-string', 'guide'],
 	'glossary:namespace': ['glossary.html#term-namespace', 'namespace', 'guide'],
 	'glossary:sequence': ['glossary.html#term-sequence', 'sequence', 'guide'],

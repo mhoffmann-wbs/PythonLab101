@@ -1,0 +1,754 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"lookups": {
+			"spec": "a9131062010a3b42",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "KeyError: 'coffee'",
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "error",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "KeyError",
+							"kind": "object",
+							"repr": "KeyError('coffee')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "caught KeyError\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "IndexError: list index out of range",
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "error",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "IndexError",
+							"kind": "object",
+							"repr": "IndexError('list index out of range')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "2.5",
+										"type": "float"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "caught IndexError\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

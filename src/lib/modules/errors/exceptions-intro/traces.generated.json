@@ -1,0 +1,815 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"average": {
+			"spec": "0e34077e179623b3",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 13,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "report",
+							"line": 7,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "report",
+							"line": 8,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "Scores: []\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "report",
+							"line": 8,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "average",
+							"line": 2,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "report",
+							"line": 8,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "average",
+							"line": 3,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "report",
+							"line": 8,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "average",
+							"line": 3,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "ZeroDivisionError: division by zero",
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "report",
+							"line": 8,
+							"vars": [
+								{
+									"name": "values",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "ZeroDivisionError: division by zero",
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 13,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "ZeroDivisionError: division by zero",
+					"retval": null
+				},
+				{
+					"event": "error",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "average",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "report",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "scores",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "average",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "report",
+							"params": "(values)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "ZeroDivisionError: division by zero",
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": {
+				"type": "ZeroDivisionError",
+				"message": "division by zero",
+				"line": 3,
+				"traceback": "Traceback (most recent call last):\n  File \"main.py\", line 13, in <module>\n    report(scores)\n    ~~~~~~^^^^^^^^\n  File \"main.py\", line 8, in report\n    print(\"Average:\", average(values))\n                      ~~~~~~~^^^^^^^^\n  File \"main.py\", line 3, in average\n    return total / len(values)\n           ~~~~~~^~~~~~~~~~~~~\nZeroDivisionError: division by zero\n"
+			}
+		}
+	}
+}

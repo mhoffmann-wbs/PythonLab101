@@ -69,7 +69,7 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
    (M: list of dicts, a JSON-like shape, the bridge to pandas)
 7. **`functions`**: ✅ why-functions (C), ✅ def-and-return (M), ✅ parameters-and-arguments (M: the mutable
    default), ✅ args-kwargs, ✅ scope (M), ✅ recursion (M)
-8. **`errors`**: exceptions-intro (C), try-except, exception-hierarchy, defensive-input (C, `assert`)
+8. **`errors`**: ✅ exceptions-intro (C), ✅ try-except, ✅ exception-hierarchy, ✅ defensive-input (C, `assert`)
 9. **`stdlib`**: ✅ import-and-namespaces (M), ✅ math, ✅ random, ✅ datetime, ✅ collections-module
 10. **`files-data`**: text-files, csv, json, pathlib, re
 11. **`objects`**: objects-and-methods (M), classes-init (M), class-vs-instance-vars (M), inheritance-isinstance (M),
@@ -165,6 +165,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         `formatting` on. `modules/predict.test.ts` checks every Predict answer against CPython
   - [x] Chapter 4 missions (3 `io`: initials, receipt line, yes or no) and 3 glossary terms; index, slice and
         method now also point to chapter 4 (2026-12-28)
+  - [x] Chapter 8 modules (2026-12-28): 4 modules, EN/DE; no `raise`, `else`/`finally` or imports (chapters 13, 9)
 
 ### Phase 4 – Files & standard library
 
@@ -260,3 +261,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - `text/formatting`: `:+d` and `:e`; `!r`; a fill character (`{'Ada':*^9}`); triple-quoted f-strings.
 - `text/text-checks`: a PIN check with `len()` and `isdigit()`; `"²".isdigit()` vs. `isdecimal()`; letter positions
   (a=1); decoding a Caesar shift.
+- `errors/exceptions-intro`: a `KeyError` in a nested function; a "which function raised it?" Predict on a traceback.
+- `errors/try-except`: `try` around a dict lookup (`KeyError`) vs. `get`; a `try` inside a function.
+- `errors/exception-hierarchy`: `except (KeyError, IndexError):`; the full tree via `__mro__` (after chapter 11).
+- `errors/defensive-input`: a menu loop; "at most 3 tries" with `for` … `else`; validating a dict record into a list of
+  problems; `assert` on a function's result.
