@@ -150,9 +150,9 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - [x] Sandbox: step-through, `input()`, files, history in localStorage (2026-12-28): `lib/sandbox/store.ts`
       (history, files, name rules; unit-tested); files a run writes come back into the list
 
-### Phase 3 – Pandas-ready core
+### Phase 3 – Pandas-ready core ✅ (2026-12-28)
 
-- [ ] Chapters 5, 6 and 9, then 4 and 8 (+ missions)
+- [x] Chapters 5, 6 and 9, then 4 and 8 (+ missions) (2026-12-28)
   - [x] Chapter 5 modules (2026-12-28): 5 modules, EN/DE, claims pinned. Chapter 5 comes before functions
         (chapter 7) in reading order, so its code uses no `def`
   - [x] Chapter 5 missions (3 `io`: top three, undo list, above average) and 10 glossary terms (2026-12-28)
@@ -166,6 +166,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 4 missions (3 `io`: initials, receipt line, yes or no) and 3 glossary terms; index, slice and
         method now also point to chapter 4 (2026-12-28)
   - [x] Chapter 8 modules (2026-12-28): 4 modules, EN/DE; no `raise`, `else`/`finally` or imports (chapters 13, 9)
+  - [x] Chapter 8 missions (2 `function`: safe divide, parse age; 1 `io`: ask until valid) and 5 glossary terms
+        (2026-12-28)
 
 ### Phase 4 – Files & standard library
 

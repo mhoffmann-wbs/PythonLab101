@@ -218,7 +218,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'An error while the program runs, such as NameError or ZeroDivisionError. The lines before it have already run and printed.',
 			de: 'Ein Fehler, während das Programm läuft, etwa NameError oder ZeroDivisionError. Die Zeilen davor sind schon gelaufen und haben ausgegeben.'
 		},
-		modules: ['start/reading-error-messages'],
+		modules: ['start/reading-error-messages', 'errors/exceptions-intro'],
 		docs: ['tutorial:exceptions', 'exceptions'],
 		see: ['traceback', 'syntax-error']
 	},
@@ -867,6 +867,61 @@ export const terms: GlossaryTerm[] = [
 		},
 		modules: ['functions/recursion'],
 		see: ['frame', 'recursion']
+	},
+	{
+		id: 'exception-propagation',
+		term: { en: 'exception and the call stack', de: 'Exception und der Aufrufstapel' },
+		definition: {
+			en: 'An exception ends the function where it is raised and passes to its caller, then to that caller, until something handles it or it reaches the top and the program stops with a traceback.',
+			de: 'Eine Exception beendet die Funktion, in der sie ausgelöst wird, und geht an deren Aufrufer, dann an dessen Aufrufer, bis etwas sie behandelt oder sie oben ankommt und das Programm mit einem Traceback stoppt.'
+		},
+		modules: ['errors/exceptions-intro'],
+		docs: ['tutorial:exceptions'],
+		see: ['runtime-error', 'call-stack', 'try-except']
+	},
+	{
+		id: 'try-except',
+		term: { en: 'try and except', de: 'try und except' },
+		definition: {
+			en: 'try: runs a block; if it raises the exception named after except, the rest of the block is skipped, the except block runs and the program goes on. Other kinds still stop the program.',
+			de: 'try: führt einen Block aus; löst er die nach except genannte Exception aus, wird der Rest des Blocks übersprungen, der except-Block läuft und das Programm geht weiter. Andere Arten halten das Programm weiterhin an.'
+		},
+		modules: ['errors/try-except', 'errors/defensive-input'],
+		docs: ['tutorial:handling-exceptions', 'reference:try'],
+		see: ['exception-hierarchy', 'eafp-lbyl']
+	},
+	{
+		id: 'exception-hierarchy',
+		term: { en: 'exception hierarchy', de: 'Hierarchie der Exceptions' },
+		definition: {
+			en: 'Exception types form a tree: KeyError and IndexError are kinds of LookupError, nearly all are kinds of Exception. except LookupError catches both, and the first matching except clause wins.',
+			de: 'Exception-Typen bilden einen Baum: KeyError und IndexError sind Arten von LookupError, fast alle sind Arten von Exception. except LookupError fängt beide, und die erste passende except-Klausel gewinnt.'
+		},
+		modules: ['errors/exception-hierarchy'],
+		docs: ['exceptions:hierarchy'],
+		see: ['try-except']
+	},
+	{
+		id: 'eafp-lbyl',
+		term: { en: 'EAFP and LBYL', de: 'EAFP und LBYL' },
+		definition: {
+			en: 'Two styles: look before you leap (check first, e.g. isdigit() before int()) or ask forgiveness (just try int() and catch the ValueError). Python code often prefers the second.',
+			de: 'Zwei Stile: erst schauen, dann springen (zuerst prüfen, etwa isdigit() vor int()) oder um Verzeihung bitten (int() einfach versuchen und den ValueError abfangen). Python-Code bevorzugt oft den zweiten.'
+		},
+		modules: ['errors/try-except', 'errors/defensive-input'],
+		docs: ['glossary:eafp', 'glossary:lbyl'],
+		see: ['try-except']
+	},
+	{
+		id: 'assert',
+		term: { en: 'assert', de: 'assert' },
+		definition: {
+			en: 'assert condition, "message" stops the program with an AssertionError when the condition is false. It checks your own assumptions, not input: python -O skips every assert.',
+			de: 'assert condition, "message" stoppt das Programm mit einem AssertionError, wenn die Bedingung falsch ist. Es prüft deine eigenen Annahmen, keine Eingaben: python -O überspringt jedes assert.'
+		},
+		modules: ['errors/defensive-input'],
+		docs: ['reference:assert', 'AssertionError'],
+		see: ['try-except']
 	},
 	{
 		id: 'module',

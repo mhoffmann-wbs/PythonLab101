@@ -185,6 +185,30 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		expect(py('s = "abc"\nt = s.upper()\nprint(s, t, "abc"[0], "abc"[1:])')).toBe('abc ABC a bc');
 	});
 
+	it('exceptions: travel up, try/except, the tree, assert', () => {
+		const last = (code: string) => runFailing(code).stderr.trimEnd().split('\n').at(-1);
+		expect(last('def f():\n    return 1 / 0\n\n\ndef g():\n    return f()\n\n\ng()')).toBe(
+			'ZeroDivisionError: division by zero'
+		);
+		expect(
+			py(
+				'try:\n    int("x")\n    print("no")\nexcept ValueError:\n    print("caught")\nprint("on")'
+			)
+		).toBe('caught\non');
+		expect(
+			py(
+				'print(issubclass(KeyError, LookupError), issubclass(IndexError, LookupError), issubclass(ZeroDivisionError, Exception), issubclass(KeyboardInterrupt, Exception))'
+			)
+		).toBe('True True True False');
+		expect(
+			py(
+				'try:\n    {}["a"]\nexcept LookupError:\n    print("lookup")\nexcept KeyError:\n    print("key")'
+			)
+		).toBe('lookup');
+		expect(py('print("42".isdigit(), "-3".isdigit(), int("-3"))')).toBe('True False -3');
+		expect(last('assert 1 > 2, "no"')).toBe('AssertionError: no');
+	});
+
 	it('input(): returns a string, even for digits', () => {
 		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
 			'? str\n'
