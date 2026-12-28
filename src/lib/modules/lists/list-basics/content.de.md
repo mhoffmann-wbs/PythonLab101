@@ -25,13 +25,13 @@ auf die Liste, und die Liste hält die Elemente. Drücke → oder **Abspielen**.
 
 Achte auf diese Schritte:
 
-- Nach der ersten Zeile zeigt `shopping` auf **ein** Listenobjekt, das die vier Elemente hält. Sie
-  werden ab **0** gezählt, nicht ab 1: Die Nummer eines Elements heißt **Index**. `milk` hat Index 0,
+- Nach der ersten Zeile zeigt `shopping` auf **ein** Listenobjekt, das die vier Elemente hält. Wie die
+  Zeichen eines Strings werden sie ab 0 gezählt: Die Nummer eines Elements ist sein Index. `milk` hat Index 0,
   `eggs` 1, `bread` 2 und `tea` 3.
-- `shopping[0]` ist das Element mit Index 0, `'milk'`, und `first` zeigt darauf. Ein **negativer
-  Index** zählt vom Ende: `shopping[-1]` ist das letzte Element, `'tea'`, und `shopping[-2]` das
+- `shopping[0]` ist das Element mit Index 0, `'milk'`, und `first` zeigt darauf. Ein negativer
+  Index zählt wie bei einem String vom Ende: `shopping[-1]` ist das letzte Element, `'tea'`, und `shopping[-2]` das
   davor.
-- `shopping[1:3]` ist ein **Slice** (eine Scheibe): ein Stück der Liste von Index 1 bis **ausschließlich**
+- `shopping[1:3]` ist wie bei einem String ein Slice: ein Stück der Liste von Index 1 bis **ausschließlich**
   Index 3. Es erzeugt eine **neue Liste** mit den Elementen `'eggs'` und `'bread'`. Das zweite
   Listenobjekt erscheint neben dem ersten, und `middle` zeigt darauf. Die ursprüngliche Liste bleibt
   unverändert.
@@ -56,7 +56,7 @@ Die Ausgabe, Zeile für Zeile:
 - Die `for`-Schleife nimmt die Elemente nacheinander, so wie sie die Zahlen von `range()` nahm. Sie
   gibt `Buy milk`, `Buy eggs`, `Buy bread` und `Buy tea` aus.
 
-Indizieren und Slicen beschreiben <DocLink doc="reference:subscriptions" /> und <DocLink doc="reference:slicings" />. Texte funktionieren genauso: `"milk"[0]` ist `'m'`. Listen,
+Indizieren und Slicen beschreiben <DocLink doc="reference:subscriptions" /> und <DocLink doc="reference:slicings" />. Bei Listen funktionieren sie genauso wie bei Strings, wo `"milk"[0]` gleich `'m'` ist. Listen,
 Texte und `range()` sind alle <DocLink doc="glossary:sequence" label="Sequenzen" />: Dinge mit
 Elementen in einer Reihenfolge.
 

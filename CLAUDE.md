@@ -75,6 +75,9 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   expressions, so code inside content goes in JS strings (`String.raw` in `examples.ts`) passed as props. A source
   line that **starts** with a component (`<DocLink …`, also after indentation or a list marker) ends the paragraph,
   so put at least one word before it on the line (`registry.test.ts` checks `<DocLink`).
+- Prettier (run by `npm run format`) collapses runs of spaces in a component's JS string props in markdown, e.g.
+  `<Predict output={'   12'} />`: write such spaces as `\x20`. `modules/predict.test.ts` runs every `<Predict>` and
+  checks its `output` against CPython.
 - Keep `package-lock.json` in step with the siblings' versions; a fresh lock pulls a newer Svelte that deprecates
   `class:` and `{@const}`, which the shared components use.
 

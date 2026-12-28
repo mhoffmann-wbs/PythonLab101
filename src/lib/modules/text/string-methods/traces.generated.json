@@ -1,0 +1,292 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"clean": {
+			"spec": "20be82e523828428",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "raw",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  Yes '"
+						}
+					],
+					"out": "Continue?   Yes \n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "raw",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shout",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  Yes '"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  YES '"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "raw",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shout",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  Yes '"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  YES '"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "raw",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shout",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  Yes '"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  YES '"
+						}
+					],
+					"out": "'  Yes '\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "raw",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shout",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "clean",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  Yes '"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  YES '"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'yes'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "raw",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shout",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "clean",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  Yes '"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'  YES '"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'yes'"
+						}
+					],
+					"out": "'yes'\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

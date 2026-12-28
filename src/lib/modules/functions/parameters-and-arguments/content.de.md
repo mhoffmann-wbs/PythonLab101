@@ -34,8 +34,8 @@ und <DocLink doc="tutorial:keyword-args" />.
 <Predict code={examples.predict} output={"['x']\n['x', 'y']\n"}>
 
 `add` hängt ein Element an die Liste `items` an und gibt sie zurück. Der zweite Parameter hat eine
-leere Liste als Standardwert. Eine **Liste** hält mehrere Werte der Reihe nach; `append` hängt einen
-ans Ende an. Die beiden Aufrufe unten geben jeweils nur ein Element an. Was geben die beiden Zeilen
+leere Liste als Standardwert. Wie im Kapitel über Listen ändert `append` die Liste an Ort
+und Stelle. Die beiden Aufrufe unten geben jeweils nur ein Element an. Was geben die beiden Zeilen
 aus?
 
 </Predict>

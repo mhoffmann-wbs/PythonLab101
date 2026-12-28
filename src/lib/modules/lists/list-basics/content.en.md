@@ -25,12 +25,12 @@ list, and the list holds the items. Press → or **Play**.
 
 Watch these steps:
 
-- After the first line, `shopping` points to **one** list object that holds the four items. They
-  are numbered from **0**, not from 1: the number of an item is its **index**. `milk` has index 0,
+- After the first line, `shopping` points to **one** list object that holds the four items. As with
+  the characters of a string, they are numbered from 0: the number of an item is its index. `milk` has index 0,
   `eggs` 1, `bread` 2 and `tea` 3.
-- `shopping[0]` is the item at index 0, `'milk'`, and `first` points to it. A **negative index**
-  counts from the end: `shopping[-1]` is the last item, `'tea'`, and `shopping[-2]` the one before.
-- `shopping[1:3]` is a **slice**: a piece of the list from index 1 up to, but **not including**,
+- `shopping[0]` is the item at index 0, `'milk'`, and `first` points to it. A negative index
+  counts from the end, as in a string: `shopping[-1]` is the last item, `'tea'`, and `shopping[-2]` the one before.
+- `shopping[1:3]` is a slice, as in a string: a piece of the list from index 1 up to, but **not including**,
   index 3. It makes a **new list** with the items `'eggs'` and `'bread'`. The second list object
   appears next to the first, and `middle` points to it. The original list stays as it was.
 - `len(shopping)` counts the items: `count` is `4`. The built-in function <DocLink doc="len" /> works
@@ -53,7 +53,7 @@ The output, line by line:
 - The `for` loop takes the items one by one, as it took the numbers of `range()`. It prints
   `Buy milk`, `Buy eggs`, `Buy bread` and `Buy tea`.
 
-Indexing and slicing are described in <DocLink doc="reference:subscriptions" /> and <DocLink doc="reference:slicings" />. Texts work the same way: `"milk"[0]` is `'m'`. Lists, texts
+Indexing and slicing are described in <DocLink doc="reference:subscriptions" /> and <DocLink doc="reference:slicings" />. They work on lists the same way as on strings, where `"milk"[0]` is `'m'`. Lists, texts
 and `range()` are all <DocLink doc="glossary:sequence" label="sequences" />: things with items in order.
 
 <Predict code={examples.predict} output={"['b', 'c', 'd']\nd\n"}>

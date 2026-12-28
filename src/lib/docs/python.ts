@@ -46,6 +46,26 @@ export const pythonDocs = {
 	IndexError: ['library/exceptions.html#IndexError', 'IndexError', 'api'],
 	ValueError: ['library/exceptions.html#ValueError', 'ValueError', 'api'],
 	'lib:copy': ['library/copy.html', 'copy', 'api'],
+	ord: ['library/functions.html#ord', 'ord()', 'api'],
+	chr: ['library/functions.html#chr', 'chr()', 'api'],
+	repr: ['library/functions.html#repr', 'repr()', 'api'],
+	format: ['library/functions.html#format', 'format()', 'api'],
+	'str.upper': ['library/stdtypes.html#str.upper', 'str.upper()', 'api'],
+	'str.lower': ['library/stdtypes.html#str.lower', 'str.lower()', 'api'],
+	'str.strip': ['library/stdtypes.html#str.strip', 'str.strip()', 'api'],
+	'str.replace': ['library/stdtypes.html#str.replace', 'str.replace()', 'api'],
+	'str.find': ['library/stdtypes.html#str.find', 'str.find()', 'api'],
+	'str.count': ['library/stdtypes.html#str.count', 'str.count()', 'api'],
+	'str.split': ['library/stdtypes.html#str.split', 'str.split()', 'api'],
+	'str.join': ['library/stdtypes.html#str.join', 'str.join()', 'api'],
+	'str.startswith': ['library/stdtypes.html#str.startswith', 'str.startswith()', 'api'],
+	'str.isdigit': ['library/stdtypes.html#str.isdigit', 'str.isdigit()', 'api'],
+	'str.isalpha': ['library/stdtypes.html#str.isalpha', 'str.isalpha()', 'api'],
+	'lib:format-spec': [
+		'library/string.html#format-specification-mini-language',
+		'Format specification mini-language',
+		'guide'
+	],
 	tuple: ['library/stdtypes.html#tuple', 'tuple()', 'api'],
 	set: ['library/stdtypes.html#set', 'set()', 'api'],
 	dict: ['library/stdtypes.html#dict', 'dict()', 'api'],
@@ -121,6 +141,8 @@ export const pythonDocs = {
 		'guide'
 	],
 	'types:list': ['library/stdtypes.html#lists', 'Lists', 'guide'],
+	'types:str-methods': ['library/stdtypes.html#string-methods', 'String methods', 'guide'],
+	'howto:unicode': ['howto/unicode.html', 'Unicode HOWTO', 'guide'],
 	'types:tuple': ['library/stdtypes.html#tuples', 'Tuples', 'guide'],
 	'types:set': ['library/stdtypes.html#set-types-set-frozenset', 'Set types', 'guide'],
 	'types:dict': ['library/stdtypes.html#typesmapping', 'Mapping types (dict)', 'guide'],
@@ -132,6 +154,16 @@ export const pythonDocs = {
 	'howto:sorting': ['howto/sorting.html', 'Sorting techniques', 'guide'],
 	// Tutorial
 	'tutorial:lists': ['tutorial/introduction.html#lists', 'Lists', 'guide'],
+	'tutorial:f-strings': [
+		'tutorial/inputoutput.html#formatted-string-literals',
+		'Formatted string literals',
+		'guide'
+	],
+	'tutorial:output': [
+		'tutorial/inputoutput.html#fancier-output-formatting',
+		'Fancier output formatting',
+		'guide'
+	],
 	'tutorial:more-on-lists': [
 		'tutorial/datastructures.html#more-on-lists',
 		'More on lists',
@@ -264,6 +296,7 @@ export const pythonDocs = {
 		'String literals',
 		'guide'
 	],
+	'reference:f-strings': ['reference/lexical_analysis.html#f-strings', 'f-strings', 'guide'],
 	'reference:numeric-literals': [
 		'reference/lexical_analysis.html#numeric-literals',
 		'Numeric literals',
@@ -395,6 +428,7 @@ export const pythonDocs = {
 	'glossary:hashable': ['glossary.html#term-hashable', 'hashable', 'guide'],
 	'glossary:dictionary': ['glossary.html#term-dictionary', 'dictionary', 'guide'],
 	'glossary:module': ['glossary.html#term-module', 'module', 'guide'],
+	'glossary:f-string': ['glossary.html#term-f-string', 'f-string', 'guide'],
 	'glossary:namespace': ['glossary.html#term-namespace', 'namespace', 'guide'],
 	'glossary:sequence': ['glossary.html#term-sequence', 'sequence', 'guide'],
 	'glossary:list-comprehension': [

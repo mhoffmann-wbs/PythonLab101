@@ -144,6 +144,8 @@ code {
    so a component's own code style (e.g. a statement list) still wins. */
 :where(:not(pre)) > code {
 	padding: 0.08em 0.35em;
+	/* Keep runs of spaces, as in '  hello ' (Python output), but still wrap at spaces. */
+	white-space: break-spaces;
 	border-radius: 4px;
 	background: color-mix(in srgb, var(--accent) 11%, var(--surface-2));
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);

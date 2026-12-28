@@ -1,0 +1,574 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"greeting": {
+			"spec": "de7ec9d40927a183",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'Jello'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'Jello'"
+						}
+					],
+					"out": "Jello hello\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'Jello'"
+						},
+						{
+							"id": 4,
+							"type": "str",
+							"kind": "value",
+							"repr": "'o'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "size",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'Jello'"
+						},
+						{
+							"id": 4,
+							"type": "str",
+							"kind": "value",
+							"repr": "'o'"
+						},
+						{
+							"id": 5,
+							"type": "int",
+							"kind": "value",
+							"repr": "5"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "size",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "ends",
+									"value": {
+										"ref": 6
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'Jello'"
+						},
+						{
+							"id": 4,
+							"type": "str",
+							"kind": "value",
+							"repr": "'o'"
+						},
+						{
+							"id": 5,
+							"type": "int",
+							"kind": "value",
+							"repr": "5"
+						},
+						{
+							"id": 6,
+							"type": "str",
+							"kind": "value",
+							"repr": "'ho'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "greeting",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "old",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "size",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "ends",
+									"value": {
+										"ref": 6
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'hello'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'h'"
+						},
+						{
+							"id": 3,
+							"type": "str",
+							"kind": "value",
+							"repr": "'Jello'"
+						},
+						{
+							"id": 4,
+							"type": "str",
+							"kind": "value",
+							"repr": "'o'"
+						},
+						{
+							"id": 5,
+							"type": "int",
+							"kind": "value",
+							"repr": "5"
+						},
+						{
+							"id": 6,
+							"type": "str",
+							"kind": "value",
+							"repr": "'ho'"
+						}
+					],
+					"out": "ho 5\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

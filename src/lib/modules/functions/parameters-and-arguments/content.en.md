@@ -32,7 +32,7 @@ in <DocLink doc="tutorial:default-args" /> and <DocLink doc="tutorial:keyword-ar
 <Predict code={examples.predict} output={"['x']\n['x', 'y']\n"}>
 
 `add` appends an item to the list `items` and returns it. The second parameter has a default, an
-empty list. A **list** holds several values in order; `append` adds one at the end. The two calls
+empty list. As in the chapter on lists, `append` changes the list in place. The two calls
 below each give only an item. What do the two lines print?
 
 </Predict>

@@ -61,7 +61,8 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
    ✅ debugging-by-hand (C)
 3. **`loops`**: ✅ while-loop (M), ✅ for-and-range (M), ✅ loop-patterns (C), ✅ break-continue-pass,
    ✅ loop-else
-4. **`text`**: string-basics (M), string-methods, formatting, text-checks (`is…()`, ordering, `ord`/`chr`, Unicode)
+4. **`text`**: ✅ string-basics (M), ✅ string-methods, ✅ formatting, ✅ text-checks (`is…()`, ordering, `ord`/`chr`,
+   Unicode)
 5. **`lists`**: ✅ list-basics, ✅ list-mutation (M: aliasing vs. copy), ✅ sort-and-search, ✅ nested-lists (M: the
    shared-row trap), ✅ list-comprehensions
 6. **`collections`** Tuples, sets & dicts: ✅ tuples, ✅ sets, ✅ dict-basics (M), ✅ dict-iteration, ✅ nested-data
@@ -160,6 +161,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 9 modules (2026-12-28): 5 modules, EN/DE, claims pinned; `random` claims only after `seed`, no
         claims about `today()`/`now()`
   - [x] Chapter 9 missions (3 `function`: circle area, due date, top word) and 7 glossary terms (2026-12-28)
+  - [x] Chapter 4 modules (2026-12-28): 4 modules, EN/DE; code uses no lists and no `def`; f-strings from
+        `formatting` on. `modules/predict.test.ts` checks every Predict answer against CPython
 
 ### Phase 4 – Files & standard library
 
@@ -231,7 +234,6 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   `end=""`; the same `row` appended in every round (the trap again).
 - `lists/list-comprehensions`: word lengths; a comprehension over `range`; `int(x) for x in text.split()`; with
   `sum`/`max`.
-- `functions/parameters-and-arguments`: introduces lists as if new; reword now that chapter 5 exists.
 - `collections/tuples`: a tuple holding a list; `for x, y in points`; `*rest`; tuple comparison; `+`, `count`,
   `index`; tuples as dict keys.
 - `collections/sets`: `<=`/`issubset`, `^`, `frozenset`, set comprehensions, `update`/`|=`; dedupe keeping order;
@@ -249,3 +251,10 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   sorting dates; `timedelta(hours=...)` and `total_seconds()`.
 - `stdlib/collections-module`: `Counter.update`/`subtract`/`total()`; `deque`; `defaultdict(int)`; namedtuple
   `_replace`/`_asdict`.
+- `text/string-basics`: a palindrome check with `[::-1]`; `for i in range(len(word))` with `word[i]`; finding the
+  first digit with a counter.
+- `text/string-methods`: `split()`/`join()` (after chapter 5); `replace` with a count; `find` with a start; `zfill`,
+  `center`, `ljust`.
+- `text/formatting`: `:+d` and `:e`; `!r`; a fill character (`{'Ada':*^9}`); triple-quoted f-strings.
+- `text/text-checks`: a PIN check with `len()` and `isdigit()`; `"²".isdigit()` vs. `isdecimal()`; letter positions
+  (a=1); decoding a Caesar shift.
