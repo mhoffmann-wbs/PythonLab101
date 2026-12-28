@@ -1,0 +1,594 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"playlist": {
+			"spec": "dbf535873ef59ee8",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['intro', 'song', 'outro']\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "saved",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "saved",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'opener'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "saved",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'opener'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['intro', 'song', 'outro']\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "saved",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'opener'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['opener', 'song', 'outro']\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "playlist",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "alias",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "saved",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'opener'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'intro'",
+									"type": "str"
+								},
+								{
+									"repr": "'song'",
+									"type": "str"
+								},
+								{
+									"repr": "'outro'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['opener', 'song', 'outro']\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

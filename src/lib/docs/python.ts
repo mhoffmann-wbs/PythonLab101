@@ -38,6 +38,14 @@ export const pythonDocs = {
 	None: ['library/constants.html#None', 'None', 'api'],
 	exceptions: ['library/exceptions.html', 'Built-in exceptions', 'guide'],
 	RecursionError: ['library/exceptions.html#RecursionError', 'RecursionError', 'api'],
+	list: ['library/stdtypes.html#list', 'list()', 'api'],
+	sorted: ['library/functions.html#sorted', 'sorted()', 'api'],
+	reversed: ['library/functions.html#reversed', 'reversed()', 'api'],
+	enumerate: ['library/functions.html#enumerate', 'enumerate()', 'api'],
+	zip: ['library/functions.html#zip', 'zip()', 'api'],
+	IndexError: ['library/exceptions.html#IndexError', 'IndexError', 'api'],
+	ValueError: ['library/exceptions.html#ValueError', 'ValueError', 'api'],
+	'lib:copy': ['library/copy.html', 'copy', 'api'],
 	// Built-in types
 	'types:numeric': [
 		'library/stdtypes.html#numeric-types-int-float-complex',
@@ -61,7 +69,41 @@ export const pythonDocs = {
 		'Text sequence type (str)',
 		'guide'
 	],
+	'types:sequence': [
+		'library/stdtypes.html#common-sequence-operations',
+		'Common sequence operations',
+		'guide'
+	],
+	'types:mutable-sequence': [
+		'library/stdtypes.html#mutable-sequence-types',
+		'Mutable sequence types',
+		'guide'
+	],
+	'types:list': ['library/stdtypes.html#lists', 'Lists', 'guide'],
+	'howto:sorting': ['howto/sorting.html', 'Sorting techniques', 'guide'],
 	// Tutorial
+	'tutorial:lists': ['tutorial/introduction.html#lists', 'Lists', 'guide'],
+	'tutorial:more-on-lists': [
+		'tutorial/datastructures.html#more-on-lists',
+		'More on lists',
+		'guide'
+	],
+	'tutorial:list-comprehensions': [
+		'tutorial/datastructures.html#list-comprehensions',
+		'List comprehensions',
+		'guide'
+	],
+	'tutorial:nested-list-comprehensions': [
+		'tutorial/datastructures.html#nested-list-comprehensions',
+		'Nested list comprehensions',
+		'guide'
+	],
+	'tutorial:del': ['tutorial/datastructures.html#the-del-statement', 'The del statement', 'guide'],
+	'tutorial:looping': [
+		'tutorial/datastructures.html#looping-techniques',
+		'Looping techniques',
+		'guide'
+	],
 	'tutorial:interpreter': ['tutorial/interpreter.html', 'Using the Python interpreter', 'guide'],
 	'tutorial:introduction': [
 		'tutorial/introduction.html',
@@ -221,6 +263,14 @@ export const pythonDocs = {
 		'Conditional expressions',
 		'guide'
 	],
+	'reference:subscriptions': ['reference/expressions.html#subscriptions', 'Subscriptions', 'guide'],
+	'reference:slicings': ['reference/expressions.html#slicings', 'Slicings', 'guide'],
+	'reference:del': ['reference/simple_stmts.html#the-del-statement', 'The del statement', 'guide'],
+	'reference:membership': [
+		'reference/expressions.html#membership-test-operations',
+		'Membership test operations',
+		'guide'
+	],
 	'reference:calls': ['reference/expressions.html#calls', 'Calls', 'guide'],
 	'reference:augmented-assignment': [
 		'reference/simple_stmts.html#augmented-assignment-statements',
@@ -277,6 +327,13 @@ export const pythonDocs = {
 	glossary: ['glossary.html', 'Glossary', 'guide'],
 	'glossary:interpreted': ['glossary.html#term-interpreted', 'interpreted', 'guide'],
 	'glossary:repl': ['glossary.html#term-REPL', 'REPL', 'guide'],
+	'glossary:mutable': ['glossary.html#term-mutable', 'mutable', 'guide'],
+	'glossary:sequence': ['glossary.html#term-sequence', 'sequence', 'guide'],
+	'glossary:list-comprehension': [
+		'glossary.html#term-list-comprehension',
+		'list comprehension',
+		'guide'
+	],
 	'glossary:parameter': ['glossary.html#term-parameter', 'parameter', 'guide'],
 	'glossary:argument': ['glossary.html#term-argument', 'argument', 'guide']
 } as const satisfies Record<string, readonly [string, string, Kind]>;

@@ -62,8 +62,8 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 3. **`loops`**: ✅ while-loop (M), ✅ for-and-range (M), ✅ loop-patterns (C), ✅ break-continue-pass,
    ✅ loop-else
 4. **`text`**: string-basics (M), string-methods, formatting, text-checks (`is…()`, ordering, `ord`/`chr`, Unicode)
-5. **`lists`**: list-basics, list-mutation (M: aliasing vs. copy), sort-and-search, nested-lists (M: the shared-row
-   trap), list-comprehensions
+5. **`lists`**: ✅ list-basics, ✅ list-mutation (M: aliasing vs. copy), ✅ sort-and-search, ✅ nested-lists (M: the
+   shared-row trap), ✅ list-comprehensions
 6. **`collections`** Tuples, sets & dicts: tuples, sets, dict-basics (M), dict-iteration, nested-data (M: list of
    dicts, a JSON-like shape, the bridge to pandas)
 7. **`functions`**: ✅ why-functions (C), ✅ def-and-return (M), ✅ parameters-and-arguments (M: the mutable
@@ -152,6 +152,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 ### Phase 3 – Pandas-ready core
 
 - [ ] Chapters 5, 6 and 9, then 4 and 8 (+ missions)
+  - [x] Chapter 5 modules (2026-12-28): 5 modules, EN/DE, claims pinned. Chapter 5 comes before functions
+        (chapter 7) in reading order, so its code uses no `def`; missions and glossary terms for it still to do
 
 ### Phase 4 – Files & standard library
 
@@ -213,3 +215,14 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   `global`.
 - `functions/recursion`: a Fibonacci call tree (why it is slow); a recursive sum over a nested list; the same task
   as a loop.
+- `lists/list-basics`: weekly temperatures with `min`/`max`/`sum`; `enumerate`; slicing text (`"milk"[::-1]`);
+  `list(range(...))`, `list("abc")`; unpacking `a, b, c = [1, 2, 3]` and `first, *rest`.
+- `lists/list-mutation`: `is` vs. `==` for aliasing; `+=` changes a list in place while `x = x + [...]` builds a
+  new one; slice assignment `items[1:3] = [...]`; `clear()`; a function that changes its argument (after ch. 7).
+- `lists/sort-and-search`: top 3 with `sorted(...)[:3]`; median by sorting; `index(x, start)`; `key=str.lower`;
+  binary search on a sorted list; sort stability.
+- `lists/nested-lists`: tic-tac-toe win check; a weekly timetable; column sums; a ragged grid; printing a grid with
+  `end=""`; the same `row` appended in every round (the trap again).
+- `lists/list-comprehensions`: word lengths; a comprehension over `range`; `int(x) for x in text.split()`; with
+  `sum`/`max`.
+- `functions/parameters-and-arguments`: introduces lists as if new; reword now that chapter 5 exists.

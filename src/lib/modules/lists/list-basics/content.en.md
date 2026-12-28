@@ -1,0 +1,93 @@
+<script>
+	import PythonPanel from '#lib/python/PythonPanel.svelte';
+	import StepPlayer from '#lib/viz/StepPlayer.svelte';
+	import DocLink from '#lib/ui/DocLink.svelte';
+	import Predict from '#lib/ui/Predict.svelte';
+	import TryThis from '#lib/ui/TryThis.svelte';
+	import examples from './examples.ts';
+	import specs from './traces.ts';
+	import traces from './traces.generated.json';
+</script>
+
+So far each name has pointed to one value. A shopping list has four things on it, and you don't want
+four separate names. Python has a value for that: a **list**. It holds any number of values, in a
+fixed order, and a single name points to it. You write a list with square brackets and commas:
+`["milk", "eggs", "bread", "tea"]`. The values in a list are its **items** (also called
+**elements**). A list can hold any values, even mixed ones, such as `["a", 3, True]`, and `[]` is the
+empty list. The details are in <DocLink doc="tutorial:lists" /> and <DocLink doc="types:list" />.
+
+## Step by step through memory
+
+A list is one object in memory. The name `shopping` doesn't contain the four items: it points to the
+list, and the list holds the items. Press → or **Play**.
+
+<StepPlayer spec={specs.slice} trace={traces.traces.slice} />
+
+Watch these steps:
+
+- After the first line, `shopping` points to **one** list object that holds the four items. They
+  are numbered from **0**, not from 1: the number of an item is its **index**. `milk` has index 0,
+  `eggs` 1, `bread` 2 and `tea` 3.
+- `shopping[0]` is the item at index 0, `'milk'`, and `first` points to it. A **negative index**
+  counts from the end: `shopping[-1]` is the last item, `'tea'`, and `shopping[-2]` the one before.
+- `shopping[1:3]` is a **slice**: a piece of the list from index 1 up to, but **not including**,
+  index 3. It makes a **new list** with the items `'eggs'` and `'bread'`. The second list object
+  appears next to the first, and `middle` points to it. The original list stays as it was.
+- `len(shopping)` counts the items: `count` is `4`. The built-in function <DocLink doc="len" /> works
+  for any list, and the empty list has length 0.
+
+## Everything in one program
+
+<PythonPanel code={examples.shopping} />
+
+The output, line by line:
+
+- `4`: the length. `milk tea`: the first and the last item. `print` writes the items of the two
+  names with a space between.
+- `['eggs', 'bread']`: the slice `[1:3]`. `['milk', 'bread']`: a slice may have a third number, the
+  **step**, `[start:stop:step]`. `[::2]` leaves start and stop out (the whole list) and takes every
+  second item, from index 0.
+- `True` and `True`: `in` asks whether a value is an item of the list, `not in` asks the opposite.
+  Both give `True` or `False`, see <DocLink doc="reference:membership" />.
+- `['milk', 'eggs', 'bread', 'tea', 'jam']`: `+` joins two lists into a **new** list. `['ho', 'ho', 'ho']`: `*` with a whole number repeats a list.
+- The `for` loop takes the items one by one, as it took the numbers of `range()`. It prints
+  `Buy milk`, `Buy eggs`, `Buy bread` and `Buy tea`.
+
+Indexing and slicing are described in <DocLink doc="reference:subscriptions" /> and <DocLink doc="reference:slicings" />. Texts work the same way: `"milk"[0]` is `'m'`. Lists, texts
+and `range()` are all <DocLink doc="glossary:sequence" label="sequences" />: things with items in order.
+
+<Predict code={examples.predict} output={"['b', 'c', 'd']\nd\n"}>
+
+A list of five letters. The slice and the negative index follow the rules above. What do the two
+lines print?
+
+</Predict>
+
+<TryThis>
+
+- Print `shopping[1:]`, `shopping[:2]` and `shopping[-2:]`. Leaving out the start means "from the
+  beginning", leaving out the stop means "to the end".
+- Print `shopping[::-1]`. A negative step walks backwards.
+- Change the loop to `for item in shopping[1:3]:`. It goes over the slice only.
+
+</TryThis>
+
+## Common mistakes
+
+- **An index that doesn't exist.** The last index of a list with four items is 3, not 4. Run the
+  panel below: it stops with `IndexError: list index out of range`. The last index is always
+  `len(shopping) - 1`, and `shopping[-1]` gets it without counting. The error is described in the
+  documentation: <DocLink doc="IndexError" />.
+- **Counting the stop.** `shopping[1:3]` has two items, not three: the stop is excluded, and the
+  number of items is `stop - start`. A slice never fails if it reaches too far: `shopping[1:99]`
+  simply ends with the list, `['eggs', 'bread', 'tea']`.
+- **Joining a list and a single value.** `shopping + "jam"` stops with
+  `TypeError: can only concatenate list (not "str") to list`. Put the value in a list of its own:
+  `shopping + ["jam"]`.
+
+<PythonPanel code={examples.outOfRange} />
+
+**Takeaway:** A list holds values in order, written `[a, b, c]`. Indexes start at 0, negative ones
+count from the end, and a bad index is an `IndexError`. `[start:stop:step]` makes a new list and
+excludes the stop. `len()` counts, `in` tests, `+` and `*` build new lists, and `for` visits the
+items.

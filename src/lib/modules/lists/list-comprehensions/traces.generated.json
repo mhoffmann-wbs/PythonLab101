@@ -1,0 +1,1408 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"loop": {
+			"spec": "b500aed12a516aa0",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "20",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "20",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "12",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "12",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "price",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "[5, 8]\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		},
+		"comprehension": {
+			"spec": "9557048eb8b6b6ca",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "prices",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "cheap",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "20",
+									"type": "int"
+								},
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "5",
+									"type": "int"
+								},
+								{
+									"repr": "8",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "[5, 8]\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

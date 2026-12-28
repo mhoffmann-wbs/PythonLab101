@@ -1,0 +1,690 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"order": {
+			"spec": "b40e2c43df84e627",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "[12.8, 11.9, 13.4]\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "[11.9, 12.8, 13.4]\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "same",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "same",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "same",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "[11.9, 12.8, 13.4]\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "same",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "11.9\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "times",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "ranked",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "same",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "11.9",
+									"type": "float"
+								},
+								{
+									"repr": "12.8",
+									"type": "float"
+								},
+								{
+									"repr": "13.4",
+									"type": "float"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "None\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

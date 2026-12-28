@@ -1,0 +1,641 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"slice": {
+			"spec": "d7e58a4d48aa3f8b",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"repr": "'tea'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"repr": "'tea'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "middle",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"repr": "'tea'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "middle",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"repr": "'tea'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "middle",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "milk tea\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"repr": "'tea'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "middle",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['eggs', 'bread']\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "shopping",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'milk'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "last",
+									"value": {
+										"repr": "'tea'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "middle",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								},
+								{
+									"repr": "'tea'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'bread'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "4\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}
