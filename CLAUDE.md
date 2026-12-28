@@ -53,8 +53,9 @@ python3.14 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
 The `.venv` must be **Python 3.14**, the version Pyodide v314.0.7 runs (`hasVenvPython()` checks it): error messages
 and reprs differ between versions. `scripts/requirements.txt` pins numpy/pandas/matplotlib (for the ecosystem
 chapter) to the Pyodide build in `python/pyodide.worker.ts`; bump both together. Test helpers in `python/testing.ts`:
-`runSnippet(code, { files, stdin })` (stdout; throws on error), `runFailing(code)` (stdout + stderr of code that must
-fail), `runCells(jobs)` (sandbox cells in named namespaces). CI (`.github/workflows/deploy.yml`) sets up `.venv`,
+`runSnippet(code, { files, stdin })` (stdout of `python -c`; throws on error), `runFailing(code)` (stdout + stderr of
+code that must fail), `runProgram(code, { files, stdin, scope })` / `runPrograms(jobs)` (the browser's harness: stdout
+as the panel shows it, `PyError`, files after the run). CI (`.github/workflows/deploy.yml`) sets up `.venv`,
 then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
 
 ## SvelteKit 3 specifics (differ from older docs and training data)
@@ -88,13 +89,19 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   `related`), `content.{en,de}.md`, `examples.ts` (every Python snippet the content shows, as
   `export default { name: String.raw'…' }` with backticks), optional `traces.ts` (step-through snippets, Phase 1),
   optional `Lesson.svelte` / `Art.svelte`, and a `<slug>.test.ts` pinning the text's claims.
-- **`src/lib/python/`**: `PythonPanel` (`<PythonPanel code={examples.x} files={…} />`, editable CodeMirror with the
-  highlighted `<pre>` as prerendered fallback) + one shared Pyodide worker (created on the first Run, Pyodide from
-  the jsDelivr CDN). Before each run the worker empties its working directory and writes the panel's `files`, so
-  `open("notes.txt")` works and runs unchanged locally. Packages load when the code imports them. Variables persist
-  between runs (one interpreter); with a `scope` (sandbox) the code runs as a cell in a named namespace
-  (`capture.ts`: `_lab_run`, last expression printed, traceback limited to the cell). Phase 1 replaces the worker
-  internals with PCAP's harness (trace, `input()`, timeout); keep `PythonPanel`'s props stable.
+- **`src/lib/python/`** (runtime ported from PCAP_prep): `PythonPanel` (`<PythonPanel code={examples.x} files={…} />`,
+  editable CodeMirror with the highlighted `<pre>` as prerendered fallback) runs code through `client.ts`
+  (`pythonRunner`: one shared worker, created on the first Run; runs queued; a run over 5 s terminates the worker and
+  the next run starts a fresh one; the clock stops while downloading packages and while `input()` waits).
+  `pyodide.worker.ts` loads Pyodide from the jsDelivr CDN (it sends CORS + CORP, so it works under COEP) and runs
+  `harness.py` via `runtime.ts`: every run is `main.py` with fresh globals in a working directory holding only the
+  panel's `files`; a run with a `scope` (sandbox) is a notebook cell whose namespace carries over and whose last
+  expression is printed. Errors come back as `PyError` with the traceback trimmed to the reader's own files;
+  `explain.ts` explains them (EN/DE; patterns pinned in `explain.test.ts`). `input()` asks in the panel through
+  shared memory (`inputChannel.ts`), which needs cross-origin isolation: COOP/COEP headers in `vite.config.ts` for
+  dev/preview, `static/coi-sw.js` on GitHub Pages; without it the panel shows an input box. Lines read are echoed
+  into stdout like a terminal. The tests run the same `harness.py` in `.venv` (`runProgram`), so browser and tests
+  agree.
 
 ## Verifying UI changes
 

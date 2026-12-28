@@ -1,7 +1,7 @@
 <!--
 	Free practice: a Python panel that runs like a notebook cell in its own namespace (variables carry
-	over between runs; "Clear variables" empties it). Phase 2 (PLAN.md) adds the step-through, input(),
-	files and a history.
+	over between runs; "Clear variables" empties it). Phase 2 (PLAN.md) adds the step-through, files and
+	a history.
 -->
 <script lang="ts">
 	import PageMeta from '#lib/ui/PageMeta.svelte';

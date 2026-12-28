@@ -26,9 +26,9 @@ later `../MLLab101`. Sister app of the `*Lab101` apps (same stack and convention
 ## Architecture (target)
 
 - **Shell** (done, from PandasLab101): routes, `paths.ts`, i18n, `ui/`, registry, glossary, `editor/codemirror.ts`,
-  `python/` (Pyodide worker, `PythonPanel`, `capture.ts` for sandbox cells, `testing.ts`), `scripts/`, `deploy.yml`.
-- **Runtime (Phase 1, ported from `../PCAP_prep/src/python/`)**: `harness.py` (run, trace, error capture, module
-  support), the 5 s timeout that restarts the worker, `inputChannel.ts` + `coi-sw.js` + COOP/COEP headers in
+  `python/` (Pyodide worker, `PythonPanel`, `testing.ts`), `scripts/`, `deploy.yml`.
+- **Runtime (Phase 1, done; ported from `../PCAP_prep/src/python/`)**: `harness.py` (run, error capture, module
+  support, sandbox cells; trace follows in `trace.py`), the 5 s timeout that restarts the worker, `inputChannel.ts` + `coi-sw.js` + COOP/COEP headers in
   `vite.config.ts` for `input()`, `explain.ts` (beginner explanations of error messages, with DE strings).
 - **Heap tracer** (`python/trace.py`, from PCAP's `_Values`): containers, instances, functions, closure cells and
   generators become heap objects with stable ids; children by reference; frames map names to them. Immutable scalars
@@ -120,9 +120,12 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 
 ### Phase 1 – Platform spike
 
-- [ ] Port PCAP's runtime into the worker: `harness.py`, error capture, 5 s timeout + worker restart, `input()`
-      (inputChannel + `coi-sw.js` + COOP/COEP in dev and preview), `explain.ts` with DE strings. Check whether the
-      CDN works under COEP (`credentialless`) or Pyodide must be self-hosted (PCAP's `setup-pyodide.mjs`)
+- [x] Port PCAP's runtime into the worker: `harness.py` (scripts with fresh globals + sandbox cells; replaces
+      `capture.ts`), error capture with `explain.ts` (EN/DE), 5 s timeout + worker restart (`client.ts`), `input()`
+      (inputChannel + `static/coi-sw.js` + COOP/COEP in dev and preview). The jsDelivr CDN works under COEP
+      `require-corp` (it sends CORS and CORP `cross-origin`; the service worker leaves cross-origin requests alone),
+      so Pyodide stays on the CDN. Checked in headless Chrome with preview headers and on a header-less static server
+      (service worker path) (2026-12-28)
 - [ ] Heap tracer (`trace.py`) and its JSON schema; `gen_traces.mjs` + staleness test
 - [ ] `MemoryView` + `StepPlayer`; live retrace of edited code; `<Predict>`
 - [ ] ⭐ `values/variables-and-names` (reference module) and `values/input-and-conversion`

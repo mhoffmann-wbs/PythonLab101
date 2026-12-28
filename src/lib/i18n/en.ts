@@ -67,5 +67,11 @@ export default {
 	'python.running': 'Running…',
 	'python.output': 'Output',
 	'python.error': 'Python reported an error',
-	'python.noOutput': 'The code ran without printing anything.'
+	'python.noOutput': 'The code ran without printing anything.',
+	'python.waiting': 'The program waits for your input:',
+	'python.send': 'Send',
+	'python.endInput': 'End input',
+	'python.stdin': 'Input for input(): one line per call',
+	'python.timeout': 'The program ran for more than {s} seconds and was stopped.',
+	'python.loadFailed': 'Python could not be loaded. Check your connection and run again.'
 };

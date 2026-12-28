@@ -71,5 +71,12 @@ export default {
 	'python.running': 'Wird ausgeführt …',
 	'python.output': 'Ausgabe',
 	'python.error': 'Python hat einen Fehler gemeldet',
-	'python.noOutput': 'Der Code lief durch, ohne etwas auszugeben.'
+	'python.noOutput': 'Der Code lief durch, ohne etwas auszugeben.',
+	'python.waiting': 'Das Programm wartet auf deine Eingabe:',
+	'python.send': 'Senden',
+	'python.endInput': 'Eingabe beenden',
+	'python.stdin': 'Eingaben für input(): eine Zeile pro Aufruf',
+	'python.timeout': 'Das Programm lief länger als {s} Sekunden und wurde gestoppt.',
+	'python.loadFailed':
+		'Python konnte nicht geladen werden. Prüfe deine Verbindung und starte erneut.'
 } satisfies Record<keyof typeof en, string>;

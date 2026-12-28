@@ -1,0 +1,114 @@
+// Runs the reader's code in a Pyodide instance with harness.py (ported from PCAP_prep's
+// runtime.ts). Synchronous once the packages are loaded, so input() can block on shared memory.
+import harness from './harness.py?raw';
+import type { RunRequest, RunResult } from './protocol.ts';
+
+/** The working directory; emptied and seeded with the run's files before every run. */
+export const WORK_DIR = '/home/pyodide/lab';
+
+/** The parts of Pyodide's API the runtime uses. */
+export interface Pyodide {
+	runPython(code: string, options?: { globals?: PyProxy }): unknown;
+	loadPackagesFromImports(code: string): Promise<unknown>;
+	globals: PyProxy;
+	setStdout(options: { write: (buffer: Uint8Array) => number }): void;
+	setStderr(options: { write: (buffer: Uint8Array) => number }): void;
+	setStdin(options: { stdin: () => string | null | undefined }): void;
+}
+
+interface PyProxy {
+	get(name: string): (...args: unknown[]) => unknown;
+}
+
+type Harness = {
+	reset: (files: string) => void;
+	prepare: (src: string) => void;
+	run: (src: string, scope: string | undefined, fresh: boolean, display: boolean) => string;
+	files: () => string;
+	figures: () => string;
+};
+
+const harnesses = new WeakMap<Pyodide, Harness>();
+
+function harnessFor(py: Pyodide): Harness {
+	let h = harnesses.get(py);
+	if (!h) {
+		const ns = py.globals.get('dict')() as PyProxy;
+		py.runPython(harness, { globals: ns });
+		ns.get('lab_init')(WORK_DIR);
+		h = {
+			reset: ns.get('lab_reset'),
+			prepare: ns.get('lab_prepare'),
+			run: ns.get('lab_run') as Harness['run'],
+			files: ns.get('lab_files') as Harness['files'],
+			figures: ns.get('lab_figures') as Harness['figures']
+		};
+		harnesses.set(py, h);
+	}
+	return h;
+}
+
+/** Whether the code imports a package Pyodide must download first (a cheap pre-check). */
+export const mayNeedPackages = (code: string) => /^\s*(import|from)\s/m.test(code);
+
+/** Downloads the packages the code imports and imports the heavy ones, before the clock starts. */
+export async function prepare(py: Pyodide, code: string): Promise<void> {
+	await py.loadPackagesFromImports(code);
+	harnessFor(py).prepare(code);
+}
+
+export interface RunHooks {
+	onStdout?: (text: string) => void;
+	onStderr?: (text: string) => void;
+	/**
+	 * Called (and may block) when input() has no stdin lines left: a line, or null to end the input.
+	 * Every line read is echoed into stdout.
+	 */
+	onInput?: () => string | null;
+}
+
+const capture = (onText?: (text: string) => void) => {
+	const decoder = new TextDecoder();
+	const chunks: string[] = [];
+	return {
+		write: (buffer: Uint8Array) => {
+			const text = decoder.decode(buffer, { stream: true });
+			chunks.push(text);
+			onText?.(text);
+			return buffer.length;
+		},
+		text: () => chunks.join('')
+	};
+};
+
+/** Runs one program in a fresh working directory (call `prepare` first). */
+export function runPython(py: Pyodide, req: RunRequest, hooks: RunHooks = {}): RunResult {
+	const h = harnessFor(py);
+	const out = capture(hooks.onStdout);
+	const err = capture(hooks.onStderr);
+	const lines = req.stdin ? req.stdin.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : [];
+	py.setStdout({ write: out.write });
+	py.setStderr({ write: err.write });
+	const encoder = new TextEncoder();
+	py.setStdin({
+		stdin: () => {
+			const line = lines.length ? lines.shift() : hooks.onInput?.();
+			if (typeof line !== 'string') return undefined; // end of input: EOFError
+			// Echo the line read, as a terminal does (testing.ts does the same).
+			out.write(encoder.encode(line + '\n'));
+			return line;
+		}
+	});
+	h.reset(JSON.stringify(req.files ?? {}));
+	const { error, expr } = JSON.parse(
+		h.run(req.code, req.scope, req.fresh ?? false, req.display ?? false)
+	) as Pick<RunResult, 'error' | 'expr'>;
+	return {
+		stdout: out.text(),
+		stderr: err.text(),
+		error,
+		expr,
+		files: JSON.parse(h.files()),
+		images: JSON.parse(h.figures())
+	};
+}

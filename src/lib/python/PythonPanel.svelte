@@ -4,29 +4,32 @@
 	import python from 'highlight.js/lib/languages/python';
 	import { currentLang, t } from '#lib/i18n/index.ts';
 	import type { PythonEditor } from '#lib/editor/codemirror.ts';
-	import { runPython, type RunResult } from './runner.ts';
+	import { pythonRunner, type RunOutcome } from './client.ts';
+	import { TIMEOUT_TYPE, explainError } from './explain.ts';
 
 	hljs.registerLanguage('python', python);
 
 	/**
-	 * Real Python in the browser (Pyodide). `files` are put in the working directory before every
-	 * run, so `open('notes.txt')` works as it does locally. The code is editable
-	 * (CodeMirror, loaded on mount; the highlighted `<pre>` is the prerendered fallback until then).
-	 * `code`: the example; "Reset code" brings it back. `open`: start expanded.
+	 * Real Python in the browser (Pyodide). The code runs as a script (main.py) with fresh globals,
+	 * in a working directory that holds only `files`, so `open('notes.txt')` works as it does
+	 * locally. Output streams in; input() asks in a line below the output (or, on a page that isn't
+	 * cross-origin isolated, reads from an input box); errors come with an explanation (explain.ts).
+	 * The code is editable (CodeMirror, loaded on mount; the highlighted `<pre>` is the prerendered
+	 * fallback until then). `code`: the example; "Reset code" brings it back. `open`: start expanded.
 	 *
-	 * With `scope` (missions, sandbox) the code runs as a notebook cell in its own namespace: the
-	 * last expression's value is printed and comes back as data in `onran` (python/capture.ts).
-	 * `status` renders below the output; `resetScope()` empties the namespace before the next run.
+	 * With `scope` (sandbox) the code runs as a notebook cell in its own namespace: variables carry
+	 * over and the last expression's value is printed. `status` renders below the output;
+	 * `resetScope()` empties the namespace before the next run.
 	 */
 	interface Props {
 		code: string;
 		open?: boolean;
 		scope?: string;
-		/** Accessible name and visible label of the panel (default: "Show Python"). */
+		/** Accessible name and visible label of the panel (default: "Python code"). */
 		label?: string;
 		/** Files in the working directory for each run (name → text). */
 		files?: Record<string, string>;
-		onran?: (event: { code: string; result: RunResult }) => void;
+		onran?: (event: { code: string; result: RunOutcome }) => void;
 		status?: Snippet;
 	}
 	let { code: example, open = true, scope, label, files, onran, status }: Props = $props();
@@ -40,7 +43,14 @@
 	let code = $state(untrack(() => example));
 	const edited = $derived(code !== example);
 
+	/** input() can ask while the program runs; known only in the browser (after mount). */
+	let interactive = $state(true);
+	/** Lines for input() when it can't ask (no cross-origin isolation). */
+	let stdin = $state('');
+	const usesInput = $derived(/\binput\s*\(/.test(code));
+
 	onMount(() => {
+		interactive = pythonRunner.interactive;
 		let destroyed = false;
 		import('#lib/editor/codemirror.ts').then(({ createPythonEditor }) => {
 			if (destroyed) return;
@@ -55,6 +65,8 @@
 		return () => {
 			destroyed = true;
 			editor?.destroy();
+			// A program left waiting for input would block every later run: end its input.
+			if (run.kind === 'busy' && run.phase === 'waiting') pythonRunner.provideInput(null);
 		};
 	});
 
@@ -74,13 +86,18 @@
 		freshScope = true;
 	}
 
+	type Phase = 'loading' | 'packages' | 'running' | 'waiting';
 	type RunState =
 		| { kind: 'idle' }
-		| { kind: 'busy'; status: 'loading' | 'packages' | 'running' }
-		| { kind: 'done'; stdout: string; images: string[] }
-		| { kind: 'error'; message: string; stdout: string };
+		| { kind: 'busy'; phase: Phase }
+		| { kind: 'done'; outcome: RunOutcome }
+		| { kind: 'failed'; message: string };
 	let run = $state<RunState>({ kind: 'idle' });
+	/** stdout and stderr as they stream in (with the lines read by input()). */
+	let output = $state('');
 	const busy = $derived(run.kind === 'busy');
+	const error = $derived(run.kind === 'done' ? run.outcome.error : null);
+	const explanation = $derived(error ? explainError(error, lang) : null);
 
 	// Seconds since the run started, so a long first download doesn't look frozen.
 	let elapsed = $state(0);
@@ -91,27 +108,50 @@
 		return () => clearInterval(timer);
 	});
 
-	function execute() {
+	let answer = $state('');
+	let answerField = $state<HTMLInputElement>();
+	$effect(() => {
+		if (run.kind === 'busy' && run.phase === 'waiting') answerField?.focus();
+	});
+
+	function sendInput(line: string | null) {
+		if (run.kind !== 'busy' || run.phase !== 'waiting') return;
+		run = { kind: 'busy', phase: 'running' };
+		answer = '';
+		pythonRunner.provideInput(line);
+	}
+
+	async function execute() {
 		if (busy) return;
-		run = { kind: 'busy', status: 'running' };
+		// Another panel's program waiting for input would hold up this run: end its input.
+		if (pythonRunner.waitingForInput) pythonRunner.provideInput(null);
+		run = { kind: 'busy', phase: pythonRunner.status === 'idle' ? 'loading' : 'running' };
+		output = '';
 		const ran = code;
-		const options =
-			scope === undefined ? { files } : { scope, fresh: freshScope, display: true, files };
-		freshScope = false;
-		runPython(
-			ran,
-			(message) => {
-				if (message.type === 'status') {
-					run = { kind: 'busy', status: message.status };
-					return;
+		const append = (text: string) => (output += text);
+		try {
+			const outcome = await pythonRunner.run(
+				{
+					code: ran,
+					files,
+					stdin: interactive ? undefined : stdin,
+					interactive,
+					...(scope === undefined ? {} : { scope, fresh: freshScope, display: true })
+				},
+				{
+					onPackages: () => (run = { kind: 'busy', phase: 'packages' }),
+					onStart: () => (run = { kind: 'busy', phase: 'running' }),
+					onStdout: append,
+					onStderr: append,
+					onInputRequest: () => (run = { kind: 'busy', phase: 'waiting' })
 				}
-				if (message.type === 'result')
-					run = { kind: 'done', stdout: message.stdout, images: message.images };
-				else run = { kind: 'error', message: message.message, stdout: message.stdout };
-				onran?.({ code: ran, result: message });
-			},
-			options
-		);
+			);
+			freshScope = false;
+			run = { kind: 'done', outcome };
+			onran?.({ code: ran, result: outcome });
+		} catch (error) {
+			run = { kind: 'failed', message: error instanceof Error ? error.message : String(error) };
+		}
 	}
 
 	async function copy() {
@@ -153,39 +193,79 @@
 			{/if}
 			<div bind:this={host}></div>
 		</div>
+		{#if !interactive && usesInput}
+			<label class="stdin">
+				<span>{t(lang, 'python.stdin')}</span>
+				<textarea bind:value={stdin} rows="3" spellcheck="false"></textarea>
+			</label>
+		{/if}
 		{#if run.kind !== 'idle'}
-			<div class="output" aria-live="polite">
+			<div class="output">
 				<h4>{t(lang, 'python.output')}</h4>
-				{#if run.kind === 'busy'}
-					<p class="status">
-						<span class="spinner" aria-hidden="true"></span>{t(lang, `python.${run.status}`)}
-						{#if elapsed > 2}<span class="elapsed">{elapsed} s</span>{/if}
-					</p>
-				{:else}
-					{#if run.kind === 'error'}
-						<p class="error">⚠ {t(lang, 'python.error')}</p>
-					{/if}
-					{#if run.stdout.trim()}
-						<!-- Scrollable code must be keyboard-reachable (WCAG 2.1.1), hence the tabindex. -->
-						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre class="stdout" tabindex="0">{run.stdout.trimEnd()}</pre>
-					{:else if run.kind === 'done' && !run.images.length}
-						<p class="status">{t(lang, 'python.noOutput')}</p>
-					{/if}
-					{#if run.kind === 'error'}
-						<!-- Scrollable code must be keyboard-reachable (WCAG 2.1.1), hence the tabindex. -->
-						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre class="stdout error-text" tabindex="0">{run.message
-								.trim()
-								.split('\n')
-								.slice(-6)
-								.join('\n')}</pre>
-					{:else}
-						{#each run.images as src, i (i)}
-							<img src="data:image/png;base64,{src}" alt={t(lang, 'python.figure', { n: i + 1 })} />
-						{/each}
-					{/if}
+				{#if output}
+					<!-- Scrollable code must be keyboard-reachable (WCAG 2.1.1), hence the tabindex. -->
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+					<pre class="stdout" tabindex="0">{output}</pre>
 				{/if}
+				{#if run.kind === 'busy' && run.phase === 'waiting'}
+					<form
+						class="ask"
+						onsubmit={(event) => {
+							event.preventDefault();
+							sendInput(answer);
+						}}
+					>
+						<label>
+							<span>{t(lang, 'python.waiting')}</span>
+							<input bind:this={answerField} bind:value={answer} autocomplete="off" />
+						</label>
+						<button type="submit" class="run">{t(lang, 'python.send')}</button>
+						<button type="button" onclick={() => sendInput(null)}>
+							{t(lang, 'python.endInput')}
+						</button>
+					</form>
+				{/if}
+				<div aria-live="polite">
+					{#if run.kind === 'busy' && run.phase !== 'waiting'}
+						<p class="status">
+							<span class="spinner" aria-hidden="true"></span>{t(lang, `python.${run.phase}`)}
+							{#if elapsed > 2}<span class="elapsed">{elapsed} s</span>{/if}
+						</p>
+					{:else if run.kind === 'failed'}
+						<p class="error">⚠ {t(lang, 'python.loadFailed')}</p>
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+						<pre class="stdout error-text" tabindex="0">{run.message}</pre>
+					{:else if run.kind === 'done'}
+						{#if error}
+							<p class="error">⚠ {t(lang, 'python.error')}</p>
+							{#if error.type === TIMEOUT_TYPE}
+								<p class="error-text">
+									{t(lang, 'python.timeout', { s: pythonRunner.timeoutMs / 1000 })}
+								</p>
+							{:else}
+								<!-- Scrollable code must be keyboard-reachable (WCAG 2.1.1), hence the tabindex. -->
+								<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+								<pre class="stdout error-text" tabindex="0">{error.traceback.trimEnd()}</pre>
+							{/if}
+							{#if explanation}
+								<div class="explain">
+									<strong>{explanation.title}</strong>
+									<p>{explanation.text}</p>
+								</div>
+							{/if}
+						{:else}
+							{#if !output.trim() && !run.outcome.images.length}
+								<p class="status">{t(lang, 'python.noOutput')}</p>
+							{/if}
+							{#each run.outcome.images as src, i (i)}
+								<img
+									src="data:image/png;base64,{src}"
+									alt={t(lang, 'python.figure', { n: i + 1 })}
+								/>
+							{/each}
+						{/if}
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{@render status?.()}
@@ -273,6 +353,63 @@
 	.error,
 	.error-text {
 		color: var(--critical);
+	}
+	.explain {
+		border-left: 3px solid var(--critical);
+		background: var(--surface-2);
+		border-radius: 0 6px 6px 0;
+		padding: 0.5rem 0.8rem;
+		font-size: 0.9rem;
+	}
+	.explain p {
+		margin: 0.2rem 0 0;
+	}
+	.ask {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: 0.4rem;
+		margin: 0 0 0.75rem;
+	}
+	.ask label,
+	.stdin {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		font-size: 0.85rem;
+		color: var(--ink-2);
+	}
+	.ask label {
+		flex: 1 1 14rem;
+	}
+	.stdin {
+		border-top: 1px solid var(--border);
+		padding: 0.5rem 1rem;
+	}
+	.ask input,
+	.stdin textarea {
+		font: inherit;
+		font-family: var(--mono);
+		color: var(--ink);
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		padding: 0.25rem 0.5rem;
+	}
+	.ask button {
+		border: 1px solid var(--border);
+		background: var(--surface-2);
+		color: var(--ink);
+		border-radius: 6px;
+		padding: 0.25rem 0.7rem;
+		cursor: pointer;
+		font-size: 0.85rem;
+	}
+	.ask button.run {
+		background: var(--accent-fill);
+		border-color: var(--accent-fill);
+		color: var(--accent-ink);
+		font-weight: 600;
 	}
 	.error {
 		font-weight: 600;

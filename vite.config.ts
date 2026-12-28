@@ -14,7 +14,16 @@ function codeBlock(code: string, lang: string | null | undefined): string {
 	return `<pre${cls} tabindex="0"><code${cls}>{@html ${JSON.stringify(html)}}</code></pre>`;
 }
 
+// Cross-origin isolation, so input() can ask while a program runs (SharedArrayBuffer). GitHub Pages
+// can't send headers; static/coi-sw.js adds them there.
+const isolation = {
+	'Cross-Origin-Opener-Policy': 'same-origin',
+	'Cross-Origin-Embedder-Policy': 'require-corp'
+};
+
 export default defineConfig({
+	server: { headers: isolation },
+	preview: { headers: isolation },
 	plugins: [
 		sveltekit({
 			compilerOptions: {
