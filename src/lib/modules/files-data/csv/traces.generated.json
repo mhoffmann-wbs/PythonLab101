@@ -1,0 +1,1307 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"total": {
+			"spec": "43806e5909bfd13e",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'apple'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'3'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'apple'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'3'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'apple'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'3'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'pear'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'2'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'pear'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'2'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'pear'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'2'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": "StopIteration: ",
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "csv",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "row",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "kilos",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "csv"
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-…"
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'fruit'",
+										"type": "str"
+									},
+									{
+										"repr": "'plum'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'kilos'",
+										"type": "str"
+									},
+									{
+										"repr": "'4'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "9\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

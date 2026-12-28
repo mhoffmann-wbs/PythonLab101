@@ -1,0 +1,1362 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"log": {
+			"spec": "9313dc96dcb6db89",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'milk at 08:15'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'milk at 08:15'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 08:15'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'milk at 08:15'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 08:15'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'milk at 08:15'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 08:15'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'no delivery'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 08:15'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'no delivery'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'no delivery'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs at 10:40'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs at 10:40'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 10:40'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs at 10:40'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 10:40'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs at 10:40'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 10:40'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs at 10:40'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 10:40'>"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "re",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "lines",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "times",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs at 10:40'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "match",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "re"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk at 08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'no delivery'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs at 10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'08:15'",
+									"type": "str"
+								},
+								{
+									"repr": "'10:40'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "Match",
+							"kind": "object",
+							"repr": "<re.Match object; span=(5, 13), match='at 10:40'>"
+						}
+					],
+					"out": "['08:15', '10:40']\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

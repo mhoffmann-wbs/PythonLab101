@@ -999,6 +999,82 @@ export const terms: GlossaryTerm[] = [
 		modules: ['stdlib/collections-module', 'collections/dict-iteration'],
 		docs: ['collections.Counter'],
 		see: ['dictionary']
+	},
+	{
+		id: 'file-object',
+		term: { en: 'file and file object', de: 'Datei und Dateiobjekt' },
+		definition: {
+			en: 'A file is named text (or other data) on the disk that outlives the program. open(name, encoding="utf-8") gives a file object to read or write it: read() returns the whole text, a for loop gives the lines with their "\\n".',
+			de: 'Eine Datei ist benannter Text (oder andere Daten) auf der Festplatte, der das Programm überdauert. open(name, encoding="utf-8") gibt ein Dateiobjekt, um sie zu lesen oder zu schreiben: read() liefert den ganzen Text, eine for-Schleife die Zeilen mit ihrem "\\n".'
+		},
+		modules: ['files-data/text-files', 'files-data/pathlib'],
+		docs: ['open', 'glossary:file-object'],
+		see: ['with-statement', 'file-mode']
+	},
+	{
+		id: 'with-statement',
+		term: { en: 'with statement', de: 'with-Anweisung' },
+		definition: {
+			en: 'with open(...) as f: opens a file for the indented block and closes it when the block ends, even when an error stops the block. Afterwards f.closed is True.',
+			de: 'with open(...) as f: öffnet eine Datei für den eingerückten Block und schließt sie, wenn der Block endet, auch wenn ein Fehler den Block abbricht. Danach ist f.closed True.'
+		},
+		modules: ['files-data/text-files'],
+		docs: ['reference:with'],
+		see: ['file-object']
+	},
+	{
+		id: 'file-mode',
+		term: { en: 'file mode', de: 'Dateimodus' },
+		definition: {
+			en: 'The second argument of open(): "r" reads (the default), "w" creates the file or empties it, "a" appends to its end. write() adds no line break.',
+			de: 'Das zweite Argument von open(): "r" liest (der Standard), "w" legt die Datei an oder leert sie, "a" hängt an ihr Ende an. write() fügt keinen Zeilenumbruch hinzu.'
+		},
+		modules: ['files-data/text-files'],
+		docs: ['open'],
+		see: ['file-object']
+	},
+	{
+		id: 'csv',
+		term: { en: 'CSV', de: 'CSV' },
+		definition: {
+			en: 'Comma-separated values: a table as text, one row per line, usually with a header row. The csv module reads it correctly (quoted values may contain commas); every value it reads is a string.',
+			de: 'Comma-separated values: eine Tabelle als Text, eine Zeile pro Zeile der Tabelle, meist mit einer Kopfzeile. Das Modul csv liest sie richtig (Werte in Anführungszeichen dürfen Kommas enthalten); jeder gelesene Wert ist ein String.'
+		},
+		modules: ['files-data/csv'],
+		docs: ['lib:csv', 'csv.DictReader'],
+		see: ['file-object', 'json']
+	},
+	{
+		id: 'json',
+		term: { en: 'JSON', de: 'JSON' },
+		definition: {
+			en: 'Nested data written as text: objects, arrays, strings in double quotes, numbers, true, false and null, which become dict, list, str, int or float, True, False and None. json.loads/json.dumps convert strings, json.load/json.dump files.',
+			de: 'Verschachtelte Daten als Text: Objekte, Arrays, Strings in doppelten Anführungszeichen, Zahlen, true, false und null, die zu dict, list, str, int oder float, True, False und None werden. json.loads/json.dumps wandeln Strings um, json.load/json.dump Dateien.'
+		},
+		modules: ['files-data/json', 'collections/nested-data'],
+		docs: ['lib:json', 'tutorial:json'],
+		see: ['csv', 'dictionary']
+	},
+	{
+		id: 'path',
+		term: { en: 'path and working directory', de: 'Pfad und Arbeitsverzeichnis' },
+		definition: {
+			en: 'A path names where a file lives, as in logs/monday.txt. A relative path starts at the working directory, the folder the program runs in. pathlib.Path joins parts with /, on any operating system.',
+			de: 'Ein Pfad nennt, wo eine Datei liegt, etwa logs/monday.txt. Ein relativer Pfad beginnt im Arbeitsverzeichnis, dem Ordner, in dem das Programm läuft. pathlib.Path verbindet Teile mit /, auf jedem Betriebssystem.'
+		},
+		modules: ['files-data/pathlib'],
+		docs: ['lib:pathlib', 'pathlib.Path'],
+		see: ['file-object']
+	},
+	{
+		id: 'regular-expression',
+		term: { en: 'regular expression (pattern)', de: 'regulärer Ausdruck (Muster)' },
+		definition: {
+			en: 'A small language that describes the shape of text, written as a raw string such as r"\\d+". re.search finds the first match (or None), re.findall all matches as strings, re.sub replaces them.',
+			de: 'Eine kleine Sprache, die die Form von Text beschreibt, geschrieben als Raw-String wie r"\\d+". re.search findet den ersten Treffer (oder None), re.findall alle Treffer als Strings, re.sub ersetzt sie.'
+		},
+		modules: ['files-data/re'],
+		docs: ['lib:re', 'howto:regex']
 	}
 ];
 

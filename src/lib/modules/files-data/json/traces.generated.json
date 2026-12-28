@@ -1,0 +1,835 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"recipe": {
+			"spec": "3f6fc261bde0d38e",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'flour'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'flour'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "flour\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'flour'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "6",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'flour'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "6",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'flour'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "6",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "json",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'{\"dish\": \"Pancakes\", \"servings\": 4, \"items\": [\"flour\", \"mi…",
+										"type": "str"
+									}
+								},
+								{
+									"name": "recipe",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"repr": "'flour'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "json"
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'dish'",
+										"type": "str"
+									},
+									{
+										"repr": "'Pancakes'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'servings'",
+										"type": "str"
+									},
+									{
+										"repr": "6",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'items'",
+										"type": "str"
+									},
+									{
+										"ref": 3
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'flour'",
+									"type": "str"
+								},
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "{\"dish\": \"Pancakes\", \"servings\": 6, \"items\": [\"flour\", \"milk\", \"eggs\"]}\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

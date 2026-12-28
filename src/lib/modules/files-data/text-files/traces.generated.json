@@ -1,0 +1,695 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"lines": {
+			"spec": "fd66c3c47ea44cec",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'milk\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'milk\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'eggs\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'flour\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'flour\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'flour'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'flour\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'flour'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'flour\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'flour'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'flour\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'flour'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "['milk', 'eggs', 'flour']\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "f",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'flour\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'milk'",
+									"type": "str"
+								},
+								{
+									"repr": "'eggs'",
+									"type": "str"
+								},
+								{
+									"repr": "'flour'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "TextIOWrapper",
+							"kind": "object",
+							"repr": "<_io.TextIOWrapper name='shopping.txt' mode='r' encoding='u…"
+						}
+					],
+					"out": "True\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

@@ -11,10 +11,11 @@
 	}
 	let { heading, files }: Props = $props();
 	const lang = $derived(currentLang());
+	const id = $props.id();
 </script>
 
-<section class="files" aria-label={heading}>
-	<h4>{heading}</h4>
+<div class="files" role="group" aria-labelledby="{id}-heading">
+	<p class="heading" id="{id}-heading">{heading}</p>
 	{#each files as [name, text] (name)}
 		<div class="file">
 			<code class="name">{name}</code>
@@ -29,11 +30,12 @@
 			{/if}
 		</div>
 	{/each}
-</section>
+</div>
 
 <style>
-	h4 {
+	.heading {
 		margin: 0 0 0.4rem;
+		font-weight: 600;
 		font-size: 0.85rem;
 		color: var(--ink-2);
 	}

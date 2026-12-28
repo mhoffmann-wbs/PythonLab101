@@ -71,7 +71,7 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
    default), ✅ args-kwargs, ✅ scope (M), ✅ recursion (M)
 8. **`errors`**: ✅ exceptions-intro (C), ✅ try-except, ✅ exception-hierarchy, ✅ defensive-input (C, `assert`)
 9. **`stdlib`**: ✅ import-and-namespaces (M), ✅ math, ✅ random, ✅ datetime, ✅ collections-module
-10. **`files-data`**: text-files, csv, json, pathlib, re
+10. **`files-data`**: ✅ text-files (M), ✅ csv, ✅ json (M), ✅ pathlib, ✅ re
 11. **`objects`**: objects-and-methods (M), classes-init (M), class-vs-instance-vars (M), inheritance-isinstance (M),
     reading-library-objects (C: `fit`/`predict`, `repr`, `dir`)
 12. **`functional`**: comprehensions-deep, lambda-and-key, map-filter, closures (M), generators (M)
@@ -169,9 +169,16 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 8 missions (2 `function`: safe divide, parse age; 1 `io`: ask until valid) and 5 glossary terms
         (2026-12-28)
 
-### Phase 4 – Files & standard library
+### Phase 4 – Files & standard library ✅ (2026-12-28)
 
-- [ ] Chapter 10 (seeded in-memory files) (+ missions)
+- [x] Chapter 10 (seeded in-memory files) (+ missions) (2026-12-28)
+  - [x] Platform: a module's `files.ts` seeds files for `PythonPanel` (shows them above the code and the files a
+        run wrote after it), `TraceSpec.files` (StepPlayer shows them; live retraces get them) and
+        `<Predict … files={files.x}>` (`predict.test.ts` runs it with them); 31 doc names
+  - [x] 5 modules, EN/DE, claims pinned; `encoding="utf-8"` everywhere, `newline=""` for csv; only relative paths and
+        `sorted()` listings (temp working directory); error texts of `IsADirectoryError`/`FileExistsError` not claimed
+  - [x] 4 missions (`io`: shopping list, save a setting (JSON, `writes`); `function`: points per player (csv),
+        find the times (re)) and 7 glossary terms
 
 ### Phase 5 – Advanced part
 
@@ -268,3 +275,12 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - `errors/exception-hierarchy`: `except (KeyError, IndexError):`; the full tree via `__mro__` (after chapter 11).
 - `errors/defensive-input`: a menu loop; "at most 3 tries" with `for` … `else`; validating a dict record into a list of
   problems; `assert` on a function's result.
+- `files-data/text-files`: `readline()`/`readlines()`; `enumerate` for line numbers; a log with a timestamp from
+  `datetime`; mode `"x"`; `print(..., file=f, end="")`; a step-through of `"w"` wiping a file.
+- `files-data/csv`: `DictWriter` (`writeheader`, `writerow`); `delimiter=";"`; filtering and sorting a list of dicts
+  read from CSV; `fieldnames=` for a file without a header; `float` prices with `round`.
+- `files-data/json`: a to-do list of dicts in a file; `ensure_ascii=False` for umlauts; `sort_keys=True`;
+  `TypeError` for sets and dates (and `default=`); `json.loads` of a bare number or string.
+- `files-data/pathlib`: `with_suffix`; `rglob`; `Path.unlink()`; `shutil` copy/move; `os.path` as the older style.
+- `files-data/re`: named groups and `groupdict()`; `re.compile`; `re.split`; `re.IGNORECASE`; `\b`; alternation `|`;
+  `re.finditer`; `\D`, `\W`, `\S`; a date-validation mission with `fullmatch`.

@@ -32,6 +32,7 @@ export const pythonDocs = {
 	hex: ['library/functions.html#hex', 'hex()', 'api'],
 	range: ['library/stdtypes.html#range', 'range()', 'api'],
 	sum: ['library/functions.html#sum', 'sum()', 'api'],
+	next: ['library/functions.html#next', 'next()', 'api'],
 	max: ['library/functions.html#max', 'max()', 'api'],
 	min: ['library/functions.html#min', 'min()', 'api'],
 	help: ['library/functions.html#help', 'help()', 'api'],

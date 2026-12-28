@@ -1,0 +1,556 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"total": {
+			"spec": "f2c4dd91133def61",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/monday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4200\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/monday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "4200",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4200\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/monday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "4200",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4200\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/tuesday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "4200",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'6100\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/tuesday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "10300",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'6100\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/tuesday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "10300",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'6100\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/tuesday.txt')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "Path",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "10300",
+										"type": "int"
+									}
+								},
+								{
+									"name": "path",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "text",
+									"value": {
+										"repr": "'6100\\n'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Path",
+							"bases": ["PurePath"],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "PosixPath",
+							"kind": "object",
+							"repr": "PosixPath('logs/tuesday.txt')"
+						}
+					],
+					"out": "10300\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

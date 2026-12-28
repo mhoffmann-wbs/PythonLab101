@@ -209,6 +209,41 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		expect(last('assert 1 > 2, "no"')).toBe('AssertionError: no');
 	});
 
+	it('files and data formats', () => {
+		const files = { 'notes.txt': 'milk\neggs\n' };
+		const run = (code: string) => runProgram(code, { files });
+		expect(
+			run(
+				'with open("notes.txt", encoding="utf-8") as f:\n    print(repr(f.read()))\nprint(f.closed)'
+			).stdout
+		).toBe("'milk\\neggs\\n'\nTrue\n");
+		expect(
+			run(
+				'with open("notes.txt", encoding="utf-8") as f:\n    for line in f:\n        print(repr(line))'
+			).stdout
+		).toBe("'milk\\n'\n'eggs\\n'\n");
+		expect(run('open("notes.txt", "w", encoding="utf-8")').files['notes.txt']).toBe('');
+		expect(
+			run('with open("notes.txt", "a", encoding="utf-8") as f:\n    f.write("tea")').files[
+				'notes.txt'
+			]
+		).toBe('milk\neggs\ntea');
+		expect(py('import csv\nprint(next(csv.reader(["a,\\"b, c\\",7"])))')).toBe(
+			"['a', 'b, c', '7']"
+		);
+		expect(
+			py('import json\nprint(json.loads(\'[1, 2.5, "x", true, false, null, {"k": []}]\'))')
+		).toBe("[1, 2.5, 'x', True, False, None, {'k': []}]");
+		expect(py('from pathlib import Path\nprint(Path("logs") / "monday.txt")')).toBe(
+			'logs/monday.txt'
+		);
+		expect(
+			py(
+				'import re\nt = "3 and 12"\nprint(re.search(r"\\d+", t).group(), re.findall(r"\\d+", t), re.search(r"x", t), re.sub(r"\\d+", "#", t))'
+			)
+		).toBe("3 ['3', '12'] None # and #");
+	});
+
 	it('input(): returns a string, even for digits', () => {
 		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
 			'? str\n'
