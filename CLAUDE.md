@@ -111,6 +111,12 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   `heap: 'all'` (None/True/False always inline). Limits: 200 steps, 30 items per container, 80 objects per step.
   CPython and Pyodide give identical JSON (checked); `traceSnippets()` pins `PYTHONHASHSEED=0`, so a live retrace in
   Pyodide may order a set of strings differently. Tests: `trace.test.ts`.
+- **Step-through UI** (`src/lib/viz/`): `<StepPlayer spec={specs.x} trace={traces.traces.x} />` (with
+  `import specs from './traces.ts'` and `import traces from './traces.generated.json'`) shows the code with the next
+  (▶) and last (✓) line, step chips, back/play/next, the sentences from `steps.ts` (`describeStep`, pinned in
+  `steps.test.ts`), `MemoryView` and the output so far; "Edit code" retraces in Pyodide. `MemoryView` keys frames and
+  objects by id (flip) and draws arrows from layout offsets. `<Predict code={…} output={…}>question</Predict>`
+  (`ui/Predict.svelte`): guess, then reveal; pin `output` in the module test.
 
 ## Verifying UI changes
 

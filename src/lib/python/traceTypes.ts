@@ -38,7 +38,7 @@ export type HeapObject = { id: number; type: string } & (
 			/** A function defined in the code (or a lambda); `builtin` for print, len, math.sqrt, … */
 			kind: 'function';
 			name: string;
-			/** The parameter list, e.g. "(items, factor=2)"; null for built-in functions. */
+			/** The parameter list, defaults as "…" (e.g. "(items, factor=…)"); null for built-in functions. */
 			params: string | null;
 			builtin: boolean;
 			/** Default values of parameters (the mutable-default trap lives here). */

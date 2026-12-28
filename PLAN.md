@@ -129,7 +129,9 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - [x] Heap tracer (`trace.py`) and its JSON schema (`traceTypes.ts`); `gen_traces.mjs` + staleness test
       (`modules/traces.test.ts`: hashes of tracer and spec, re-recording in `.venv` gives the same JSON); the runtime
       takes `trace` for live retraces. CPython and Pyodide traces identical on 10 probe snippets (2026-12-28)
-- [ ] `MemoryView` + `StepPlayer`; live retrace of edited code; `<Predict>`
+- [x] `MemoryView` + `StepPlayer`; live retrace of edited code; `<Predict>` (`viz/steps.ts`: one or two sentences
+      per step in EN/DE, changed names/objects, output so far; step chips up to 40 steps, a slider beyond). Checked
+      with a temporary demo in both themes, `W=500`, live retrace; a11y zero (2026-12-28)
 - [ ] ⭐ `values/variables-and-names` (reference module) and `values/input-and-conversion`
 
 ### Phase 2 – Reference chapters, missions, sandbox

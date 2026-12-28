@@ -16,6 +16,14 @@ _SCALARS = (int, float, complex, str, bytes, range)
 _SINGLETONS = (type(None), bool)
 
 
+class _Dots:
+    def __repr__(self):
+        return "…"
+
+
+_DOTS = _Dots()
+
+
 class _TraceLimit(BaseException):
     """Stops a trace that reaches its step budget. Not an Exception, so the code can't catch it."""
 
@@ -144,7 +152,10 @@ class _Heap:
     def function(self, f):
         code = f.__code__
         try:
-            params = str(inspect.signature(f))
+            # Defaults show as "…": their values are drawn as arrows under "default values".
+            sig = inspect.signature(f)
+            dots = [p.replace(default=_DOTS) if p.default is not p.empty else p for p in sig.parameters.values()]
+            params = str(sig.replace(parameters=dots, return_annotation=sig.empty))
         except (TypeError, ValueError):
             params = None
         positional = code.co_varnames[: code.co_argcount]
