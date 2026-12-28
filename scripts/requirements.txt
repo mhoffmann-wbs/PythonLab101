@@ -1,0 +1,6 @@
+# Packages for the ecosystem chapter's tests, at the versions of the Pyodide build in
+# src/lib/python/pyodide.worker.ts (v314.0.7, Python 3.14), so tests and browser agree.
+# The .venv itself must be Python 3.14: python3.14 -m venv .venv
+numpy==2.4.6
+pandas==3.0.2
+matplotlib==3.10.8
