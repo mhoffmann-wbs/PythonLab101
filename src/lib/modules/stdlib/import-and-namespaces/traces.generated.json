@@ -1,0 +1,566 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"imports": {
+			"spec": "d0f1d10af9b9fc57",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "radius",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "radius",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"repr": "12.566370614359172",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "radius",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"repr": "12.566370614359172",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "12.57\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "radius",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"repr": "12.566370614359172",
+										"type": "float"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "5.0",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "radius",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"repr": "12.566370614359172",
+										"type": "float"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "5.0",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "5.0\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "sqrt",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "m",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "radius",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"repr": "12.566370614359172",
+										"type": "float"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "5.0",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "builtin_function_or_method",
+							"kind": "function",
+							"name": "sqrt",
+							"params": null,
+							"builtin": true,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "3.0 True\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

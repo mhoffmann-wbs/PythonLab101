@@ -1,0 +1,778 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"loan": {
+			"spec": "c2c9627d3411bc94",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "due",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						},
+						{
+							"id": 5,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 18)"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "due",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						},
+						{
+							"id": 5,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 18)"
+						}
+					],
+					"out": "2027-01-18\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "due",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "today",
+									"value": {
+										"ref": 6
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						},
+						{
+							"id": 5,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 18)"
+						},
+						{
+							"id": 6,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 4)"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "due",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "today",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "left",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						},
+						{
+							"id": 5,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 18)"
+						},
+						{
+							"id": 6,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 4)"
+						},
+						{
+							"id": 7,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=14)"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "due",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "today",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "left",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						},
+						{
+							"id": 5,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 18)"
+						},
+						{
+							"id": 6,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 4)"
+						},
+						{
+							"id": 7,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=14)"
+						}
+					],
+					"out": "14\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "date",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "timedelta",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "borrowed",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "loan",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "due",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "today",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "left",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "date",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 2,
+							"type": "type",
+							"kind": "class",
+							"name": "timedelta",
+							"bases": [],
+							"attrs": []
+						},
+						{
+							"id": 3,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2026, 12, 28)"
+						},
+						{
+							"id": 4,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=21)"
+						},
+						{
+							"id": 5,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 18)"
+						},
+						{
+							"id": 6,
+							"type": "date",
+							"kind": "object",
+							"repr": "datetime.date(2027, 1, 4)"
+						},
+						{
+							"id": 7,
+							"type": "timedelta",
+							"kind": "object",
+							"repr": "datetime.timedelta(days=14)"
+						}
+					],
+					"out": "True\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

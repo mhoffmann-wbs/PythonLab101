@@ -1,0 +1,1027 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"distance": {
+			"spec": "439acd4f5549bfe0",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "distance",
+							"line": 5,
+							"vars": [
+								{
+									"name": "a",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "b",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "distance",
+							"line": 6,
+							"vars": [
+								{
+									"name": "a",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "b",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "dx",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "distance",
+							"line": 7,
+							"vars": [
+								{
+									"name": "a",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "b",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "dx",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "dy",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "distance",
+							"line": 7,
+							"vars": [
+								{
+									"name": "a",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "b",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "dx",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "dy",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "5.0",
+						"type": "float"
+					}
+				},
+				{
+					"event": "line",
+					"line": 13,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "walk",
+									"value": {
+										"repr": "5.0",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 14,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 14,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "walk",
+									"value": {
+										"repr": "5.0",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "5.0\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "math",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "distance",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "home",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "cafe",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "walk",
+									"value": {
+										"repr": "5.0",
+										"type": "float"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "math"
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "distance",
+							"params": "(a, b)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "4",
+									"type": "int"
+								},
+								{
+									"repr": "6",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "5.0\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

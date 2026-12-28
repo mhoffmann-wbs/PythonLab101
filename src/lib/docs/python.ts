@@ -52,6 +52,41 @@ export const pythonDocs = {
 	KeyError: ['library/exceptions.html#KeyError', 'KeyError', 'api'],
 	TypeError: ['library/exceptions.html#TypeError', 'TypeError', 'api'],
 	'lib:json': ['library/json.html', 'json', 'api'],
+	'lib:math': ['library/math.html', 'math', 'api'],
+	'lib:random': ['library/random.html', 'random', 'api'],
+	'lib:datetime': ['library/datetime.html', 'datetime', 'api'],
+	'lib:collections': ['library/collections.html', 'collections', 'api'],
+	'lib:index': ['library/index.html', 'standard library index', 'guide'],
+	dir: ['library/functions.html#dir', 'dir()', 'api'],
+	ModuleNotFoundError: [
+		'library/exceptions.html#ModuleNotFoundError',
+		'ModuleNotFoundError',
+		'api'
+	],
+	AttributeError: ['library/exceptions.html#AttributeError', 'AttributeError', 'api'],
+	'math.sqrt': ['library/math.html#math.sqrt', 'math.sqrt()', 'api'],
+	'math.isclose': ['library/math.html#math.isclose', 'math.isclose()', 'api'],
+	'random.seed': ['library/random.html#random.seed', 'random.seed()', 'api'],
+	'random.choice': ['library/random.html#random.choice', 'random.choice()', 'api'],
+	'random.randint': ['library/random.html#random.randint', 'random.randint()', 'api'],
+	'datetime.date': ['library/datetime.html#date-objects', 'date objects', 'guide'],
+	'datetime.timedelta': ['library/datetime.html#timedelta-objects', 'timedelta objects', 'guide'],
+	'datetime.strftime': [
+		'library/datetime.html#strftime-and-strptime-behavior',
+		'strftime() and strptime() behavior',
+		'guide'
+	],
+	'collections.Counter': ['library/collections.html#collections.Counter', 'Counter', 'api'],
+	'collections.defaultdict': [
+		'library/collections.html#collections.defaultdict',
+		'defaultdict',
+		'api'
+	],
+	'collections.namedtuple': [
+		'library/collections.html#collections.namedtuple',
+		'namedtuple()',
+		'api'
+	],
 	// Built-in types
 	'types:numeric': [
 		'library/stdtypes.html#numeric-types-int-float-complex',
@@ -120,6 +155,8 @@ export const pythonDocs = {
 	],
 	'tutorial:sets': ['tutorial/datastructures.html#sets', 'Sets', 'guide'],
 	'tutorial:dictionaries': ['tutorial/datastructures.html#dictionaries', 'Dictionaries', 'guide'],
+	'tutorial:modules': ['tutorial/modules.html', 'Modules', 'guide'],
+	'tutorial:stdlib': ['tutorial/stdlib.html', 'Brief tour of the standard library', 'guide'],
 	'tutorial:looping': [
 		'tutorial/datastructures.html#looping-techniques',
 		'Looping techniques',
@@ -287,6 +324,11 @@ export const pythonDocs = {
 	'reference:subscriptions': ['reference/expressions.html#subscriptions', 'Subscriptions', 'guide'],
 	'reference:slicings': ['reference/expressions.html#slicings', 'Slicings', 'guide'],
 	'reference:del': ['reference/simple_stmts.html#the-del-statement', 'The del statement', 'guide'],
+	'reference:import': [
+		'reference/simple_stmts.html#the-import-statement',
+		'The import statement',
+		'guide'
+	],
 	'reference:membership': [
 		'reference/expressions.html#membership-test-operations',
 		'Membership test operations',
@@ -352,6 +394,8 @@ export const pythonDocs = {
 	'glossary:immutable': ['glossary.html#term-immutable', 'immutable', 'guide'],
 	'glossary:hashable': ['glossary.html#term-hashable', 'hashable', 'guide'],
 	'glossary:dictionary': ['glossary.html#term-dictionary', 'dictionary', 'guide'],
+	'glossary:module': ['glossary.html#term-module', 'module', 'guide'],
+	'glossary:namespace': ['glossary.html#term-namespace', 'namespace', 'guide'],
 	'glossary:sequence': ['glossary.html#term-sequence', 'sequence', 'guide'],
 	'glossary:list-comprehension': [
 		'glossary.html#term-list-comprehension',

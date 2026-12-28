@@ -1,0 +1,593 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"raffle": {
+			"spec": "173d5c57c4d951a9",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								},
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "queue",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								},
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "queue",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "queue",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "None\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "queue",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['Dev', 'Ben', 'Ana', 'Cleo']\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "queue",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								},
+								{
+									"name": "winner",
+									"value": {
+										"repr": "'Dev'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "random",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "names",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "queue",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "result",
+									"value": {
+										"repr": "None",
+										"type": "NoneType"
+									}
+								},
+								{
+									"name": "winner",
+									"value": {
+										"repr": "'Dev'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "module",
+							"kind": "module",
+							"name": "random"
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Dev'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ben'",
+									"type": "str"
+								},
+								{
+									"repr": "'Ana'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cleo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "Dev\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

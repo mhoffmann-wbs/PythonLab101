@@ -69,7 +69,7 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 7. **`functions`**: ✅ why-functions (C), ✅ def-and-return (M), ✅ parameters-and-arguments (M: the mutable
    default), ✅ args-kwargs, ✅ scope (M), ✅ recursion (M)
 8. **`errors`**: exceptions-intro (C), try-except, exception-hierarchy, defensive-input (C, `assert`)
-9. **`stdlib`**: import-and-namespaces (M), math, random, datetime, collections-module
+9. **`stdlib`**: ✅ import-and-namespaces (M), ✅ math, ✅ random, ✅ datetime, ✅ collections-module
 10. **`files-data`**: text-files, csv, json, pathlib, re
 11. **`objects`**: objects-and-methods (M), classes-init (M), class-vs-instance-vars (M), inheritance-isinstance (M),
     reading-library-objects (C: `fit`/`predict`, `repr`, `dir`)
@@ -157,6 +157,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 5 missions (3 `io`: top three, undo list, above average) and 10 glossary terms (2026-12-28)
   - [x] Chapter 6 modules (2026-12-28): 5 modules, EN/DE, claims pinned; no `def` (chapter 7 comes later)
   - [x] Chapter 6 missions (3 `io`: vote tally, phone book, both parties) and 7 glossary terms (2026-12-28)
+  - [x] Chapter 9 modules (2026-12-28): 5 modules, EN/DE, claims pinned; `random` claims only after `seed`, no
+        claims about `today()`/`now()`
 
 ### Phase 4 – Files & standard library
 
@@ -237,3 +239,12 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - `collections/dict-iteration`: counting words with `split()`; the top scorer over `items()`; inverting a dict.
 - `collections/nested-data`: a dict of dicts (id → record); grouping records into a dict of lists; `json.loads`
   of a small string; sorting records by a field (after chapter 12, needs `key=`).
+- `stdlib/import-and-namespaces`: `from math import sqrt as root`; `help(math.sqrt)`; your own `math.py` hiding the
+  real module; submodules (`os.path`).
+- `stdlib/math`: `factorial`, `gcd`, `log`/`e`, `trunc`, `inf`/`isnan`, `prod`/`fsum`; Manhattan distance with `abs`;
+  `round(1234, -2)`.
+- `stdlib/random`: two dice 1000 times counted with a dict; guess-the-number; `uniform`; `choices` vs. `sample`.
+- `stdlib/datetime`: `strptime`; days to a birthday with `replace(year=...)`; weekend check with `weekday()`;
+  sorting dates; `timedelta(hours=...)` and `total_seconds()`.
+- `stdlib/collections-module`: `Counter.update`/`subtract`/`total()`; `deque`; `defaultdict(int)`; namedtuple
+  `_replace`/`_asdict`.
