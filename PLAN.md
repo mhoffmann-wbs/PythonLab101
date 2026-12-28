@@ -53,19 +53,21 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 
 **M** = centred on the memory step-through, **C** = a general programming-concept lesson. ✅ = built.
 
-0. **`start`** Programs & Python: what-is-a-program (C), interpreter-and-repl (C), ✅ first-script,
-   algorithm-recipe (C), reading-error-messages (C)
-1. **`values`** Values & variables: literals-and-types, ⭐ variables-and-names (M, C; the reference module),
-   operators-and-expressions, input-and-conversion (M), numbers-bits-notation
-2. **`decisions`**: booleans-comparisons, if-else, elif-chains, nested-and-compound, debugging-by-hand (C)
-3. **`loops`**: while-loop (M), for-and-range (M), loop-patterns (C), break-continue-pass, loop-else
+0. **`start`** Programs & Python: ✅ what-is-a-program (C), ✅ interpreter-and-repl (C), ✅ first-script,
+   ✅ algorithm-recipe (C), ✅ reading-error-messages (C)
+1. **`values`** Values & variables: ✅ literals-and-types, ✅ ⭐ variables-and-names (M, C; the reference
+   module), ✅ operators-and-expressions, ✅ input-and-conversion (M), ✅ numbers-bits-notation
+2. **`decisions`**: ✅ booleans-comparisons, ✅ if-else, ✅ elif-chains, ✅ nested-and-compound,
+   ✅ debugging-by-hand (C)
+3. **`loops`**: ✅ while-loop (M), ✅ for-and-range (M), ✅ loop-patterns (C), ✅ break-continue-pass,
+   ✅ loop-else
 4. **`text`**: string-basics (M), string-methods, formatting, text-checks (`is…()`, ordering, `ord`/`chr`, Unicode)
 5. **`lists`**: list-basics, list-mutation (M: aliasing vs. copy), sort-and-search, nested-lists (M: the shared-row
    trap), list-comprehensions
 6. **`collections`** Tuples, sets & dicts: tuples, sets, dict-basics (M), dict-iteration, nested-data (M: list of
    dicts, a JSON-like shape, the bridge to pandas)
-7. **`functions`**: why-functions (C), def-and-return (M), parameters-and-arguments (M: the mutable default),
-   args-kwargs, scope (M), recursion (M)
+7. **`functions`**: ✅ why-functions (C), ✅ def-and-return (M), ✅ parameters-and-arguments (M: the mutable
+   default), ✅ args-kwargs, ✅ scope (M), ✅ recursion (M)
 8. **`errors`**: exceptions-intro (C), try-except, exception-hierarchy, defensive-input (C, `assert`)
 9. **`stdlib`**: import-and-namespaces (M), math, random, datetime, collections-module
 10. **`files-data`**: text-files, csv, json, pathlib, re
@@ -138,7 +140,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 
 ### Phase 2 – Reference chapters, missions, sandbox
 
-- [ ] Chapters 0–3 and 7 (frames and the call stack)
+- [x] Chapters 0–3 and 7 (frames and the call stack) (2026-12-28): 23 modules, EN/DE, claims pinned;
+      glossary +50 terms (`terms.test.ts` pins their claims)
 - [ ] Mission grader (port of PCEP's `exercises/check.ts`), mission list and pages, progress in localStorage,
       missions for those chapters, `missions.test.ts`
 - [ ] Sandbox: step-through, `input()`, files, history in localStorage
@@ -175,3 +178,35 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   augmented assignment (`count += 1`); `del name`; a step-through with `id()` (careful: small ints are cached).
 - `values/input-and-conversion`: `round()` for a float result; `bool("False")` is `True`; `int("0x1A", 16)`
   (bases, links to `numbers-bits-notation`); `print(..., sep="")` to glue the answer to text.
+- `start/what-is-a-program`: a step-through of a three-instruction program with output so far; "instructions for
+  a robot" (ambiguous vs. precise steps).
+- `start/interpreter-and-repl`: `_` (the last value) in the REPL; a `help(print)` taste.
+- `start/algorithm-recipe`: cooking time (per kilo plus a fixed time); a hand-traced table of the bill program;
+  largest of three in words (for the decisions chapter).
+- `start/reading-error-messages`: an error inside a function (two `File` lines); `IndentationError`; doc links per
+  exception type (`library/exceptions.html#NameError` etc., not in `python.ts` yet).
+- `values/literals-and-types`: `type()` after assignment as a step-through; `True + True`; `repr` vs. `print` of a
+  string.
+- `values/operators-and-expressions`: `divmod`, `round`, `abs`, `min`/`max` on numbers; `math.isclose` for floats
+  (stdlib chapter).
+- `values/numbers-bits-notation`: `permissions |= write` / `&= ~write` as rebinding; `format(n, "08b")`; two's
+  complement for `~x`.
+- `decisions/booleans-comparisons`: `0.1 + 0.2 == 0.3` is `False`; `is` vs. `==`; `in`.
+- `decisions/if-else`: the conditional expression `a if c else b`; checking `input()` text with `==`.
+- `decisions/elif-chains`: a ticket price by age; a menu choice from `input()`.
+- `decisions/nested-and-compound`: the leap-year rule; `in` with a tuple instead of `x == 1 or x == 2`.
+- `decisions/debugging-by-hand`: an off-by-one in an age check; a wrong `and`/`or`; `breakpoint()`.
+- `loops/while-loop`: a guessing game with `input()`; a `while True:` + `break` menu; halving until 1.
+- `loops/for-and-range`: `range(len(text))` with an index (`enumerate` in chapter 5).
+- `loops/loop-patterns`: an average (accumulator / counter); a flag variable (`found = False`); building a text
+  character by character.
+- `loops/break-continue-pass`: `continue` to skip invalid input; `pass` as a stub in an `if`.
+- `loops/loop-else`: "password contains a digit" once `isdigit()` is known; `while`-`else` with a retry counter.
+- `functions/why-functions`: a trace of `def` creating the function object, then two calls.
+- `functions/def-and-return`: `return a, b` and unpacking the result.
+- `functions/parameters-and-arguments`: keyword-only parameters (`def f(*, a)`); a docstring and `help()`.
+- `functions/args-kwargs`: a step-through of unpacking in a call; a `print`-like function with `*args`.
+- `functions/scope`: a nested function reading an enclosing variable (bridge to closures); a step-through of
+  `global`.
+- `functions/recursion`: a Fibonacci call tree (why it is slow); a recursive sum over a nested list; the same task
+  as a loop.

@@ -26,8 +26,8 @@ export const terms: GlossaryTerm[] = [
 			en: 'A name followed by parentheses, such as print("hi"): it runs the function with the values in the parentheses (the arguments).',
 			de: 'Ein Name mit runden Klammern dahinter, etwa print("hi"): Er führt die Funktion mit den Werten in den Klammern aus (den Argumenten).'
 		},
-		modules: ['start/first-script'],
-		docs: ['print']
+		modules: ['start/first-script', 'functions/why-functions'],
+		docs: ['print', 'reference:calls']
 	},
 	{
 		id: 'string',
@@ -36,8 +36,8 @@ export const terms: GlossaryTerm[] = [
 			en: 'A piece of text: characters between quotes, "like this" or \'like this\'. The quotes are not part of the text.',
 			de: 'Ein Stück Text: Zeichen zwischen Anführungszeichen, "so" oder \'so\'. Die Anführungszeichen gehören nicht zum Text.'
 		},
-		modules: ['start/first-script'],
-		docs: ['tutorial:strings']
+		modules: ['start/first-script', 'values/literals-and-types'],
+		docs: ['tutorial:strings', 'reference:string-literals']
 	},
 	{
 		id: 'comment',
@@ -114,6 +114,539 @@ export const terms: GlossaryTerm[] = [
 		modules: ['values/input-and-conversion'],
 		docs: ['input'],
 		see: ['type-conversion']
+	},
+	{
+		id: 'program',
+		term: { en: 'program', de: 'Programm' },
+		definition: {
+			en: 'A list of precise instructions that a computer carries out in order.',
+			de: 'Eine Liste präziser Anweisungen, die ein Computer der Reihe nach ausführt.'
+		},
+		modules: ['start/what-is-a-program'],
+		docs: ['tutorial:appetite'],
+		see: ['source-code']
+	},
+	{
+		id: 'source-code',
+		term: { en: 'source code', de: 'Quellcode' },
+		definition: {
+			en: 'The text of a program, written in a programming language such as Python.',
+			de: 'Der Text eines Programms, geschrieben in einer Programmiersprache wie Python.'
+		},
+		modules: ['start/what-is-a-program'],
+		see: ['program']
+	},
+	{
+		id: 'interpreter',
+		term: { en: 'interpreter', de: 'Interpreter' },
+		definition: {
+			en: 'The program that reads Python code and carries it out, line by line.',
+			de: 'Das Programm, das Python-Code liest und Zeile für Zeile ausführt.'
+		},
+		modules: ['start/interpreter-and-repl'],
+		docs: ['glossary:interpreted', 'tutorial:interpreter'],
+		see: ['script', 'repl']
+	},
+	{
+		id: 'script',
+		term: { en: 'script', de: 'Skript' },
+		definition: {
+			en: 'A file of Python code that runs from top to bottom. In a script only print() shows something; a value on its own line shows nothing.',
+			de: 'Eine Datei mit Python-Code, die von oben nach unten läuft. In einem Skript zeigt nur print() etwas an; ein Wert allein in einer Zeile zeigt nichts.'
+		},
+		modules: ['start/interpreter-and-repl', 'start/first-script'],
+		docs: ['tutorial:interpreter'],
+		see: ['repl']
+	},
+	{
+		id: 'repl',
+		term: { en: 'REPL (interactive mode)', de: 'REPL (interaktiver Modus)' },
+		definition: {
+			en: 'Python with the >>> prompt: it reads a line, runs it, prints the value of an expression typed on its own, and waits for the next line.',
+			de: 'Python mit der Eingabeaufforderung >>>: Es liest eine Zeile, führt sie aus, zeigt den Wert eines allein getippten Ausdrucks und wartet auf die nächste Zeile.'
+		},
+		modules: ['start/interpreter-and-repl'],
+		docs: ['glossary:repl', 'tutorial:interactive'],
+		see: ['script']
+	},
+	{
+		id: 'algorithm',
+		term: { en: 'algorithm', de: 'Algorithmus' },
+		definition: {
+			en: 'A finite, unambiguous, ordered list of steps that solves a problem, like a recipe.',
+			de: 'Eine endliche, eindeutige, geordnete Folge von Schritten, die ein Problem löst, wie ein Rezept.'
+		},
+		modules: ['start/algorithm-recipe'],
+		see: ['decomposition']
+	},
+	{
+		id: 'decomposition',
+		term: { en: 'decomposition', de: 'Zerlegung' },
+		definition: {
+			en: 'Cutting a big problem into small steps that are each easy to solve.',
+			de: 'Ein großes Problem in kleine Schritte zerlegen, die jeweils leicht zu lösen sind.'
+		},
+		modules: ['start/algorithm-recipe', 'functions/why-functions'],
+		see: ['algorithm']
+	},
+	{
+		id: 'traceback',
+		term: { en: 'traceback', de: 'Traceback' },
+		definition: {
+			en: "Python's report of an error: where it happened, and on the last line the type of the error and its message.",
+			de: 'Pythons Bericht über einen Fehler: wo er passiert ist und in der letzten Zeile die Art des Fehlers und seine Meldung.'
+		},
+		modules: ['start/reading-error-messages'],
+		docs: ['tutorial:errors', 'exceptions'],
+		see: ['syntax-error', 'runtime-error']
+	},
+	{
+		id: 'syntax-error',
+		term: { en: 'syntax error', de: 'Syntaxfehler' },
+		definition: {
+			en: 'Code that is not valid Python. Python finds it before anything runs, so nothing is printed.',
+			de: 'Code, der kein gültiges Python ist. Python findet ihn, bevor etwas läuft, also wird nichts ausgegeben.'
+		},
+		modules: ['start/reading-error-messages', 'decisions/if-else'],
+		docs: ['tutorial:syntax-errors'],
+		see: ['traceback', 'runtime-error']
+	},
+	{
+		id: 'runtime-error',
+		term: { en: 'runtime error (exception)', de: 'Laufzeitfehler (Exception)' },
+		definition: {
+			en: 'An error while the program runs, such as NameError or ZeroDivisionError. The lines before it have already run and printed.',
+			de: 'Ein Fehler, während das Programm läuft, etwa NameError oder ZeroDivisionError. Die Zeilen davor sind schon gelaufen und haben ausgegeben.'
+		},
+		modules: ['start/reading-error-messages'],
+		docs: ['tutorial:exceptions', 'exceptions'],
+		see: ['traceback', 'syntax-error']
+	},
+	{
+		id: 'literal',
+		term: { en: 'literal', de: 'Literal' },
+		definition: {
+			en: 'A value written directly in the code, such as 42, 3.5, "tea" or True.',
+			de: 'Ein Wert, der direkt im Code steht, etwa 42, 3.5, "tea" oder True.'
+		},
+		modules: ['values/literals-and-types'],
+		docs: ['reference:literals'],
+		see: ['type']
+	},
+	{
+		id: 'escape-sequence',
+		term: { en: 'escape sequence', de: 'Escape-Sequenz' },
+		definition: {
+			en: 'A backslash and a character that stand for something hard to type inside a string: \\n is a line break, \\" a double quote.',
+			de: 'Ein Backslash und ein Zeichen, die in einem String für etwas schwer Tippbares stehen: \\n ist ein Zeilenumbruch, \\" ein doppeltes Anführungszeichen.'
+		},
+		modules: ['values/literals-and-types'],
+		docs: ['reference:string-literals'],
+		see: ['string']
+	},
+	{
+		id: 'none',
+		term: { en: 'None', de: 'None' },
+		definition: {
+			en: 'The value that means "no value here". A function without return gives None.',
+			de: 'Der Wert, der „hier ist kein Wert“ bedeutet. Eine Funktion ohne return gibt None zurück.'
+		},
+		modules: ['values/literals-and-types', 'functions/def-and-return'],
+		docs: ['None'],
+		see: ['return-value']
+	},
+	{
+		id: 'expression',
+		term: { en: 'expression', de: 'Ausdruck' },
+		definition: {
+			en: 'Code that works out to a value, such as 7 * 6 or price > 10.',
+			de: 'Code, der sich zu einem Wert ausrechnen lässt, etwa 7 * 6 oder price > 10.'
+		},
+		modules: ['values/operators-and-expressions'],
+		docs: ['reference:arithmetic'],
+		see: ['operator']
+	},
+	{
+		id: 'operator',
+		term: { en: 'operator', de: 'Operator' },
+		definition: {
+			en: 'A symbol that combines values into a new value: + - * / // % ** for numbers, == < for comparisons, and/or/not for truth values.',
+			de: 'Ein Zeichen, das Werte zu einem neuen Wert verbindet: + - * / // % ** für Zahlen, == < für Vergleiche, and/or/not für Wahrheitswerte.'
+		},
+		modules: ['values/operators-and-expressions'],
+		docs: ['reference:arithmetic', 'types:numeric'],
+		see: ['expression', 'precedence']
+	},
+	{
+		id: 'precedence',
+		term: { en: 'precedence', de: 'Vorrang' },
+		definition: {
+			en: 'Which operator is worked out first: ** before * and /, before + and -. Parentheses come first of all.',
+			de: 'Welcher Operator zuerst ausgerechnet wird: ** vor * und /, vor + und -. Klammern gehen allem vor.'
+		},
+		modules: ['values/operators-and-expressions', 'decisions/nested-and-compound'],
+		docs: ['reference:precedence'],
+		see: ['operator']
+	},
+	{
+		id: 'floor-division',
+		term: { en: 'floor division and remainder', de: 'Ganzzahldivision und Rest' },
+		definition: {
+			en: '// divides and rounds down to a whole number, % gives the remainder: 17 // 5 is 3, 17 % 5 is 2.',
+			de: '// teilt und rundet auf eine ganze Zahl ab, % gibt den Rest: 17 // 5 ist 3, 17 % 5 ist 2.'
+		},
+		modules: ['values/operators-and-expressions'],
+		docs: ['reference:arithmetic', 'divmod'],
+		see: ['operator']
+	},
+	{
+		id: 'augmented-assignment',
+		term: { en: 'augmented assignment', de: 'erweiterte Zuweisung' },
+		definition: {
+			en: 'count += 1 is short for count = count + 1: the name moves to the new value. -=, *= and the others work the same way.',
+			de: 'count += 1 ist kurz für count = count + 1: Der Name wandert zum neuen Wert. -=, *= und die anderen funktionieren genauso.'
+		},
+		modules: ['values/operators-and-expressions'],
+		docs: ['reference:augmented-assignment'],
+		see: ['assignment']
+	},
+	{
+		id: 'binary-hex',
+		term: { en: 'binary, octal, hexadecimal', de: 'binär, oktal, hexadezimal' },
+		definition: {
+			en: 'Whole numbers written in base 2, 8 or 16 with 0b, 0o or 0x: 0b101 is 5, 0xff is 255. bin(), oct() and hex() give them as text.',
+			de: 'Ganze Zahlen zur Basis 2, 8 oder 16, geschrieben mit 0b, 0o oder 0x: 0b101 ist 5, 0xff ist 255. bin(), oct() und hex() liefern sie als Text.'
+		},
+		modules: ['values/numbers-bits-notation'],
+		docs: ['reference:integer-literals', 'bin', 'hex'],
+		see: ['bitwise']
+	},
+	{
+		id: 'bitwise',
+		term: { en: 'bitwise operators', de: 'Bitoperatoren' },
+		definition: {
+			en: '& | ^ ~ << >> work on the binary digits (bits) of whole numbers. ~x is always -x - 1.',
+			de: '& | ^ ~ << >> arbeiten mit den Binärziffern (Bits) ganzer Zahlen. ~x ist immer -x - 1.'
+		},
+		modules: ['values/numbers-bits-notation'],
+		docs: ['reference:bitwise', 'types:bitwise'],
+		see: ['binary-hex']
+	},
+	{
+		id: 'scientific-notation',
+		term: { en: 'scientific notation', de: 'wissenschaftliche Notation' },
+		definition: {
+			en: '1.5e3 means 1.5 times 10 to the power of 3, so 1500.0. print shows very large and very small floats this way, such as 1e+16.',
+			de: '1.5e3 heißt 1.5 mal 10 hoch 3, also 1500.0. print zeigt sehr große und sehr kleine Floats so an, etwa 1e+16.'
+		},
+		modules: ['values/numbers-bits-notation'],
+		docs: ['reference:float-literals']
+	},
+	{
+		id: 'boolean',
+		term: { en: 'boolean (bool)', de: 'Wahrheitswert (bool)' },
+		definition: {
+			en: 'One of the two values True and False, the answer to a yes/no question. Comparisons give booleans.',
+			de: 'Einer der beiden Werte True und False, die Antwort auf eine Ja/Nein-Frage. Vergleiche ergeben Wahrheitswerte.'
+		},
+		modules: ['values/literals-and-types', 'decisions/booleans-comparisons'],
+		docs: ['bool', 'types:truth'],
+		see: ['comparison', 'truthiness']
+	},
+	{
+		id: 'comparison',
+		term: { en: 'comparison', de: 'Vergleich' },
+		definition: {
+			en: 'An expression with ==, !=, <, <=, > or >= that gives True or False. == compares, = assigns.',
+			de: 'Ein Ausdruck mit ==, !=, <, <=, > oder >=, der True oder False ergibt. == vergleicht, = weist zu.'
+		},
+		modules: ['decisions/booleans-comparisons'],
+		docs: ['reference:comparisons', 'types:comparisons'],
+		see: ['boolean']
+	},
+	{
+		id: 'condition',
+		term: { en: 'condition', de: 'Bedingung' },
+		definition: {
+			en: 'The expression after if, elif or while that decides whether a block runs.',
+			de: 'Der Ausdruck nach if, elif oder while, der entscheidet, ob ein Block läuft.'
+		},
+		modules: ['decisions/if-else', 'decisions/elif-chains'],
+		docs: ['reference:if', 'tutorial:if'],
+		see: ['block', 'comparison']
+	},
+	{
+		id: 'block',
+		term: { en: 'block and indentation', de: 'Block und Einrückung' },
+		definition: {
+			en: 'Lines indented by the same amount (four spaces by convention) after a line ending in a colon. They belong together, for example under if, while or def.',
+			de: 'Gleich weit eingerückte Zeilen (üblich sind vier Leerzeichen) nach einer Zeile mit Doppelpunkt. Sie gehören zusammen, etwa unter if, while oder def.'
+		},
+		modules: ['decisions/if-else'],
+		docs: ['reference:indentation'],
+		see: ['condition']
+	},
+	{
+		id: 'elif-chain',
+		term: { en: 'elif chain', de: 'elif-Kette' },
+		definition: {
+			en: 'if, elif … else: the conditions are checked from the top, and only the block of the first true one runs.',
+			de: 'if, elif … else: Die Bedingungen werden von oben geprüft, und nur der Block der ersten wahren läuft.'
+		},
+		modules: ['decisions/elif-chains'],
+		docs: ['tutorial:if'],
+		see: ['condition']
+	},
+	{
+		id: 'logical-operators',
+		term: { en: 'logical operators', de: 'logische Operatoren' },
+		definition: {
+			en: 'and, or and not combine truth values. not is worked out first, then and, then or.',
+			de: 'and, or und not verbinden Wahrheitswerte. not wird zuerst ausgewertet, dann and, dann or.'
+		},
+		modules: ['decisions/nested-and-compound'],
+		docs: ['reference:boolean', 'types:boolean-ops'],
+		see: ['short-circuit', 'truthiness']
+	},
+	{
+		id: 'truthiness',
+		term: { en: 'truthiness', de: 'Wahrheitsgehalt' },
+		definition: {
+			en: 'How a value counts in a condition: 0, 0.0, "" and None count as false, nearly everything else as true. bool(value) shows it.',
+			de: 'Wie ein Wert in einer Bedingung zählt: 0, 0.0, "" und None zählen als falsch, fast alles andere als wahr. bool(wert) zeigt es.'
+		},
+		modules: ['decisions/nested-and-compound'],
+		docs: ['types:truth', 'bool'],
+		see: ['boolean']
+	},
+	{
+		id: 'short-circuit',
+		term: { en: 'short-circuit evaluation', de: 'Kurzschlussauswertung' },
+		definition: {
+			en: 'and and or stop as soon as the result is clear; the right side is then not evaluated at all.',
+			de: 'and und or hören auf, sobald das Ergebnis feststeht; die rechte Seite wird dann gar nicht ausgewertet.'
+		},
+		modules: ['decisions/nested-and-compound'],
+		docs: ['reference:boolean'],
+		see: ['logical-operators']
+	},
+	{
+		id: 'debugging',
+		term: { en: 'bug and debugging', de: 'Bug und Debugging' },
+		definition: {
+			en: 'A bug is a mistake that makes a program do the wrong thing; debugging is finding and fixing it, for example by tracing the program by hand or with print().',
+			de: 'Ein Bug ist ein Fehler, durch den ein Programm das Falsche tut; Debugging heißt, ihn zu finden und zu beheben, etwa indem du das Programm von Hand oder mit print() verfolgst.'
+		},
+		modules: ['decisions/debugging-by-hand'],
+		docs: ['print']
+	},
+	{
+		id: 'while-loop',
+		term: { en: 'while loop', de: 'while-Schleife' },
+		definition: {
+			en: 'A loop that checks its condition before every round and runs its body as long as the condition is true.',
+			de: 'Eine Schleife, die vor jeder Runde ihre Bedingung prüft und ihren Rumpf ausführt, solange die Bedingung wahr ist.'
+		},
+		modules: ['loops/while-loop'],
+		docs: ['reference:while'],
+		see: ['for-loop', 'condition']
+	},
+	{
+		id: 'for-loop',
+		term: { en: 'for loop', de: 'for-Schleife' },
+		definition: {
+			en: 'A loop that takes the items of something (the numbers of a range, the characters of a string) one by one and runs its body once for each.',
+			de: 'Eine Schleife, die die Elemente von etwas (die Zahlen eines range, die Zeichen eines Strings) nacheinander nimmt und ihren Rumpf für jedes einmal ausführt.'
+		},
+		modules: ['loops/for-and-range'],
+		docs: ['reference:for', 'tutorial:for'],
+		see: ['while-loop', 'loop-variable', 'range']
+	},
+	{
+		id: 'loop-variable',
+		term: { en: 'loop variable', de: 'Schleifenvariable' },
+		definition: {
+			en: 'The name a for loop points to the next item in every round. After the loop it keeps the last item.',
+			de: 'Der Name, den eine for-Schleife in jeder Runde auf das nächste Element zeigen lässt. Nach der Schleife behält er das letzte Element.'
+		},
+		modules: ['loops/for-and-range'],
+		docs: ['reference:for'],
+		see: ['for-loop']
+	},
+	{
+		id: 'range',
+		term: { en: 'range()', de: 'range()' },
+		definition: {
+			en: 'Gives whole numbers from a start up to a stop, without the stop itself: range(4) is 0, 1, 2, 3, and range(2, 10, 3) is 2, 5, 8.',
+			de: 'Liefert ganze Zahlen von einem Start bis zu einem Stopp, ohne den Stopp selbst: range(4) ist 0, 1, 2, 3, und range(2, 10, 3) ist 2, 5, 8.'
+		},
+		modules: ['loops/for-and-range'],
+		docs: ['range', 'tutorial:range'],
+		see: ['for-loop']
+	},
+	{
+		id: 'accumulator',
+		term: { en: 'accumulator', de: 'Akkumulator' },
+		definition: {
+			en: 'A variable that gets a start value before a loop and collects a result round by round, such as a running total.',
+			de: 'Eine Variable, die vor einer Schleife einen Startwert bekommt und Runde für Runde ein Ergebnis sammelt, etwa eine laufende Summe.'
+		},
+		modules: ['loops/loop-patterns'],
+		docs: ['reference:augmented-assignment'],
+		see: ['augmented-assignment']
+	},
+	{
+		id: 'nested-loop',
+		term: { en: 'nested loop', de: 'verschachtelte Schleife' },
+		definition: {
+			en: 'A loop inside the body of another loop. The inner loop runs completely for every round of the outer one.',
+			de: 'Eine Schleife im Rumpf einer anderen. Die innere läuft für jede Runde der äußeren komplett durch.'
+		},
+		modules: ['loops/loop-patterns'],
+		docs: ['reference:for'],
+		see: ['for-loop']
+	},
+	{
+		id: 'break-continue',
+		term: { en: 'break and continue', de: 'break und continue' },
+		definition: {
+			en: 'break leaves the innermost loop at once; continue skips the rest of the current round and goes on with the next one.',
+			de: 'break verlässt die innerste Schleife sofort; continue überspringt den Rest der aktuellen Runde und macht mit der nächsten weiter.'
+		},
+		modules: ['loops/break-continue-pass'],
+		docs: ['reference:break', 'reference:continue', 'tutorial:break-continue'],
+		see: ['loop-else']
+	},
+	{
+		id: 'pass',
+		term: { en: 'pass', de: 'pass' },
+		definition: {
+			en: 'A statement that does nothing. It fills a block that must not be empty.',
+			de: 'Eine Anweisung, die nichts tut. Sie füllt einen Block, der nicht leer sein darf.'
+		},
+		modules: ['loops/break-continue-pass'],
+		docs: ['reference:pass', 'tutorial:pass'],
+		see: ['block']
+	},
+	{
+		id: 'loop-else',
+		term: { en: 'else on a loop', de: 'else bei Schleifen' },
+		definition: {
+			en: 'The else block of a for or while loop runs when the loop ended without break.',
+			de: 'Der else-Block einer for- oder while-Schleife läuft, wenn die Schleife ohne break zu Ende ging.'
+		},
+		modules: ['loops/loop-else'],
+		docs: ['tutorial:loop-else'],
+		see: ['break-continue']
+	},
+	{
+		id: 'function',
+		term: { en: 'function', de: 'Funktion' },
+		definition: {
+			en: 'A named block of code that you define once with def and run with a call as often as you like. Defining it runs nothing yet.',
+			de: 'Ein benannter Codeblock, den du einmal mit def definierst und mit einem Aufruf beliebig oft ausführst. Das Definieren führt noch nichts aus.'
+		},
+		modules: ['functions/why-functions', 'functions/def-and-return'],
+		docs: ['tutorial:functions', 'reference:def'],
+		see: ['function-call', 'parameter', 'return-value']
+	},
+	{
+		id: 'parameter',
+		term: { en: 'parameter', de: 'Parameter' },
+		definition: {
+			en: 'A name in the def line of a function. On every call it points to the argument given for it.',
+			de: 'Ein Name in der def-Zeile einer Funktion. Bei jedem Aufruf zeigt er auf das Argument, das dafür übergeben wird.'
+		},
+		modules: ['functions/def-and-return', 'functions/parameters-and-arguments'],
+		docs: ['glossary:parameter'],
+		see: ['argument', 'default-value']
+	},
+	{
+		id: 'argument',
+		term: { en: 'argument', de: 'Argument' },
+		definition: {
+			en: 'A value passed in a call. It goes to a parameter by its position or, written as name=value, by name (a keyword argument).',
+			de: 'Ein Wert, der in einem Aufruf übergeben wird. Er geht nach seiner Position an einen Parameter oder, als name=wert geschrieben, nach Namen (ein Schlüsselwortargument).'
+		},
+		modules: ['functions/def-and-return', 'functions/parameters-and-arguments'],
+		docs: ['glossary:argument', 'tutorial:keyword-args'],
+		see: ['parameter']
+	},
+	{
+		id: 'return-value',
+		term: { en: 'return value', de: 'Rückgabewert' },
+		definition: {
+			en: 'The value a function hands back to the place of the call with return. return also ends the function. Without return a function gives None.',
+			de: 'Der Wert, den eine Funktion mit return an die Stelle des Aufrufs zurückgibt. return beendet die Funktion auch. Ohne return gibt eine Funktion None zurück.'
+		},
+		modules: ['functions/def-and-return'],
+		docs: ['reference:return'],
+		see: ['function', 'none']
+	},
+	{
+		id: 'default-value',
+		term: { en: 'default value', de: 'Standardwert' },
+		definition: {
+			en: 'A value for a parameter in the def line, used when a call gives no argument for it. It is made once, when def runs, so a list as default is shared by all calls.',
+			de: 'Ein Wert für einen Parameter in der def-Zeile, der gilt, wenn ein Aufruf kein Argument dafür angibt. Er wird einmal angelegt, wenn def läuft, darum teilen sich alle Aufrufe eine Liste als Standardwert.'
+		},
+		modules: ['functions/parameters-and-arguments'],
+		docs: ['tutorial:default-args'],
+		see: ['parameter']
+	},
+	{
+		id: 'args-kwargs',
+		term: { en: '*args and **kwargs', de: '*args und **kwargs' },
+		definition: {
+			en: 'Parameters that collect the extra positional arguments of a call in a tuple (*args) and the extra keyword arguments in a dict (**kwargs).',
+			de: 'Parameter, die die zusätzlichen Positionsargumente eines Aufrufs in einem Tupel (*args) und die zusätzlichen Schlüsselwortargumente in einem Dict (**kwargs) sammeln.'
+		},
+		modules: ['functions/args-kwargs'],
+		docs: ['tutorial:arbitrary-args', 'tutorial:unpacking-args'],
+		see: ['argument']
+	},
+	{
+		id: 'frame',
+		term: { en: 'frame', de: 'Frame' },
+		definition: {
+			en: 'The box of names that one function call gets. It appears when the call starts and goes away when the call returns.',
+			de: 'Der Kasten mit den Namen, den ein Funktionsaufruf bekommt. Er entsteht beim Aufruf und verschwindet, wenn der Aufruf zurückkehrt.'
+		},
+		modules: ['functions/def-and-return', 'functions/scope'],
+		docs: ['tutorial:scopes'],
+		see: ['scope', 'call-stack']
+	},
+	{
+		id: 'scope',
+		term: { en: 'scope (local and global)', de: 'Gültigkeitsbereich (lokal und global)' },
+		definition: {
+			en: "Where a name can be used. A name assigned inside a function is local to that call's frame; a name assigned outside every function is global.",
+			de: 'Wo ein Name benutzt werden kann. Ein in einer Funktion zugewiesener Name ist lokal im Frame dieses Aufrufs; ein außerhalb aller Funktionen zugewiesener Name ist global.'
+		},
+		modules: ['functions/scope'],
+		docs: ['tutorial:scopes', 'reference:global'],
+		see: ['frame']
+	},
+	{
+		id: 'recursion',
+		term: { en: 'recursion', de: 'Rekursion' },
+		definition: {
+			en: 'A function that calls itself on a smaller problem. A base case answers without a further call and ends the chain.',
+			de: 'Eine Funktion, die sich für ein kleineres Problem selbst aufruft. Ein Basisfall antwortet ohne weiteren Aufruf und beendet die Kette.'
+		},
+		modules: ['functions/recursion'],
+		docs: ['RecursionError'],
+		see: ['call-stack']
+	},
+	{
+		id: 'call-stack',
+		term: { en: 'call stack', de: 'Aufrufstapel' },
+		definition: {
+			en: 'The pile of frames of the calls that are running. Each call puts a frame on top, each return takes it off.',
+			de: 'Der Stapel der Frames der laufenden Aufrufe. Jeder Aufruf legt einen Frame oben drauf, jedes return nimmt ihn wieder weg.'
+		},
+		modules: ['functions/recursion'],
+		see: ['frame', 'recursion']
 	}
 ];
 

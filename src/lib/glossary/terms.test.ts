@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasVenvPython, runSnippet } from '#lib/python/testing.ts';
+import { hasVenvPython, runProgram, runSnippet } from '#lib/python/testing.ts';
 import { terms } from './terms.ts';
 
 describe('glossary', () => {
@@ -43,6 +43,74 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 			'str int float'
 		);
 		expect(py('print(int("36") + 1, float("3.5"), str(42) + "!")')).toBe('37 3.5 42!');
+	});
+
+	it('script / REPL: a bare expression in a script prints nothing', () => {
+		expect(py('3 + 4\nprint("done")')).toBe('done');
+	});
+
+	it('syntax error vs runtime error: earlier output only for a runtime error', () => {
+		const syntax = runProgram('print("a")\nprint(1 +)');
+		expect([syntax.stdout, syntax.error?.type]).toEqual(['', 'SyntaxError']);
+		const runtime = runProgram('print("a")\nprint(1 / 0)');
+		expect([runtime.stdout, runtime.error?.type]).toEqual(['a\n', 'ZeroDivisionError']);
+	});
+
+	it('escape sequence, None, literals', () => {
+		expect(runSnippet(String.raw`print("a\nb", "say \"hi\"")`)).toBe('a\nb say "hi"\n');
+		expect(py('def f():\n    pass\n\n\nprint(f(), type(None).__name__)')).toBe('None NoneType');
+	});
+
+	it('operators: precedence, floor division, remainder, augmented assignment', () => {
+		expect(py('print(2 + 3 * 2 ** 2, (2 + 3) * 2, 17 // 5, 17 % 5)')).toBe('14 10 3 2');
+		expect(py('count = 4\ncount += 1\nprint(count)')).toBe('5');
+	});
+
+	it('binary, hex, bitwise, scientific notation', () => {
+		expect(py('print(0b101, 0xff, bin(5), hex(255), ~5, -5 - 1)')).toBe('5 255 0b101 0xff -6 -6');
+		expect(py('print(1.5e3, 1e16)')).toBe('1500.0 1e+16');
+	});
+
+	it('booleans, truthiness, logical operators, short-circuit', () => {
+		expect(py('print(3 < 5, 3 == 5, bool(0), bool(0.0), bool(""), bool(None), bool("x"))')).toBe(
+			'True False False False False False True'
+		);
+		expect(py('print(True or False and False, not True or True)')).toBe('True True');
+		expect(py('print(False and 1 / 0, True or 1 / 0)')).toBe('False True');
+	});
+
+	it('elif chain: only the first true block runs', () => {
+		expect(py('x = 5\nif x > 1:\n    print("a")\nelif x > 2:\n    print("b")')).toBe('a');
+	});
+
+	it('loops: range, loop variable, break/continue, loop else', () => {
+		expect(py('print(list(range(4)), list(range(2, 10, 3)))')).toBe('[0, 1, 2, 3] [2, 5, 8]');
+		expect(py('for c in "abc":\n    pass\nprint(c)')).toBe('c');
+		expect(
+			py(
+				'for i in range(5):\n    if i == 1:\n        continue\n    if i == 3:\n        break\n    print(i)'
+			)
+		).toBe('0\n2');
+		expect(py('for i in range(3):\n    pass\nelse:\n    print("no break")')).toBe('no break');
+		expect(py('for i in range(3):\n    break\nelse:\n    print("no break")')).toBe('');
+	});
+
+	it('functions: def runs nothing, no return gives None, a default list is shared', () => {
+		expect(py('def f():\n    print("x")\n\n\nprint("only this")')).toBe('only this');
+		expect(
+			py(
+				'def add(item, items=[]):\n    items.append(item)\n    return items\n\n\nadd(1)\nprint(add(2))'
+			)
+		).toBe('[1, 2]');
+		expect(py('def f(*args, **kwargs):\n    return args, kwargs\n\n\nprint(f(1, 2, a=3))')).toBe(
+			"((1, 2), {'a': 3})"
+		);
+	});
+
+	it('scope: a local name hides the global one', () => {
+		expect(
+			py('total = 10\n\n\ndef f():\n    total = 8\n    return total\n\n\nprint(f(), total)')
+		).toBe('8 10');
 	});
 
 	it('input(): returns a string, even for digits', () => {
