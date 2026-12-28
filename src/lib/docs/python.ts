@@ -24,6 +24,20 @@ export const pythonDocs = {
 	bool: ['library/functions.html#bool', 'bool()', 'api'],
 	len: ['library/functions.html#len', 'len()', 'api'],
 	id: ['library/functions.html#id', 'id()', 'api'],
+	round: ['library/functions.html#round', 'round()', 'api'],
+	abs: ['library/functions.html#abs', 'abs()', 'api'],
+	divmod: ['library/functions.html#divmod', 'divmod()', 'api'],
+	bin: ['library/functions.html#bin', 'bin()', 'api'],
+	oct: ['library/functions.html#oct', 'oct()', 'api'],
+	hex: ['library/functions.html#hex', 'hex()', 'api'],
+	range: ['library/stdtypes.html#range', 'range()', 'api'],
+	sum: ['library/functions.html#sum', 'sum()', 'api'],
+	max: ['library/functions.html#max', 'max()', 'api'],
+	min: ['library/functions.html#min', 'min()', 'api'],
+	help: ['library/functions.html#help', 'help()', 'api'],
+	None: ['library/constants.html#None', 'None', 'api'],
+	exceptions: ['library/exceptions.html', 'Built-in exceptions', 'guide'],
+	RecursionError: ['library/exceptions.html#RecursionError', 'RecursionError', 'api'],
 	// Built-in types
 	'types:numeric': [
 		'library/stdtypes.html#numeric-types-int-float-complex',
@@ -31,6 +45,22 @@ export const pythonDocs = {
 		'guide'
 	],
 	'types:truth': ['library/stdtypes.html#truth-value-testing', 'Truth value testing', 'guide'],
+	'types:comparisons': ['library/stdtypes.html#comparisons', 'Comparisons', 'guide'],
+	'types:boolean-ops': [
+		'library/stdtypes.html#boolean-operations-and-or-not',
+		'Boolean operations',
+		'guide'
+	],
+	'types:bitwise': [
+		'library/stdtypes.html#bitwise-operations-on-integer-types',
+		'Bitwise operations on integer types',
+		'guide'
+	],
+	'types:str': [
+		'library/stdtypes.html#text-sequence-type-str',
+		'Text sequence type (str)',
+		'guide'
+	],
 	// Tutorial
 	'tutorial:interpreter': ['tutorial/interpreter.html', 'Using the Python interpreter', 'guide'],
 	'tutorial:introduction': [
@@ -45,6 +75,67 @@ export const pythonDocs = {
 	],
 	'tutorial:strings': ['tutorial/introduction.html#text', 'Text', 'guide'],
 	'tutorial:errors': ['tutorial/errors.html', 'Errors and exceptions', 'guide'],
+	'tutorial:appetite': ['tutorial/appetite.html', 'Whetting your appetite', 'guide'],
+	'tutorial:interactive': [
+		'tutorial/interpreter.html#interactive-mode',
+		'Interactive mode',
+		'guide'
+	],
+	'tutorial:syntax-errors': ['tutorial/errors.html#syntax-errors', 'Syntax errors', 'guide'],
+	'tutorial:exceptions': ['tutorial/errors.html#exceptions', 'Exceptions', 'guide'],
+	'tutorial:if': ['tutorial/controlflow.html#if-statements', 'if statements', 'guide'],
+	'tutorial:for': ['tutorial/controlflow.html#for-statements', 'for statements', 'guide'],
+	'tutorial:range': [
+		'tutorial/controlflow.html#the-range-function',
+		'The range() function',
+		'guide'
+	],
+	'tutorial:break-continue': [
+		'tutorial/controlflow.html#break-and-continue-statements',
+		'break and continue statements',
+		'guide'
+	],
+	'tutorial:loop-else': [
+		'tutorial/controlflow.html#else-clauses-on-loops',
+		'else clauses on loops',
+		'guide'
+	],
+	'tutorial:pass': ['tutorial/controlflow.html#pass-statements', 'pass statements', 'guide'],
+	'tutorial:functions': [
+		'tutorial/controlflow.html#defining-functions',
+		'Defining functions',
+		'guide'
+	],
+	'tutorial:default-args': [
+		'tutorial/controlflow.html#default-argument-values',
+		'Default argument values',
+		'guide'
+	],
+	'tutorial:keyword-args': [
+		'tutorial/controlflow.html#keyword-arguments',
+		'Keyword arguments',
+		'guide'
+	],
+	'tutorial:arbitrary-args': [
+		'tutorial/controlflow.html#arbitrary-argument-lists',
+		'Arbitrary argument lists',
+		'guide'
+	],
+	'tutorial:unpacking-args': [
+		'tutorial/controlflow.html#unpacking-argument-lists',
+		'Unpacking argument lists',
+		'guide'
+	],
+	'tutorial:docstrings': [
+		'tutorial/controlflow.html#documentation-strings',
+		'Documentation strings',
+		'guide'
+	],
+	'tutorial:scopes': [
+		'tutorial/classes.html#python-scopes-and-namespaces',
+		'Python scopes and namespaces',
+		'guide'
+	],
 	// Language reference
 	'reference:objects': [
 		'reference/datamodel.html#objects-values-and-types',
@@ -67,8 +158,127 @@ export const pythonDocs = {
 		'guide'
 	],
 	'reference:comments': ['reference/lexical_analysis.html#comments', 'Comments', 'guide'],
+	'reference:literals': ['reference/lexical_analysis.html#literals', 'Literals', 'guide'],
+	'reference:string-literals': [
+		'reference/lexical_analysis.html#string-and-bytes-literals',
+		'String literals',
+		'guide'
+	],
+	'reference:numeric-literals': [
+		'reference/lexical_analysis.html#numeric-literals',
+		'Numeric literals',
+		'guide'
+	],
+	'reference:integer-literals': [
+		'reference/lexical_analysis.html#integer-literals',
+		'Integer literals',
+		'guide'
+	],
+	'reference:float-literals': [
+		'reference/lexical_analysis.html#floating-point-literals',
+		'Floating-point literals',
+		'guide'
+	],
+	'reference:indentation': ['reference/lexical_analysis.html#indentation', 'Indentation', 'guide'],
+	'reference:precedence': [
+		'reference/expressions.html#operator-precedence',
+		'Operator precedence',
+		'guide'
+	],
+	'reference:arithmetic': [
+		'reference/expressions.html#binary-arithmetic-operations',
+		'Binary arithmetic operations',
+		'guide'
+	],
+	'reference:power': [
+		'reference/expressions.html#the-power-operator',
+		'The power operator',
+		'guide'
+	],
+	'reference:unary': [
+		'reference/expressions.html#unary-arithmetic-and-bitwise-operations',
+		'Unary arithmetic and bitwise operations',
+		'guide'
+	],
+	'reference:shifting': [
+		'reference/expressions.html#shifting-operations',
+		'Shifting operations',
+		'guide'
+	],
+	'reference:bitwise': [
+		'reference/expressions.html#binary-bitwise-operations',
+		'Binary bitwise operations',
+		'guide'
+	],
+	'reference:comparisons': ['reference/expressions.html#comparisons', 'Comparisons', 'guide'],
+	'reference:boolean': [
+		'reference/expressions.html#boolean-operations',
+		'Boolean operations',
+		'guide'
+	],
+	'reference:conditional': [
+		'reference/expressions.html#conditional-expressions',
+		'Conditional expressions',
+		'guide'
+	],
+	'reference:calls': ['reference/expressions.html#calls', 'Calls', 'guide'],
+	'reference:augmented-assignment': [
+		'reference/simple_stmts.html#augmented-assignment-statements',
+		'Augmented assignment statements',
+		'guide'
+	],
+	'reference:pass': [
+		'reference/simple_stmts.html#the-pass-statement',
+		'The pass statement',
+		'guide'
+	],
+	'reference:return': [
+		'reference/simple_stmts.html#the-return-statement',
+		'The return statement',
+		'guide'
+	],
+	'reference:break': [
+		'reference/simple_stmts.html#the-break-statement',
+		'The break statement',
+		'guide'
+	],
+	'reference:continue': [
+		'reference/simple_stmts.html#the-continue-statement',
+		'The continue statement',
+		'guide'
+	],
+	'reference:global': [
+		'reference/simple_stmts.html#the-global-statement',
+		'The global statement',
+		'guide'
+	],
+	'reference:nonlocal': [
+		'reference/simple_stmts.html#the-nonlocal-statement',
+		'The nonlocal statement',
+		'guide'
+	],
+	'reference:if': ['reference/compound_stmts.html#the-if-statement', 'The if statement', 'guide'],
+	'reference:while': [
+		'reference/compound_stmts.html#the-while-statement',
+		'The while statement',
+		'guide'
+	],
+	'reference:for': [
+		'reference/compound_stmts.html#the-for-statement',
+		'The for statement',
+		'guide'
+	],
+	'reference:def': [
+		'reference/compound_stmts.html#function-definitions',
+		'Function definitions',
+		'guide'
+	],
 	// Glossary
-	glossary: ['glossary.html', 'Glossary', 'guide']
+	glossary: ['glossary.html', 'Glossary', 'guide'],
+	'glossary:interpreted': ['glossary.html#term-interpreted', 'interpreted', 'guide'],
+	'glossary:repl': ['glossary.html#term-REPL', 'REPL', 'guide'],
+	'glossary:parameter': ['glossary.html#term-parameter', 'parameter', 'guide'],
+	'glossary:argument': ['glossary.html#term-argument', 'argument', 'guide']
 } as const satisfies Record<string, readonly [string, string, Kind]>;
 
 export type PythonDoc = keyof typeof pythonDocs;
