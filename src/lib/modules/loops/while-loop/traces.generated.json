@@ -1,0 +1,641 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"savings": {
+			"spec": "420a7ff4b2b5fff1",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "20",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "20",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "20",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Month 1 -> 20\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "20",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "40",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "40",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "40",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Month 2 -> 40\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "40",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "80",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "80",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "80",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Month 3 -> 80\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "80",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "160",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "160",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "160",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Month 4 -> 160\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "160",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "savings",
+									"value": {
+										"repr": "160",
+										"type": "int"
+									}
+								},
+								{
+									"name": "months",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Reached 160 after 4 months\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

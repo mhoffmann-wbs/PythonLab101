@@ -1,0 +1,220 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"laps": {
+			"spec": "5870d675f9e71f52",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Lap 1\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Lap 2\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Lap 3\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Finished, last lap was 3\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

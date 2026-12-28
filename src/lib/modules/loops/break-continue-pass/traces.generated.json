@@ -1,0 +1,577 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"search": {
+			"spec": "6482fa79885e4f16",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'t'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'t'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'t'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'e'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'e'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'e'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'a'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'a'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "'a'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "' '",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "' '",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "' '",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "sentence",
+									"value": {
+										"repr": "'tea time'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "position",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								},
+								{
+									"name": "char",
+									"value": {
+										"repr": "' '",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "First space at position 3\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}
