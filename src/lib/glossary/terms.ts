@@ -650,6 +650,83 @@ export const terms: GlossaryTerm[] = [
 		see: ['list', 'for-loop']
 	},
 	{
+		id: 'tuple',
+		term: { en: 'tuple', de: 'Tupel' },
+		definition: {
+			en: 'An ordered record that cannot be changed, written (2026, 12, 28). The comma makes the tuple, so a tuple with one item is written (5,).',
+			de: 'Ein geordneter Datensatz, der sich nicht ändern lässt, geschrieben (2026, 12, 28). Das Komma macht das Tupel, deshalb schreibt man ein Tupel mit einem Element (5,).'
+		},
+		modules: ['collections/tuples'],
+		docs: ['tutorial:tuples', 'types:tuple'],
+		see: ['unpacking', 'list']
+	},
+	{
+		id: 'unpacking',
+		term: { en: 'unpacking', de: 'Entpacken' },
+		definition: {
+			en: 'Giving each item of a tuple or list its own name in one assignment: year, month, day = date. a, b = b, a swaps two names.',
+			de: 'Jedem Element eines Tupels oder einer Liste in einer Zuweisung einen eigenen Namen geben: year, month, day = date. a, b = b, a tauscht zwei Namen.'
+		},
+		modules: ['collections/tuples', 'collections/dict-iteration'],
+		docs: ['tutorial:tuples'],
+		see: ['tuple']
+	},
+	{
+		id: 'set',
+		term: { en: 'set', de: 'Set (Menge)' },
+		definition: {
+			en: 'A collection that holds each value once, with no order and no index: {1, 2, 3}. | gives the union, & the intersection, - the difference. set() is the empty set; {} is an empty dict.',
+			de: 'Eine Sammlung, die jeden Wert einmal enthält, ohne Reihenfolge und ohne Index: {1, 2, 3}. | ergibt die Vereinigung, & die Schnittmenge, - die Differenz. set() ist das leere Set; {} ist ein leeres Dict.'
+		},
+		modules: ['collections/sets'],
+		docs: ['tutorial:sets', 'types:set'],
+		see: ['hashable']
+	},
+	{
+		id: 'dictionary',
+		term: { en: 'dictionary (dict)', de: 'Dictionary (dict)' },
+		definition: {
+			en: 'A collection of entries, each a key and the value stored under it: {"tea": 2.5}. d[key] looks a value up, a missing key is a KeyError, and d.get(key, default) gives the default instead.',
+			de: 'Eine Sammlung von Einträgen, jeder ein Schlüssel und der Wert darunter: {"tea": 2.5}. d[key] schlägt einen Wert nach, ein fehlender Schlüssel ist ein KeyError, und d.get(key, default) gibt stattdessen den Standardwert.'
+		},
+		modules: ['collections/dict-basics', 'collections/dict-iteration'],
+		docs: ['tutorial:dictionaries', 'types:dict'],
+		see: ['key', 'hashable']
+	},
+	{
+		id: 'key',
+		term: { en: 'key', de: 'Schlüssel' },
+		definition: {
+			en: 'The name an entry of a dictionary is looked up by. Each key appears once, assigning to it again replaces its value, and in looks at the keys, not the values.',
+			de: 'Der Name, unter dem ein Eintrag eines Dictionarys nachgeschlagen wird. Jeder Schlüssel kommt einmal vor, eine neue Zuweisung ersetzt seinen Wert, und in prüft die Schlüssel, nicht die Werte.'
+		},
+		modules: ['collections/dict-basics'],
+		docs: ['tutorial:dictionaries'],
+		see: ['dictionary']
+	},
+	{
+		id: 'hashable',
+		term: { en: 'hashable', de: 'hashbar (hashable)' },
+		definition: {
+			en: 'Usable as a set element or a dictionary key. Values that cannot change, such as numbers, strings and tuples of them, are hashable; a list is not.',
+			de: 'Als Element eines Sets oder als Schlüssel eines Dictionarys verwendbar. Werte, die sich nicht ändern können, etwa Zahlen, Strings und Tupel daraus, sind hashbar; eine Liste nicht.'
+		},
+		modules: ['collections/sets', 'collections/dict-basics'],
+		docs: ['glossary:hashable'],
+		see: ['set', 'key', 'mutable']
+	},
+	{
+		id: 'record',
+		term: { en: 'record (list of dicts)', de: 'Datensatz (Liste von Dicts)' },
+		definition: {
+			en: 'One row of data, often a dict such as {"title": "Dune", "year": 1965}. A list of such dicts with the same keys is a table: books[1]["title"] reads one field.',
+			de: 'Eine Zeile von Daten, oft ein Dict wie {"title": "Dune", "year": 1965}. Eine Liste solcher Dicts mit denselben Schlüsseln ist eine Tabelle: books[1]["title"] liest ein Feld.'
+		},
+		modules: ['collections/nested-data'],
+		docs: ['tutorial:dictionaries'],
+		see: ['dictionary', 'nested-list']
+	},
+	{
 		id: 'function',
 		term: { en: 'function', de: 'Funktion' },
 		definition: {

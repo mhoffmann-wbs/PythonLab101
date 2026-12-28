@@ -156,6 +156,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         (chapter 7) in reading order, so its code uses no `def`
   - [x] Chapter 5 missions (3 `io`: top three, undo list, above average) and 10 glossary terms (2026-12-28)
   - [x] Chapter 6 modules (2026-12-28): 5 modules, EN/DE, claims pinned; no `def` (chapter 7 comes later)
+  - [x] Chapter 6 missions (3 `io`: vote tally, phone book, both parties) and 7 glossary terms (2026-12-28)
 
 ### Phase 4 – Files & standard library
 

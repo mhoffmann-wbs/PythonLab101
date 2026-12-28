@@ -134,6 +134,25 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		expect(py('s = "abc"\nt = s\ns += "d"\nprint(t, s is t)')).toBe('abc False');
 	});
 
+	it('tuples, sets, dicts: comma, unpacking, set operations, keys, hashable, records', () => {
+		expect(py('print(type((5)).__name__, type((5,)).__name__)')).toBe('int tuple');
+		expect(py('a, b = 1, 2\na, b = b, a\nprint(a, b)')).toBe('2 1');
+		expect(py('a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a | b, a & b, a - b, type({}).__name__)')).toBe(
+			'{1, 2, 3, 4} {2, 3} {1} dict'
+		);
+		expect(py('d = {"tea": 2.5}\nd["tea"] = 3\nprint(d, d.get("x", 0), "tea" in d, 3 in d)')).toBe(
+			"{'tea': 3} 0 True False"
+		);
+		expect(runFailing('{"tea": 1}["x"]').stderr.trimEnd().split('\n').at(-1)).toBe("KeyError: 'x'");
+		expect(py('s = {(1, "a"), 2, "b"}\nprint(len(s))')).toBe('3');
+		expect(runFailing('{[1]}').stderr.trimEnd().split('\n').at(-1)).toBe(
+			"TypeError: cannot use 'list' as a set element (unhashable type: 'list')"
+		);
+		expect(py('books = [{"title": "Dune"}, {"title": "Emma"}]\nprint(books[1]["title"])')).toBe(
+			'Emma'
+		);
+	});
+
 	it('input(): returns a string, even for digits', () => {
 		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
 			'? str\n'
