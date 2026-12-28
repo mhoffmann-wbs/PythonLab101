@@ -131,7 +131,7 @@ work = os.path.realpath(tempfile.mkdtemp(prefix="pythonlab-"))
 lab_init(work)
 traces = []
 for spec in specs:
-    lab_reset("{}")
+    lab_reset(json.dumps(spec.get("files", {})))
     sys.stdin = io.StringIO(spec.get("stdin", ""))
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         trace = lab_trace(spec["code"], spec.get("heap") == "all", spec.get("maxSteps", MAX_STEPS))

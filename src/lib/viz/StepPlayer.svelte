@@ -13,6 +13,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { currentLang, t } from '#lib/i18n/index.ts';
 	import { pythonRunner } from '#lib/python/client.ts';
+	import FileView from '#lib/python/FileView.svelte';
 	import type { Trace, TraceSpec } from '#lib/python/traceTypes.ts';
 	import MemoryView from './MemoryView.svelte';
 	import {
@@ -100,6 +101,7 @@
 			const outcome = await pythonRunner.run({
 				code: draft,
 				stdin: usesInput ? stdin : undefined,
+				files: spec.files,
 				trace: { heap: spec.heap, maxSteps: spec.maxSteps }
 			});
 			if (outcome.trace) {
@@ -128,6 +130,9 @@
 </script>
 
 <div class="player">
+	{#if spec.files && Object.keys(spec.files).length}
+		<FileView heading={t(lang, 'python.files')} files={Object.entries(spec.files)} />
+	{/if}
 	<div class="top">
 		{#if editing}
 			<div class="edit">

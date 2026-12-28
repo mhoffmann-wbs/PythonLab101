@@ -6,6 +6,7 @@
 	import type { PythonEditor } from '#lib/editor/codemirror.ts';
 	import { pythonRunner, type RunOutcome } from './client.ts';
 	import { TIMEOUT_TYPE, explainError } from './explain.ts';
+	import FileView from './FileView.svelte';
 
 	hljs.registerLanguage('python', python);
 
@@ -118,6 +119,12 @@
 	const busy = $derived(run.kind === 'busy');
 	const error = $derived(run.kind === 'done' ? run.outcome.error : null);
 	const explanation = $derived(error ? explainError(error, lang) : null);
+	/** Files the run made or changed (a stopped run reports none). */
+	const written = $derived(
+		run.kind === 'done' && !scope
+			? Object.entries(run.outcome.files).filter(([name, text]) => files?.[name] !== text)
+			: []
+	);
 
 	// Seconds since the run started, so a long first download doesn't look frozen.
 	let elapsed = $state(0);
@@ -202,6 +209,11 @@
 				</button>
 			</div>
 		</div>
+		{#if files && Object.keys(files).length && !scope}
+			<div class="seeded">
+				<FileView heading={t(lang, 'python.files')} files={Object.entries(files)} />
+			</div>
+		{/if}
 		<div class="editor">
 			{#if !editor}
 				<!-- Scrollable code must be keyboard-reachable (WCAG 2.1.1), hence the tabindex. -->
@@ -288,6 +300,11 @@
 				</div>
 			</div>
 		{/if}
+		{#if written.length}
+			<div class="written">
+				<FileView heading={t(lang, 'python.written')} files={written} />
+			</div>
+		{/if}
 		{@render status?.()}
 	</div>
 </details>
@@ -345,8 +362,14 @@
 		font-weight: 400;
 		margin-left: 0.25rem;
 	}
-	.editor {
+	.editor,
+	.seeded,
+	.written {
 		border-top: 1px solid var(--border);
+	}
+	.seeded,
+	.written {
+		padding: 0.6rem 1rem 0.75rem;
 	}
 	.bar button:disabled {
 		opacity: 0.6;

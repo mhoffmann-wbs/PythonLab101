@@ -133,6 +133,8 @@ export interface TraceSpec {
 	heap?: 'all';
 	/** Lines for input(). */
 	stdin?: string;
+	/** Files in the working directory (name → text), as a panel's `files`. */
+	files?: Record<string, string>;
 	/** Step budget (default and maximum 200; examples aim for 10–25 steps). */
 	maxSteps?: number;
 }

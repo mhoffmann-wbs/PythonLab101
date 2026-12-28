@@ -73,6 +73,48 @@ export const pythonDocs = {
 	TypeError: ['library/exceptions.html#TypeError', 'TypeError', 'api'],
 	'lib:json': ['library/json.html', 'json', 'api'],
 	'lib:math': ['library/math.html', 'math', 'api'],
+	open: ['library/functions.html#open', 'open()', 'api'],
+	FileNotFoundError: ['library/exceptions.html#FileNotFoundError', 'FileNotFoundError', 'api'],
+	'lib:csv': ['library/csv.html', 'csv', 'api'],
+	'csv.reader': ['library/csv.html#csv.reader', 'csv.reader()', 'api'],
+	'csv.writer': ['library/csv.html#csv.writer', 'csv.writer()', 'api'],
+	'csv.DictReader': ['library/csv.html#csv.DictReader', 'csv.DictReader', 'api'],
+	'csv.DictWriter': ['library/csv.html#csv.DictWriter', 'csv.DictWriter', 'api'],
+	'json.dumps': ['library/json.html#json.dumps', 'json.dumps()', 'api'],
+	'json.loads': ['library/json.html#json.loads', 'json.loads()', 'api'],
+	'json.dump': ['library/json.html#json.dump', 'json.dump()', 'api'],
+	'json.load': ['library/json.html#json.load', 'json.load()', 'api'],
+	'json.JSONDecodeError': ['library/json.html#json.JSONDecodeError', 'json.JSONDecodeError', 'api'],
+	'lib:pathlib': ['library/pathlib.html', 'pathlib', 'api'],
+	'pathlib.Path': ['library/pathlib.html#pathlib.Path', 'pathlib.Path', 'api'],
+	'pathlib.Path.exists': ['library/pathlib.html#pathlib.Path.exists', 'Path.exists()', 'api'],
+	'pathlib.Path.read_text': [
+		'library/pathlib.html#pathlib.Path.read_text',
+		'Path.read_text()',
+		'api'
+	],
+	'pathlib.Path.write_text': [
+		'library/pathlib.html#pathlib.Path.write_text',
+		'Path.write_text()',
+		'api'
+	],
+	'pathlib.Path.glob': ['library/pathlib.html#pathlib.Path.glob', 'Path.glob()', 'api'],
+	'pathlib.Path.iterdir': ['library/pathlib.html#pathlib.Path.iterdir', 'Path.iterdir()', 'api'],
+	'pathlib.Path.mkdir': ['library/pathlib.html#pathlib.Path.mkdir', 'Path.mkdir()', 'api'],
+	'pathlib.PurePath.name': ['library/pathlib.html#pathlib.PurePath.name', 'PurePath.name', 'api'],
+	'pathlib.PurePath.suffix': [
+		'library/pathlib.html#pathlib.PurePath.suffix',
+		'PurePath.suffix',
+		'api'
+	],
+	'pathlib.PurePath.stem': ['library/pathlib.html#pathlib.PurePath.stem', 'PurePath.stem', 'api'],
+	'lib:re': ['library/re.html', 're', 'api'],
+	're.syntax': ['library/re.html#regular-expression-syntax', 'Regular expression syntax', 'guide'],
+	're.search': ['library/re.html#re.search', 're.search()', 'api'],
+	're.fullmatch': ['library/re.html#re.fullmatch', 're.fullmatch()', 'api'],
+	're.findall': ['library/re.html#re.findall', 're.findall()', 'api'],
+	're.sub': ['library/re.html#re.sub', 're.sub()', 'api'],
+	're.Match.group': ['library/re.html#re.Match.group', 'Match.group()', 'api'],
 	'lib:random': ['library/random.html', 'random', 'api'],
 	'lib:datetime': ['library/datetime.html', 'datetime', 'api'],
 	'lib:collections': ['library/collections.html', 'collections', 'api'],
@@ -201,6 +243,22 @@ export const pythonDocs = {
 	'tutorial:sets': ['tutorial/datastructures.html#sets', 'Sets', 'guide'],
 	'tutorial:dictionaries': ['tutorial/datastructures.html#dictionaries', 'Dictionaries', 'guide'],
 	'tutorial:modules': ['tutorial/modules.html', 'Modules', 'guide'],
+	'tutorial:files': [
+		'tutorial/inputoutput.html#reading-and-writing-files',
+		'Reading and writing files',
+		'guide'
+	],
+	'tutorial:file-methods': [
+		'tutorial/inputoutput.html#methods-of-file-objects',
+		'Methods of file objects',
+		'guide'
+	],
+	'tutorial:json': [
+		'tutorial/inputoutput.html#saving-structured-data-with-json',
+		'Saving structured data with json',
+		'guide'
+	],
+	'howto:regex': ['howto/regex.html', 'Regular expression HOWTO', 'guide'],
 	'tutorial:stdlib': ['tutorial/stdlib.html', 'Brief tour of the standard library', 'guide'],
 	'tutorial:looping': [
 		'tutorial/datastructures.html#looping-techniques',
@@ -385,6 +443,11 @@ export const pythonDocs = {
 		'The assert statement',
 		'guide'
 	],
+	'reference:with': [
+		'reference/compound_stmts.html#the-with-statement',
+		'The with statement',
+		'guide'
+	],
 	'reference:import': [
 		'reference/simple_stmts.html#the-import-statement',
 		'The import statement',
@@ -459,6 +522,7 @@ export const pythonDocs = {
 	'glossary:eafp': ['glossary.html#term-EAFP', 'EAFP', 'guide'],
 	'glossary:lbyl': ['glossary.html#term-LBYL', 'LBYL', 'guide'],
 	'glossary:f-string': ['glossary.html#term-f-string', 'f-string', 'guide'],
+	'glossary:file-object': ['glossary.html#term-file-object', 'file object', 'guide'],
 	'glossary:namespace': ['glossary.html#term-namespace', 'namespace', 'guide'],
 	'glossary:sequence': ['glossary.html#term-sequence', 'sequence', 'guide'],
 	'glossary:list-comprehension': [

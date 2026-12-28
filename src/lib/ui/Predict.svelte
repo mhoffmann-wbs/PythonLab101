@@ -5,17 +5,22 @@
 	at the end don't count).
 
 	<Predict code={examples.swap} output={'2 1\n'}>What does this print?</Predict>
+
+	`files` (optional, from the module's files.ts) shows the files the snippet reads:
+	<Predict code={examples.count} files={files.notes} output={'3\n'}>…</Predict>
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { currentLang, t } from '#lib/i18n/index.ts';
+	import FileView from '#lib/python/FileView.svelte';
 
 	interface Props {
 		output: string;
 		code?: string;
+		files?: Record<string, string>;
 		children: Snippet;
 	}
-	let { output, code, children }: Props = $props();
+	let { output, code, files, children }: Props = $props();
 	const lang = $derived(currentLang());
 	const id = $props.id();
 
@@ -34,6 +39,9 @@
 <section class="predict" aria-labelledby="{id}-title">
 	<h2 id="{id}-title">{t(lang, 'predict.title')}</h2>
 	<div class="question">{@render children()}</div>
+	{#if files && Object.keys(files).length}
+		<FileView heading={t(lang, 'python.files')} files={Object.entries(files)} />
+	{/if}
 	{#if code}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<pre tabindex="0"><code>{code.replace(/\n$/, '')}</code></pre>
