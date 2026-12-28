@@ -44,6 +44,7 @@ class FakeWorker implements WorkerLike {
 				files: {},
 				expr: null,
 				images: [],
+				checks: [],
 				trace: null
 			}
 		});
@@ -63,6 +64,7 @@ class FakeWorker implements WorkerLike {
 				files: {},
 				expr: null,
 				images: [],
+				checks: [],
 				trace: null
 			}
 		});

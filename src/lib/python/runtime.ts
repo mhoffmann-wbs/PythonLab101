@@ -25,7 +25,14 @@ interface PyProxy {
 type Harness = {
 	reset: (files: string) => void;
 	prepare: (src: string) => void;
-	run: (src: string, scope: string | undefined, fresh: boolean, display: boolean) => string;
+	run: (
+		src: string,
+		scope: string | undefined,
+		fresh: boolean,
+		display: boolean,
+		checks: string,
+		quietInput: boolean
+	) => string;
 	files: () => string;
 	figures: () => string;
 	trace: (src: string, heapAll: boolean, maxSteps: number) => string;
@@ -72,12 +79,24 @@ export interface RunHooks {
 	onInput?: () => string | null;
 }
 
-const capture = (onText?: (text: string) => void) => {
+/**
+ * Characters of output kept per stream. An endless loop that prints would otherwise flood the page
+ * with messages until it freezes before the time limit can stop the program.
+ */
+export const MAX_OUTPUT = 100_000;
+export const OUTPUT_CUT = '\n… (output cut: too long)\n';
+
+export const capture = (onText?: (text: string) => void) => {
 	const decoder = new TextDecoder();
 	const chunks: string[] = [];
+	let length = 0;
 	return {
 		write: (buffer: Uint8Array) => {
-			const text = decoder.decode(buffer, { stream: true });
+			if (length >= MAX_OUTPUT) return buffer.length;
+			let text = decoder.decode(buffer, { stream: true });
+			if (length + text.length >= MAX_OUTPUT)
+				text = text.slice(0, MAX_OUTPUT - length) + OUTPUT_CUT;
+			length += text.length;
 			chunks.push(text);
 			onText?.(text);
 			return buffer.length;
@@ -111,12 +130,20 @@ export function runPython(py: Pyodide, req: RunRequest, hooks: RunHooks = {}): R
 			expr: null,
 			files: files(),
 			images: [],
-			trace
+			trace,
+			checks: []
 		};
 	}
-	const { error, expr } = JSON.parse(
-		h.run(req.code, req.scope, req.fresh ?? false, req.display ?? false)
-	) as Pick<RunResult, 'error' | 'expr'>;
+	const { error, expr, checks } = JSON.parse(
+		h.run(
+			req.code,
+			req.scope,
+			req.fresh ?? false,
+			req.display ?? false,
+			JSON.stringify(req.checks ?? []),
+			req.quietInput ?? false
+		)
+	) as Pick<RunResult, 'error' | 'expr' | 'checks'>;
 	return {
 		stdout: out.text(),
 		stderr: err.text(),
@@ -124,6 +151,7 @@ export function runPython(py: Pyodide, req: RunRequest, hooks: RunHooks = {}): R
 		expr,
 		files: files(),
 		images: JSON.parse(h.figures()),
-		trace: null
+		trace: null,
+		checks
 	};
 }

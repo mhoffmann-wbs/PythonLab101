@@ -93,6 +93,12 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   `export default { name: { code: String.raw'…', heap?: 'all', stdin?, maxSteps? } }`, a `TraceSpec`; after any change
   run `node scripts/gen_traces.mjs`, which writes `traces.generated.json`; `modules/traces.test.ts` fails while stale),
   optional `Lesson.svelte` / `Art.svelte`, and a `<slug>.test.ts` pinning the text's claims.
+- **Missions** (`src/lib/missions/`): one file per chapter in `chapters/<chapter>.ts` (picked up by glob), each
+  mission `io` (stdin → stdout cases) or `function` (checks: `call` + `expect`/`prints`/`raises`, evaluated in the
+  program's globals by `harness.py`). `check.ts` grades (`checkRequests` → runs → `grade`); while checking,
+  `input()` shows no prompt and no echo. `missions.test.ts` plays every solution (must pass) and starter (must
+  fail) in `.venv` and runs pycodestyle on both. Progress (solved + latest code) in `progress.svelte.ts`.
+  Missions use only what the chapters up to theirs teach (no f-strings before chapter 4).
 - **`src/lib/python/`** (runtime ported from PCAP_prep): `PythonPanel` (`<PythonPanel code={examples.x} files={…} />`,
   editable CodeMirror with the highlighted `<pre>` as prerendered fallback) runs code through `client.ts`
   (`pythonRunner`: one shared worker, created on the first Run; runs queued; a run over 5 s terminates the worker and

@@ -142,8 +142,10 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 
 - [x] Chapters 0–3 and 7 (frames and the call stack) (2026-12-28): 23 modules, EN/DE, claims pinned;
       glossary +50 terms (`terms.test.ts` pins their claims)
-- [ ] Mission grader (port of PCEP's `exercises/check.ts`), mission list and pages, progress in localStorage,
-      missions for those chapters, `missions.test.ts`
+- [x] Mission grader (port of PCEP's `exercises/check.ts`), mission list and pages, progress in localStorage,
+      missions for those chapters, `missions.test.ts` (2026-12-28): `harness.py` runs function checks and a quiet
+      `input()`; `missions/check.ts` returns structured details (worded EN/DE on the page); 12 missions
+      (`missions/chapters/<chapter>.ts`); solved missions and your latest code in localStorage
 - [ ] Sandbox: step-through, `input()`, files, history in localStorage
 
 ### Phase 3 – Pandas-ready core

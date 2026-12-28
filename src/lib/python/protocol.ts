@@ -24,6 +24,34 @@ export interface RunRequest {
 	display?: boolean;
 	/** Record a memory step-through instead of a plain run (scope is ignored). */
 	trace?: Pick<TraceSpec, 'heap' | 'maxSteps'>;
+	/** Mission checks, evaluated in the program's globals after it runs without an error. */
+	checks?: FunctionCheck[];
+	/** input() neither prints its prompt nor echoes the line (mission checks compare output exactly). */
+	quietInput?: boolean;
+}
+
+/**
+ * One check of a `function` mission: `call` is a Python expression evaluated in the program's
+ * globals. It passes when the value equals `expect` (and has its type), what the call printed
+ * matches `prints`, and/or it raised `raises`.
+ */
+export interface FunctionCheck {
+	call: string;
+	expect?: string;
+	prints?: string;
+	raises?: string;
+}
+
+export interface CheckResult {
+	call: string;
+	passed: boolean;
+	/** repr() of the value returned (null if it raised). */
+	got: string | null;
+	/** repr() of the expected value, when the check has `expect`. */
+	want: string | null;
+	printed: string;
+	/** "TypeError: …" if the call raised. */
+	error: string | null;
 }
 
 export interface PyError {
@@ -48,6 +76,8 @@ export interface RunResult {
 	images: string[];
 	/** The step-through, for a run with `trace`. */
 	trace: Trace | null;
+	/** Results of the request's checks; empty when there are none or the program raised. */
+	checks: CheckResult[];
 }
 
 export type ToWorker =

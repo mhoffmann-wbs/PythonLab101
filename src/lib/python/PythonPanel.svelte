@@ -30,9 +30,20 @@
 		/** Files in the working directory for each run (name → text). */
 		files?: Record<string, string>;
 		onran?: (event: { code: string; result: RunOutcome }) => void;
+		/** Called with the editor's text after every edit (e.g. to save a mission attempt). */
+		oncodechange?: (code: string) => void;
 		status?: Snippet;
 	}
-	let { code: example, open = true, scope, label, files, onran, status }: Props = $props();
+	let {
+		code: example,
+		open = true,
+		scope,
+		label,
+		files,
+		onran,
+		oncodechange,
+		status
+	}: Props = $props();
 	let freshScope = true;
 	const lang = $derived(currentLang());
 	const html = $derived(hljs.highlight(example, { language: 'python' }).value);
@@ -59,7 +70,10 @@
 				text: code,
 				label: t(lang, 'python.editorLabel'),
 				onRun: execute,
-				onChange: (text) => (code = text)
+				onChange: (text) => {
+					code = text;
+					oncodechange?.(text);
+				}
 			});
 		});
 		return () => {
@@ -72,13 +86,19 @@
 
 	function reset() {
 		setCode(example);
+		oncodechange?.(example);
 	}
 
-	/** Puts `text` in the editor (e.g. a mission's solution). */
-	export function setCode(text: string) {
+	/** Puts `text` in the editor (e.g. a mission's solution); `focus` moves the focus there. */
+	export function setCode(text: string, focus = true) {
 		code = text;
 		editor?.setText(text);
-		editor?.view.focus();
+		if (focus) editor?.view.focus();
+	}
+
+	/** The editor's current text. */
+	export function getCode() {
+		return code;
 	}
 
 	/** The next run starts in an empty namespace (only with `scope`). */

@@ -9,6 +9,7 @@
 # the run's files.
 import ast
 import builtins
+import contextlib
 import importlib
 import io
 import json
@@ -200,32 +201,90 @@ def _echo_input(prompt=""):
     return line
 
 
-def _namespace():
+def _quiet_input(prompt=""):
+    """input() for mission checks: no prompt and no echo.
+
+    So the output compares exactly, however the prompt is worded.
+    """
+    return builtins.input()
+
+
+def _namespace(quiet_input=False):
     """Fresh globals.
 
     exit, quit and input are replaced in a copy of the builtins, so
     they don't show up in the program's globals or dir().
     """
-    replaced = {"exit": _exit, "quit": _exit, "input": _echo_input}
+    read = _quiet_input if quiet_input else _echo_input
+    replaced = {"exit": _exit, "quit": _exit, "input": read}
     names = {**builtins.__dict__, **replaced}
     return {"__name__": "__main__", "__builtins__": names}
+
+
+def _lines(text):
+    """Text compared line by line.
+
+    Trailing spaces and blank lines at the end don't count.
+    """
+    return "\n".join(line.rstrip() for line in text.rstrip().split("\n"))
+
+
+def _check(ns, check):
+    """One mission check, evaluated in the program's globals.
+
+    `call` is an expression; it passes when its value equals `expect`
+    (of the same type), what it printed matches `prints` and/or it
+    raised `raises`. Ported from PCEP_prep.
+    """
+    result = {
+        "call": check["call"],
+        "passed": False,
+        "got": None,
+        "want": None,
+        "printed": "",
+        "error": None,
+    }
+    buffer = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buffer):
+            got = eval(check["call"], ns)
+    except Exception as e:
+        result["printed"] = buffer.getvalue()
+        result["error"] = f"{type(e).__name__}: {e}"
+        result["passed"] = check.get("raises") == type(e).__name__
+        return result
+    result["printed"] = buffer.getvalue()
+    result["got"] = repr(got)
+    passed = "raises" not in check
+    if "expect" in check:
+        want = eval(check["expect"], {"__builtins__": builtins})
+        result["want"] = repr(want)
+        passed = passed and type(got) is type(want) and got == want
+    if "prints" in check:
+        same = _lines(result["printed"]) == _lines(check["prints"])
+        passed = passed and same
+    result["passed"] = passed
+    return result
 
 
 _scopes = {}
 
 
-def lab_run(src, scope=None, fresh=False, display=False):
+def lab_run(src, scope=None, fresh=False, display=False,
+            checks_json="[]", quiet_input=False):
     """Run src as main.py.
 
     With fresh globals, or in the namespace `scope` (kept between runs;
     `fresh` empties it). With `display`, the last expression's repr is
-    printed, as in a notebook. Returns JSON: {"error": null or the
-    error, "expr": source of the last expression or null}.
+    printed, as in a notebook. A mission run passes `checks` (run in
+    the program's globals when it raised nothing) and `quiet_input`.
+    Returns JSON: {"error": null or the error, "expr": source of the
+    last expression or null, "checks": [...]}.
     """
     lines = src.splitlines(True)
     linecache.cache[FILENAME] = (len(src), None, lines, FILENAME)
     if scope is None:
-        ns = _namespace()
+        ns = _namespace(quiet_input)
     else:
         if fresh or scope not in _scopes:
             _scopes[scope] = _namespace()
@@ -252,4 +311,7 @@ def lab_run(src, scope=None, fresh=False, display=False):
     finally:
         sys.stdout.flush()
         sys.stderr.flush()
-    return json.dumps({"error": error, "expr": expr})
+    checks = []
+    if error is None:
+        checks = [_check(ns, c) for c in json.loads(checks_json)]
+    return json.dumps({"error": error, "expr": expr, "checks": checks})

@@ -92,7 +92,9 @@ for job in jobs:
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         lab_prepare(job["code"])
-        result = json.loads(lab_run(job["code"], job.get("scope"), job.get("fresh", False), job.get("display", False)))
+        result = json.loads(lab_run(
+            job["code"], job.get("scope"), job.get("fresh", False), job.get("display", False),
+            json.dumps(job.get("checks", [])), job.get("quietInput", False)))
         files = json.loads(lab_files())
         images = json.loads(lab_figures())
     outcomes.append({"stdout": out.getvalue(), "stderr": err.getvalue(), **result, "files": files, "images": images, "trace": None})

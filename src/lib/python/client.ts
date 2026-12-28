@@ -152,6 +152,7 @@ export class PythonRunner {
 						files: {},
 						images: [],
 						trace: null,
+						checks: [],
 						timedOut: true
 					});
 				}, this.timeoutMs);
