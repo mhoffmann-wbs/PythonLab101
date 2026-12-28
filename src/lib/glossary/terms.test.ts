@@ -153,6 +153,29 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		);
 	});
 
+	it('stdlib: import binds names, seed repeats, dates add up, Counter counts', () => {
+		expect(
+			py(
+				'import math\nfrom math import sqrt\nimport math as m\npi = 3\nprint(m is math, sqrt(16), pi, math.pi)'
+			)
+		).toBe('True 4.0 3 3.141592653589793');
+		expect(
+			py(
+				'import random\nrandom.seed(7)\na = random.random()\nrandom.seed(7)\nprint(a == random.random())'
+			)
+		).toBe('True');
+		expect(
+			py(
+				'from datetime import date, timedelta\nd = date(2026, 12, 28) + timedelta(days=21)\nprint(d, (d - date(2026, 12, 28)).days)'
+			)
+		).toBe('2027-01-18 21');
+		expect(
+			py(
+				'from collections import Counter\nc = Counter(["a", "b", "a"])\nprint(c["z"], c.most_common(1))'
+			)
+		).toBe("0 [('a', 2)]");
+	});
+
 	it('input(): returns a string, even for digits', () => {
 		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
 			'? str\n'

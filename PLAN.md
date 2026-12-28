@@ -159,6 +159,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 6 missions (3 `io`: vote tally, phone book, both parties) and 7 glossary terms (2026-12-28)
   - [x] Chapter 9 modules (2026-12-28): 5 modules, EN/DE, claims pinned; `random` claims only after `seed`, no
         claims about `today()`/`now()`
+  - [x] Chapter 9 missions (3 `function`: circle area, due date, top word) and 7 glossary terms (2026-12-28)
 
 ### Phase 4 – Files & standard library
 

@@ -834,6 +834,83 @@ export const terms: GlossaryTerm[] = [
 		},
 		modules: ['functions/recursion'],
 		see: ['frame', 'recursion']
+	},
+	{
+		id: 'module',
+		term: { en: 'module', de: 'Modul' },
+		definition: {
+			en: 'A file of Python code with names in it: functions, values and more. import math binds the name math to the module, and math.pi reaches a name inside it.',
+			de: 'Eine Datei mit Python-Code und Namen darin: Funktionen, Werte und mehr. import math bindet den Namen math an das Modul, und math.pi erreicht einen Namen darin.'
+		},
+		modules: ['stdlib/import-and-namespaces'],
+		docs: ['tutorial:modules', 'glossary:module'],
+		see: ['import', 'namespace', 'standard-library']
+	},
+	{
+		id: 'import',
+		term: { en: 'import', de: 'import' },
+		definition: {
+			en: 'The statement that loads a module and binds a name: import math binds math, from math import sqrt binds sqrt directly, import math as m binds the alias m.',
+			de: 'Die Anweisung, die ein Modul lädt und einen Namen bindet: import math bindet math, from math import sqrt bindet sqrt direkt, import math as m bindet den Alias m.'
+		},
+		modules: ['stdlib/import-and-namespaces'],
+		docs: ['reference:import'],
+		see: ['module']
+	},
+	{
+		id: 'namespace',
+		term: { en: 'namespace', de: 'Namensraum' },
+		definition: {
+			en: 'A collection of names that belongs to one place, such as a module or a function call. The same name can mean different things in different namespaces: your pi and math.pi.',
+			de: 'Eine Sammlung von Namen, die zu einem Ort gehört, etwa einem Modul oder einem Funktionsaufruf. Derselbe Name kann in verschiedenen Namensräumen Verschiedenes bedeuten: dein pi und math.pi.'
+		},
+		modules: ['stdlib/import-and-namespaces', 'functions/scope'],
+		docs: ['glossary:namespace', 'tutorial:scopes'],
+		see: ['module', 'scope']
+	},
+	{
+		id: 'standard-library',
+		term: { en: 'standard library', de: 'Standardbibliothek' },
+		definition: {
+			en: 'The modules that come with Python, such as math, random, datetime and collections. They need an import but no installation.',
+			de: 'Die Module, die mit Python mitkommen, etwa math, random, datetime und collections. Sie brauchen ein import, aber keine Installation.'
+		},
+		modules: ['stdlib/import-and-namespaces', 'stdlib/math'],
+		docs: ['lib:index', 'tutorial:stdlib'],
+		see: ['module']
+	},
+	{
+		id: 'seed',
+		term: { en: 'seed (pseudo-random)', de: 'Seed (pseudozufällig)' },
+		definition: {
+			en: 'The start number of the formula behind the random module. Its numbers only look random; after random.seed(7) the sequence is the same on every run, which makes a program testable.',
+			de: 'Die Startzahl der Formel hinter dem Modul random. Seine Zahlen sehen nur zufällig aus; nach random.seed(7) ist die Folge bei jedem Lauf gleich, und das macht ein Programm prüfbar.'
+		},
+		modules: ['stdlib/random'],
+		docs: ['random.seed'],
+		see: ['standard-library']
+	},
+	{
+		id: 'timedelta',
+		term: { en: 'date and timedelta', de: 'date und timedelta' },
+		definition: {
+			en: 'Types from datetime: a date is a day in the calendar, a timedelta a length of time. A date plus a timedelta is a date, a date minus a date is a timedelta with .days.',
+			de: 'Typen aus datetime: ein date ist ein Tag im Kalender, ein timedelta eine Zeitspanne. Ein Datum plus ein timedelta ist ein Datum, ein Datum minus ein Datum ist ein timedelta mit .days.'
+		},
+		modules: ['stdlib/datetime'],
+		docs: ['datetime.date', 'datetime.timedelta'],
+		see: ['standard-library']
+	},
+	{
+		id: 'counter',
+		term: { en: 'Counter', de: 'Counter' },
+		definition: {
+			en: 'A dictionary from the collections module that counts: Counter(words) counts a list in one call, a missing key is 0, and most_common(n) gives the n biggest counts.',
+			de: 'Ein Dictionary aus dem Modul collections, das zählt: Counter(words) zählt eine Liste in einem Aufruf, ein fehlender Schlüssel ist 0, und most_common(n) gibt die n größten Anzahlen.'
+		},
+		modules: ['stdlib/collections-module', 'collections/dict-iteration'],
+		docs: ['collections.Counter'],
+		see: ['dictionary']
 	}
 ];
 
