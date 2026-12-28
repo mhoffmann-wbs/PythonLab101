@@ -99,6 +99,9 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   `input()` shows no prompt and no echo. `missions.test.ts` plays every solution (must pass) and starter (must
   fail) in `.venv` and runs pycodestyle on both. Progress (solved + latest code) in `progress.svelte.ts`.
   Missions use only what the chapters up to theirs teach (no f-strings before chapter 4).
+- **Sandbox** (`routes/[lang=lang]/sandbox/`): a notebook-cell panel, a step-through of the editor's code (traced
+  as a new program with the sandbox's files and typed stdin), a file list the runs read and write back, and a
+  history; files and history persist via `lib/sandbox/store.ts`.
 - **`src/lib/python/`** (runtime ported from PCAP_prep): `PythonPanel` (`<PythonPanel code={examples.x} files={…} />`,
   editable CodeMirror with the highlighted `<pre>` as prerendered fallback) runs code through `client.ts`
   (`pythonRunner`: one shared worker, created on the first Run; runs queued; a run over 5 s terminates the worker and

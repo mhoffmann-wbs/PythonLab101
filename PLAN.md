@@ -146,7 +146,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
       missions for those chapters, `missions.test.ts` (2026-12-28): `harness.py` runs function checks and a quiet
       `input()`; `missions/check.ts` returns structured details (worded EN/DE on the page); 12 missions
       (`missions/chapters/<chapter>.ts`); solved missions and your latest code in localStorage
-- [ ] Sandbox: step-through, `input()`, files, history in localStorage
+- [x] Sandbox: step-through, `input()`, files, history in localStorage (2026-12-28): `lib/sandbox/store.ts`
+      (history, files, name rules; unit-tested); files a run writes come back into the list
 
 ### Phase 3 – Pandas-ready core
 
