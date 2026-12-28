@@ -153,7 +153,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 
 - [ ] Chapters 5, 6 and 9, then 4 and 8 (+ missions)
   - [x] Chapter 5 modules (2026-12-28): 5 modules, EN/DE, claims pinned. Chapter 5 comes before functions
-        (chapter 7) in reading order, so its code uses no `def`; missions and glossary terms for it still to do
+        (chapter 7) in reading order, so its code uses no `def`
+  - [x] Chapter 5 missions (3 `io`: top three, undo list, above average) and 10 glossary terms (2026-12-28)
 
 ### Phase 4 – Files & standard library
 

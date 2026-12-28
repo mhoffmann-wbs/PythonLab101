@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasVenvPython, runProgram, runSnippet } from '#lib/python/testing.ts';
+import { hasVenvPython, runFailing, runProgram, runSnippet } from '#lib/python/testing.ts';
 import { terms } from './terms.ts';
 
 describe('glossary', () => {
@@ -111,6 +111,27 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		expect(
 			py('total = 10\n\n\ndef f():\n    total = 8\n    return total\n\n\nprint(f(), total)')
 		).toBe('8 10');
+	});
+
+	it('lists: index, slice, methods, aliasing, copies, nested rows, comprehension', () => {
+		expect(py('items = [1, 2, 3, 4]\nprint(items[0], items[-1], items[1:3], items[::2])')).toBe(
+			'1 4 [2, 3] [1, 3]'
+		);
+		expect(py('items = [1]\nprint(items[1:3] is items, items.append(4))')).toBe('False None');
+		expect(runFailing('[1][1]').stderr.trimEnd().split('\n').at(-1)).toBe(
+			'IndexError: list index out of range'
+		);
+		expect(
+			py('a = [1]\nb = a\nb.append(2)\nc = a.copy()\nc.append(3)\nprint(a, a is b, a is c)')
+		).toBe('[1, 2] True False');
+		expect(
+			py(
+				'import copy\ngrid = [[1], [2]]\nshallow = grid[:]\ndeep = copy.deepcopy(grid)\nprint(shallow[0] is grid[0], deep[0] is grid[0], list(grid)[1] is grid[1])'
+			)
+		).toBe('True False True');
+		expect(py('grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid[2])')).toBe('[1, 0, 0]');
+		expect(py('items = [-1, 2, 3]\nprint([x * 2 for x in items if x > 0])')).toBe('[4, 6]');
+		expect(py('s = "abc"\nt = s\ns += "d"\nprint(t, s is t)')).toBe('abc False');
 	});
 
 	it('input(): returns a string, even for digits', () => {

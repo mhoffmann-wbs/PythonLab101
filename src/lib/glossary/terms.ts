@@ -540,6 +540,116 @@ export const terms: GlossaryTerm[] = [
 		see: ['break-continue']
 	},
 	{
+		id: 'list',
+		term: { en: 'list', de: 'Liste' },
+		definition: {
+			en: 'A value that holds other values in order, written [a, b, c]. A list is one object; a name points to the whole list, and the list can be changed.',
+			de: 'Ein Wert, der andere Werte in einer Reihenfolge enthält, geschrieben [a, b, c]. Eine Liste ist ein Objekt; ein Name zeigt auf die ganze Liste, und die Liste lässt sich verändern.'
+		},
+		modules: ['lists/list-basics'],
+		docs: ['tutorial:lists', 'types:list'],
+		see: ['index', 'mutable']
+	},
+	{
+		id: 'index',
+		term: { en: 'index', de: 'Index' },
+		definition: {
+			en: 'The position of an item in a list or string, counted from 0. items[0] is the first item, items[-1] the last; an index that does not exist is an IndexError.',
+			de: 'Die Position eines Elements in einer Liste oder einem String, gezählt ab 0. items[0] ist das erste Element, items[-1] das letzte; ein Index, den es nicht gibt, ist ein IndexError.'
+		},
+		modules: ['lists/list-basics', 'lists/nested-lists'],
+		docs: ['reference:subscriptions'],
+		see: ['list', 'slice']
+	},
+	{
+		id: 'slice',
+		term: { en: 'slice', de: 'Slice' },
+		definition: {
+			en: 'A piece of a list or string, written items[start:stop:step]. The stop is not included, and a slice of a list is a new list.',
+			de: 'Ein Stück einer Liste oder eines Strings, geschrieben items[start:stop:step]. Das Ende ist nicht enthalten, und ein Slice einer Liste ist eine neue Liste.'
+		},
+		modules: ['lists/list-basics'],
+		docs: ['reference:slicings'],
+		see: ['index']
+	},
+	{
+		id: 'method',
+		term: { en: 'method', de: 'Methode' },
+		definition: {
+			en: 'A function that belongs to an object and is called with a dot, such as items.append(4). Many list methods change the list and return None.',
+			de: 'Eine Funktion, die zu einem Objekt gehört und mit einem Punkt aufgerufen wird, etwa items.append(4). Viele Listenmethoden ändern die Liste und geben None zurück.'
+		},
+		modules: ['lists/list-mutation', 'lists/sort-and-search'],
+		docs: ['tutorial:more-on-lists'],
+		see: ['function-call']
+	},
+	{
+		id: 'mutable',
+		term: { en: 'mutable', de: 'veränderbar (mutable)' },
+		definition: {
+			en: 'Can be changed after it was made. A list is mutable: append or items[0] = x change the same object. Numbers and strings are not; an operation on them makes a new object.',
+			de: 'Lässt sich ändern, nachdem es erzeugt wurde. Eine Liste ist veränderbar: append oder items[0] = x ändern dasselbe Objekt. Zahlen und Strings sind es nicht; eine Operation mit ihnen erzeugt ein neues Objekt.'
+		},
+		modules: ['lists/list-mutation'],
+		docs: ['glossary:mutable', 'types:mutable-sequence'],
+		see: ['alias', 'object']
+	},
+	{
+		id: 'alias',
+		term: { en: 'alias', de: 'Alias' },
+		definition: {
+			en: 'A second name for the same object. After b = a, both names point to one list, so a change made through b shows through a. Assignment never copies.',
+			de: 'Ein zweiter Name für dasselbe Objekt. Nach b = a zeigen beide Namen auf eine Liste, deshalb ist eine Änderung über b auch über a zu sehen. Eine Zuweisung kopiert nie.'
+		},
+		modules: ['lists/list-mutation', 'lists/nested-lists'],
+		docs: ['reference:assignment'],
+		see: ['mutable', 'shallow-copy']
+	},
+	{
+		id: 'shallow-copy',
+		term: { en: 'shallow copy', de: 'flache Kopie' },
+		definition: {
+			en: 'A new list with the same items: items.copy(), list(items) or items[:]. Lists inside it are not copied but shared; copy.deepcopy copies them too.',
+			de: 'Eine neue Liste mit denselben Elementen: items.copy(), list(items) oder items[:]. Listen darin werden nicht kopiert, sondern geteilt; copy.deepcopy kopiert auch sie.'
+		},
+		modules: ['lists/list-mutation', 'lists/nested-lists'],
+		docs: ['lib:copy'],
+		see: ['alias', 'nested-list']
+	},
+	{
+		id: 'nested-list',
+		term: { en: 'nested list', de: 'verschachtelte Liste' },
+		definition: {
+			en: 'A list whose items are lists, such as a grid of rows: grid[row][col] reaches one cell. [[0] * 3] * 3 repeats one row three times instead of making three.',
+			de: 'Eine Liste, deren Elemente Listen sind, etwa ein Raster aus Zeilen: grid[row][col] erreicht eine Zelle. [[0] * 3] * 3 wiederholt eine Zeile dreimal, statt drei zu erzeugen.'
+		},
+		modules: ['lists/nested-lists'],
+		docs: ['tutorial:more-on-lists'],
+		see: ['list', 'shallow-copy']
+	},
+	{
+		id: 'linear-search',
+		term: { en: 'linear search', de: 'lineare Suche' },
+		definition: {
+			en: 'Looking at the items one after the other until the wanted one is found or the list ends. in and index() search this way.',
+			de: 'Die Elemente eines nach dem anderen ansehen, bis das gesuchte gefunden ist oder die Liste endet. in und index() suchen so.'
+		},
+		modules: ['lists/sort-and-search'],
+		docs: ['reference:membership'],
+		see: ['algorithm']
+	},
+	{
+		id: 'list-comprehension',
+		term: { en: 'list comprehension', de: 'List Comprehension' },
+		definition: {
+			en: 'A short way to build a list from another: [x * 2 for x in items if x > 0]. It does the same as an empty list, a loop and append.',
+			de: 'Eine kurze Art, eine Liste aus einer anderen zu bauen: [x * 2 for x in items if x > 0]. Sie tut dasselbe wie eine leere Liste, eine Schleife und append.'
+		},
+		modules: ['lists/list-comprehensions'],
+		docs: ['tutorial:list-comprehensions', 'glossary:list-comprehension'],
+		see: ['list', 'for-loop']
+	},
+	{
 		id: 'function',
 		term: { en: 'function', de: 'Funktion' },
 		definition: {
