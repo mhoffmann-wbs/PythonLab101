@@ -163,6 +163,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 9 missions (3 `function`: circle area, due date, top word) and 7 glossary terms (2026-12-28)
   - [x] Chapter 4 modules (2026-12-28): 4 modules, EN/DE; code uses no lists and no `def`; f-strings from
         `formatting` on. `modules/predict.test.ts` checks every Predict answer against CPython
+  - [x] Chapter 4 missions (3 `io`: initials, receipt line, yes or no) and 3 glossary terms; index, slice and
+        method now also point to chapter 4 (2026-12-28)
 
 ### Phase 4 – Files & standard library
 

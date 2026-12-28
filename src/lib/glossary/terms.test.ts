@@ -176,6 +176,15 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		).toBe("0 [('a', 2)]");
 	});
 
+	it('text: f-strings, format specs, code points, string methods return new strings', () => {
+		expect(py('name = "Ada"\nage = 36\nprint(f"{name} is {age}")')).toBe('Ada is 36');
+		expect(py('x = 1234.5\nprint(f"[{x:.2f}][{7:>3}][{1234567:,}]")')).toBe(
+			'[1234.50][  7][1,234,567]'
+		);
+		expect(py('print(ord("A"), chr(65), "Z" < "a")')).toBe('65 A True');
+		expect(py('s = "abc"\nt = s.upper()\nprint(s, t, "abc"[0], "abc"[1:])')).toBe('abc ABC a bc');
+	});
+
 	it('input(): returns a string, even for digits', () => {
 		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
 			'? str\n'

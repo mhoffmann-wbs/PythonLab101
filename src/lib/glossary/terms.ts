@@ -540,6 +540,39 @@ export const terms: GlossaryTerm[] = [
 		see: ['break-continue']
 	},
 	{
+		id: 'f-string',
+		term: { en: 'f-string', de: 'f-String' },
+		definition: {
+			en: 'A string with an f before the quote: f"{name} is {age}". Each expression in braces is worked out and its value written into the text.',
+			de: 'Ein String mit einem f vor dem Anführungszeichen: f"{name} is {age}". Jeder Ausdruck in geschweiften Klammern wird ausgerechnet und sein Wert in den Text geschrieben.'
+		},
+		modules: ['text/formatting'],
+		docs: ['tutorial:f-strings', 'glossary:f-string'],
+		see: ['format-spec', 'string']
+	},
+	{
+		id: 'format-spec',
+		term: { en: 'format spec', de: 'Formatangabe' },
+		definition: {
+			en: 'A short code after a colon in an f-string that decides how a value looks: {x:.2f} two decimals, {x:>8} right-aligned in 8 places, {x:,} with thousands commas.',
+			de: 'Ein kurzer Code nach einem Doppelpunkt in einem f-String, der bestimmt, wie ein Wert aussieht: {x:.2f} zwei Nachkommastellen, {x:>8} rechtsbündig in 8 Stellen, {x:,} mit Tausenderkommas.'
+		},
+		modules: ['text/formatting'],
+		docs: ['lib:format-spec'],
+		see: ['f-string']
+	},
+	{
+		id: 'unicode',
+		term: { en: 'Unicode and code point', de: 'Unicode und Codepunkt' },
+		definition: {
+			en: 'Unicode gives every character its own number, its code point. ord("A") is 65 and chr(65) is "A"; strings compare by these numbers, so "Z" < "a".',
+			de: 'Unicode gibt jedem Zeichen eine eigene Nummer, seinen Codepunkt. ord("A") ist 65 und chr(65) ist "A"; Strings werden nach diesen Nummern verglichen, deshalb gilt "Z" < "a".'
+		},
+		modules: ['text/text-checks'],
+		docs: ['howto:unicode', 'ord', 'chr'],
+		see: ['string']
+	},
+	{
 		id: 'list',
 		term: { en: 'list', de: 'Liste' },
 		definition: {
@@ -557,7 +590,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'The position of an item in a list or string, counted from 0. items[0] is the first item, items[-1] the last; an index that does not exist is an IndexError.',
 			de: 'Die Position eines Elements in einer Liste oder einem String, gezählt ab 0. items[0] ist das erste Element, items[-1] das letzte; ein Index, den es nicht gibt, ist ein IndexError.'
 		},
-		modules: ['lists/list-basics', 'lists/nested-lists'],
+		modules: ['text/string-basics', 'lists/list-basics', 'lists/nested-lists'],
 		docs: ['reference:subscriptions'],
 		see: ['list', 'slice']
 	},
@@ -568,7 +601,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'A piece of a list or string, written items[start:stop:step]. The stop is not included, and a slice of a list is a new list.',
 			de: 'Ein Stück einer Liste oder eines Strings, geschrieben items[start:stop:step]. Das Ende ist nicht enthalten, und ein Slice einer Liste ist eine neue Liste.'
 		},
-		modules: ['lists/list-basics'],
+		modules: ['text/string-basics', 'lists/list-basics'],
 		docs: ['reference:slicings'],
 		see: ['index']
 	},
@@ -579,8 +612,8 @@ export const terms: GlossaryTerm[] = [
 			en: 'A function that belongs to an object and is called with a dot, such as items.append(4). Many list methods change the list and return None.',
 			de: 'Eine Funktion, die zu einem Objekt gehört und mit einem Punkt aufgerufen wird, etwa items.append(4). Viele Listenmethoden ändern die Liste und geben None zurück.'
 		},
-		modules: ['lists/list-mutation', 'lists/sort-and-search'],
-		docs: ['tutorial:more-on-lists'],
+		modules: ['text/string-methods', 'lists/list-mutation', 'lists/sort-and-search'],
+		docs: ['types:str-methods', 'tutorial:more-on-lists'],
 		see: ['function-call']
 	},
 	{
