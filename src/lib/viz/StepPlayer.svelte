@@ -241,6 +241,7 @@
 		{step}
 		changedNames={changedBindings(trace, index)}
 		changedObjects={changedObjects(trace, index)}
+		objects={trace.steps.some((s) => s.heap.length > 0)}
 	/>
 
 	<div class="out">

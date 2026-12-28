@@ -19,8 +19,15 @@
 		changedNames?: Set<string>;
 		/** Objects that changed since the previous step. */
 		changedObjects?: Set<number>;
+		/** Show the objects column (off for a trace that never has an object). */
+		objects?: boolean;
 	}
-	let { step, changedNames = new Set(), changedObjects = new Set() }: Props = $props();
+	let {
+		step,
+		changedNames = new Set(),
+		changedObjects = new Set(),
+		objects = true
+	}: Props = $props();
 	const lang = $derived(currentLang());
 	/** Each view has its own arrowhead: a marker in a hidden view doesn't render elsewhere. */
 	const uid = $props.id();
@@ -163,7 +170,7 @@
 			</div>
 		{/each}
 	</div>
-	<div class="col">
+	<div class="col" hidden={!objects}>
 		<div class="label">{t(lang, 'memory.objects')}</div>
 		{#each step.heap as o (o.id)}
 			<div
@@ -276,6 +283,9 @@
 		.memory {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+	.col[hidden] {
+		display: none;
 	}
 	.col {
 		display: flex;

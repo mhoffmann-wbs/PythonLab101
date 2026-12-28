@@ -1,0 +1,159 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"age": {
+			"spec": "30a0bb198fc65edd",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'Ada'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Your name? Ada\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'Ada'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "'36'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Your age? 36\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'Ada'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "'36'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "next_year",
+									"value": {
+										"repr": "37",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'Ada'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "'36'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "next_year",
+									"value": {
+										"repr": "37",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Ada will be 37 next year\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

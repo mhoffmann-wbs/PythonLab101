@@ -1,19 +1,28 @@
-# Memory step-through: runs code as main.py under sys.settrace and records, before every line and
-# at every return, yield and exception, the call frames and the heap objects they reach. Loaded
-# into harness.py's namespace (it uses FILENAME, _namespace and _error). The JSON shape is
-# python/traceTypes.ts. Grown from PCAP_prep's pcap_trace and its _Values.
+# Memory step-through: runs code as main.py under sys.settrace and
+# records, before every line and at every return, yield and exception,
+# the call frames and the heap objects they reach. Loaded into
+# harness.py's namespace (it uses FILENAME, _namespace and _error). The
+# JSON shape is python/traceTypes.ts. Grown from PCAP_prep's pcap_trace
+# and its _Values.
 import dis
 import inspect
 import types
 
 MAX_STEPS = 200
 MAX_ITEMS = 30  # items of one container
-MAX_OBJECTS = 80  # heap objects in one step; further references are drawn as their repr
+MAX_OBJECTS = 80  # objects in one step; more are drawn as their repr
 MAX_REPR = 60
 _YIELD = dis.opmap["YIELD_VALUE"]
-# Drawn inline unless the snippet sets heap: 'all'. None, True and False are always inline.
+# Drawn inline unless the snippet sets heap: 'all'. None, True and
+# False are always inline.
 _SCALARS = (int, float, complex, str, bytes, range)
 _SINGLETONS = (type(None), bool)
+_SEQUENCES = (
+    ("list", list),
+    ("tuple", tuple),
+    ("set", set),
+    ("frozenset", frozenset),
+)
 
 
 class _Dots:
@@ -25,11 +34,18 @@ _DOTS = _Dots()
 
 
 class _TraceLimit(BaseException):
-    """Stops a trace that reaches its step budget. Not an Exception, so the code can't catch it."""
+    """Stops a trace that reaches its step budget.
+
+    Not an Exception, so the traced code can't catch it.
+    """
 
 
 class _Tee:
-    """Stands in for sys.stdout: passes text on and keeps what was printed since the last step."""
+    """Stands in for sys.stdout and keeps what was printed.
+
+    Passes the text on, and hands out what was printed since the last
+    step.
+    """
 
     def __init__(self, inner):
         self.inner = inner
@@ -49,7 +65,7 @@ class _Tee:
 
 
 def _short(text):
-    return text if len(text) <= MAX_REPR else text[: MAX_REPR - 1] + "…"
+    return text if len(text) <= MAX_REPR else text[:MAX_REPR - 1] + "…"
 
 
 def _safe_repr(value):
@@ -64,23 +80,29 @@ def _dunder(name):
 
 
 def _visible(name):
-    """Names a frame shows: not dunders, not hidden ones such as a comprehension's ".0"."""
+    """Names a frame shows: no dunders, no hidden ones such as ".0"."""
     return name.isidentifier() and not _dunder(name)
 
 
 def _own_class(cls):
-    """A class the reader's code defined (not one from Python or a library)."""
+    """A class the reader's code defined, not one of Python's."""
     return getattr(cls, "__module__", None) == "__main__"
 
 
+def _inline(v):
+    return {"repr": _safe_repr(v), "type": type(v).__name__}
+
+
 class _Heap:
-    """Numbers objects by identity for the whole trace (#1, #2, …) and describes, per step, the
-    objects reachable from the frames."""
+    """Numbers objects by identity for the whole trace (#1, #2, …).
+
+    Describes, per step, the objects reachable from the frames.
+    """
 
     def __init__(self, heap_all):
         self.heap_all = heap_all
         self.ids = {}
-        self.keep = []  # keeps numbered objects alive, so their id() isn't reused
+        self.keep = []  # keeps numbered objects alive: no id() reuse
         self.objects = {}
 
     def number(self, obj):
@@ -97,102 +119,160 @@ class _Heap:
         return [self.objects[n] for n in sorted(self.objects)]
 
     def value(self, v):
-        if isinstance(v, _SINGLETONS) or (not self.heap_all and isinstance(v, _SCALARS)):
-            return {"repr": _safe_repr(v), "type": type(v).__name__}
+        scalar = not self.heap_all and isinstance(v, _SCALARS)
+        if isinstance(v, _SINGLETONS) or scalar:
+            return _inline(v)
         n = self.number(v)
         if n not in self.objects:
             if len(self.objects) >= MAX_OBJECTS:
-                return {"repr": _safe_repr(v), "type": type(v).__name__}
-            self.objects[n] = None  # placeholder: a cycle back to v finds it
-            self.objects[n] = {"id": n, "type": type(v).__name__, **self.describe(v)}
+                return _inline(v)
+            self.objects[n] = None  # placeholder: a cycle back finds it
+            description = self.describe(v)
+            self.objects[n] = {
+                "id": n, "type": type(v).__name__, **description
+            }
         return {"ref": n}
 
     def bindings(self, pairs):
-        return [{"name": str(k), "value": self.value(v)} for k, v in pairs if _visible(str(k))]
+        return [
+            {"name": str(k), "value": self.value(v)}
+            for k, v in pairs
+            if _visible(str(k))
+        ]
 
     def items(self, iterable):
         items = list(iterable)
-        return [self.value(x) for x in items[:MAX_ITEMS]], max(0, len(items) - MAX_ITEMS)
+        values = [self.value(x) for x in items[:MAX_ITEMS]]
+        return values, max(0, len(items) - MAX_ITEMS)
 
     def describe(self, v):
         if isinstance(v, _SCALARS):
             return {"kind": "value", "repr": _safe_repr(v)}
         if isinstance(v, dict):
             pairs = list(v.items())
-            entries = [[self.value(k), self.value(x)] for k, x in pairs[:MAX_ITEMS]]
-            return {"kind": "dict", "entries": entries, "more": max(0, len(pairs) - MAX_ITEMS)}
-        for kind, cls in (("list", list), ("tuple", tuple), ("set", set), ("frozenset", frozenset)):
+            entries = [
+                [self.value(k), self.value(x)] for k, x in pairs[:MAX_ITEMS]
+            ]
+            more = max(0, len(pairs) - MAX_ITEMS)
+            return {"kind": "dict", "entries": entries, "more": more}
+        for kind, cls in _SEQUENCES:
             if isinstance(v, cls):
                 items, more = self.items(v)
                 return {"kind": kind, "items": items, "more": more}
         if isinstance(v, types.FunctionType):
             return self.function(v)
-        if isinstance(v, (types.BuiltinFunctionType, types.BuiltinMethodType)):
-            return {"kind": "function", "name": v.__name__, "params": None, "builtin": True, "defaults": [], "closure": []}
+        builtin = (types.BuiltinFunctionType, types.BuiltinMethodType)
+        if isinstance(v, builtin):
+            return {
+                "kind": "function",
+                "name": v.__name__,
+                "params": None,
+                "builtin": True,
+                "defaults": [],
+                "closure": [],
+            }
         if isinstance(v, types.CellType):
             try:
                 return {"kind": "cell", "value": self.value(v.cell_contents)}
             except ValueError:
                 return {"kind": "cell", "value": None}
         if isinstance(v, types.MethodType):
-            return {"kind": "method", "name": v.__func__.__name__, "self": self.value(v.__self__), "function": self.value(v.__func__)}
+            return {
+                "kind": "method",
+                "name": v.__func__.__name__,
+                "self": self.value(v.__self__),
+                "function": self.value(v.__func__),
+            }
         if isinstance(v, type):
-            # Methods such as __init__ are shown; __module__, __doc__ and the like are not.
-            own = [(k, x) for k, x in vars(v).items() if not _dunder(k) or isinstance(x, types.FunctionType)]
-            attrs = [{"name": k, "value": self.value(x)} for k, x in own] if _own_class(v) else []
-            return {"kind": "class", "name": v.__name__, "bases": [b.__name__ for b in v.__bases__ if b is not object], "attrs": attrs}
+            return self.cls(v)
         if isinstance(v, types.ModuleType):
             return {"kind": "module", "name": v.__name__}
         if isinstance(v, types.GeneratorType):
             return self.generator(v)
         if _own_class(type(v)) and hasattr(v, "__dict__"):
-            return {"kind": "instance", "cls": self.value(type(v)), "attrs": self.bindings(vars(v).items())}
+            return {
+                "kind": "instance",
+                "cls": self.value(type(v)),
+                "attrs": self.bindings(vars(v).items()),
+            }
         return {"kind": "object", "repr": _safe_repr(v)}
+
+    def cls(self, c):
+        attrs = []
+        if _own_class(c):
+            # Methods such as __init__ are shown; __module__, __doc__
+            # and the like are not.
+            for k, x in vars(c).items():
+                if not _dunder(k) or isinstance(x, types.FunctionType):
+                    attrs.append({"name": k, "value": self.value(x)})
+        bases = [b.__name__ for b in c.__bases__ if b is not object]
+        return {
+            "kind": "class",
+            "name": c.__name__,
+            "bases": bases,
+            "attrs": attrs,
+        }
 
     def function(self, f):
         code = f.__code__
         try:
-            # Defaults show as "…": their values are drawn as arrows under "default values".
+            # Defaults show as "…": their values are drawn as arrows
+            # under "default values".
             sig = inspect.signature(f)
-            dots = [p.replace(default=_DOTS) if p.default is not p.empty else p for p in sig.parameters.values()]
-            params = str(sig.replace(parameters=dots, return_annotation=sig.empty))
+            dots = [
+                p.replace(default=_DOTS) if p.default is not p.empty else p
+                for p in sig.parameters.values()
+            ]
+            plain = sig.replace(parameters=dots, return_annotation=sig.empty)
+            params = str(plain)
         except (TypeError, ValueError):
             params = None
-        positional = code.co_varnames[: code.co_argcount]
-        defaults = list(zip(positional[len(positional) - len(f.__defaults__ or ()) :], f.__defaults__ or ()))
+        positional = code.co_varnames[:code.co_argcount]
+        values = f.__defaults__ or ()
+        names = positional[len(positional) - len(values):]
+        defaults = list(zip(names, values))
         defaults += list((f.__kwdefaults__ or {}).items())
-        closure = list(zip(code.co_freevars, f.__closure__ or ()))
+        closure = zip(code.co_freevars, f.__closure__ or ())
         return {
             "kind": "function",
             "name": f.__qualname__.replace(".<locals>", ""),
             "params": params,
             "builtin": False,
             "defaults": self.bindings(defaults),
-            "closure": [{"name": name, "value": self.value(cell)} for name, cell in closure],
+            "closure": [
+                {"name": name, "value": self.value(cell)}
+                for name, cell in closure
+            ],
         }
 
     def generator(self, g):
-        state = inspect.getgeneratorstate(g)[4:].lower()  # GEN_SUSPENDED → suspended
+        # GEN_SUSPENDED → suspended
+        state = inspect.getgeneratorstate(g)[4:].lower()
         frame = g.gi_frame
         suspended = state == "suspended" and frame is not None
+        local = dict(frame.f_locals).items() if suspended else []
         return {
             "kind": "generator",
             "name": g.__qualname__.replace(".<locals>", ""),
             "state": state,
             "line": frame.f_lineno if suspended else None,
-            "locals": self.bindings(dict(frame.f_locals).items()) if suspended else [],
+            "locals": self.bindings(local),
         }
 
 
 def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
-    """Run src as main.py and record its steps. Returns JSON (traceTypes.ts → Trace):
-    {"steps": [...], "truncated": bool, "error": null or the error}."""
-    linecache.cache[FILENAME] = (len(src), None, src.splitlines(True), FILENAME)
+    """Run src as main.py and record its steps.
+
+    Returns JSON (traceTypes.ts → Trace): {"steps": [...],
+    "truncated": bool, "error": null or the error}.
+    """
+    lines = src.splitlines(True)
+    linecache.cache[FILENAME] = (len(src), None, lines, FILENAME)
     max_steps = min(max_steps, MAX_STEPS)
     scope = _namespace()
     heap = _Heap(heap_all)
     frame_ids = {}
-    frame_keep = []  # keeps traced frames alive, so their id() isn't reused
+    frame_keep = []  # keeps traced frames alive: no id() reuse
     tee = _Tee(sys.stdout)
     steps = []
     unwinding = set()  # ids of frames an exception is passing through
@@ -220,9 +300,15 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
 
     def record(event, line, frame=None, detail=None, retval=None):
         heap.start()
-        if frame is None:  # end / error: only the globals are left
-            # The module frame was the first frame traced: id 1.
-            stack = [{"id": 1, "name": "Global", "line": line or 0, "vars": heap.bindings(scope.items())}]
+        if frame is None:
+            # end / error: only the globals are left. The module frame
+            # was the first frame traced: id 1.
+            stack = [{
+                "id": 1,
+                "name": "Global",
+                "line": line or 0,
+                "vars": heap.bindings(scope.items()),
+            }]
         else:
             stack = frames(frame)
         ret = heap.value(retval[0]) if retval else None
@@ -241,19 +327,23 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
             return None
         if len(steps) >= max_steps:
             raise _TraceLimit
+        line = frame.f_lineno
         if event == "line":
             unwinding.discard(id(frame))
-            record("line", frame.f_lineno, frame)
+            record("line", line, frame)
         elif event == "return":
-            # A frame left because of an exception also "returns" None; that isn't a return.
-            if id(frame) not in unwinding and frame.f_code.co_name != "<module>":
+            # A frame left because of an exception also "returns"
+            # None; that isn't a return.
+            module = frame.f_code.co_name == "<module>"
+            if id(frame) not in unwinding and not module:
                 yielded = frame.f_code.co_code[frame.f_lasti] == _YIELD
-                record("yield" if yielded else "return", frame.f_lineno, frame, retval=(arg,))
+                kind = "yield" if yielded else "return"
+                record(kind, line, frame, retval=(arg,))
             unwinding.discard(id(frame))
         elif event == "exception":
             unwinding.add(id(frame))
             kind, exc, _ = arg
-            record("exception", frame.f_lineno, frame, f"{kind.__name__}: {exc}")
+            record("exception", line, frame, f"{kind.__name__}: {exc}")
         return tracer
 
     error = None
@@ -275,7 +365,10 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
         sys.stdout.flush()
     if not truncated:
         if error:
-            record("error", error["line"], detail=f"{error['type']}: {error['message']}")
+            detail = f"{error['type']}: {error['message']}"
+            record("error", error["line"], detail=detail)
         else:
             record("end", None)
-    return json.dumps({"steps": steps, "truncated": truncated, "error": error})
+    return json.dumps(
+        {"steps": steps, "truncated": truncated, "error": error}
+    )

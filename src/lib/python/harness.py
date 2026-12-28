@@ -1,9 +1,12 @@
-# Runs the reader's code: in Pyodide (python/runtime.ts) and in the project's .venv for the tests
-# (python/testing.ts), so the browser and the tests agree. Ported from PCAP_prep's harness.py.
+# Runs the reader's code: in Pyodide (python/runtime.ts) and in the
+# project's .venv for the tests (python/testing.ts), so the browser and
+# the tests agree. Ported from PCAP_prep's harness.py.
 #
-# A panel run is a script: main.py with fresh globals. A run with a `scope` (sandbox) is a notebook
-# cell: its namespace carries over between runs, and the last expression's repr is printed with
-# `display`. Every run starts in a working directory that holds only the run's files.
+# A panel run is a script: main.py with fresh globals. A run with a
+# `scope` (sandbox) is a notebook cell: its namespace carries over
+# between runs, and the last expression's repr is printed with
+# `display`. Every run starts in a working directory that holds only
+# the run's files.
 import ast
 import builtins
 import importlib
@@ -18,9 +21,11 @@ import traceback
 FILENAME = "main.py"
 WORK = None
 _SYS_PATH = list(sys.path)
-# Pyodide turns bytecode caching off; CPython writes __pycache__ on import, and lessons show it.
+# Pyodide turns bytecode caching off; CPython writes __pycache__ on
+# import, and lessons show it.
 sys.dont_write_bytecode = False
-# Packages that take a while to import: imported before the run's clock starts (lab_prepare).
+# Packages that take a while to import: imported before the run's
+# clock starts (lab_prepare).
 HEAVY = ("numpy", "pandas", "matplotlib", "sklearn", "scipy")
 
 
@@ -34,9 +39,15 @@ def _is_learner_file(path):
 
 
 def _forget_learner_modules():
-    """Drop every module imported from the working directory, so the next run imports its own files."""
+    """Drop every module imported from the working directory.
+
+    So the next run imports its own files.
+    """
     for name, module in list(sys.modules.items()):
-        paths = [getattr(module, "__file__", None) or "", *(getattr(module, "__path__", None) or [])]
+        paths = [
+            getattr(module, "__file__", None) or "",
+            *(getattr(module, "__path__", None) or []),
+        ]
         if any(p.startswith(WORK + "/") for p in paths):
             del sys.modules[name]
     sys.path[:] = [WORK, *_SYS_PATH]
@@ -59,8 +70,11 @@ def lab_reset(files_json):
 
 
 def lab_files():
-    """Text of every file under the working directory after a run, keyed by relative path
-    ("logs/day.txt"); None for a binary file. Bytecode in __pycache__ is left out."""
+    """Text of every file in the working directory after a run.
+
+    Keyed by relative path ("logs/day.txt"); None for a binary file.
+    Bytecode in __pycache__ is left out.
+    """
     out = {}
     for folder, dirs, names in os.walk(WORK):
         dirs[:] = sorted(d for d in dirs if d != "__pycache__")
@@ -83,14 +97,18 @@ def _imported_modules(src):
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             names.update(alias.name.split(".")[0] for alias in node.names)
-        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+        elif (isinstance(node, ast.ImportFrom) and node.module
+              and not node.level):
             names.add(node.module.split(".")[0])
     return names
 
 
 def lab_prepare(src):
-    """Import the heavy packages src uses (before the clock starts). matplotlib draws off-screen,
-    and plt.show() draws nothing: the figures come back from lab_figures()."""
+    """Import the heavy packages src uses, before the clock starts.
+
+    matplotlib draws off-screen, and plt.show() draws nothing: the
+    figures come back from lab_figures().
+    """
     for name in sorted(_imported_modules(src) & set(HEAVY)):
         try:
             importlib.import_module(name)
@@ -116,18 +134,24 @@ def lab_figures():
     images = []
     for num in plt.get_fignums():
         buffer = io.BytesIO()
-        # Agg in Pyodide emits deprecation warnings for fractional sizes – not the reader's problem.
+        # Agg in Pyodide warns about fractional sizes: not the reader's
+        # problem.
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            plt.figure(num).savefig(buffer, format="png", dpi=110, bbox_inches="tight")
+            plt.figure(num).savefig(
+                buffer, format="png", dpi=110, bbox_inches="tight"
+            )
         images.append(base64.b64encode(buffer.getvalue()).decode())
     plt.close("all")
     return json.dumps(images)
 
 
 def _error(e):
-    """An exception as a dict, with the traceback trimmed to the reader's own lines (main.py and
-    the modules in the working directory). `line` is in main.py."""
+    """An exception as a dict, the traceback trimmed to the reader's.
+
+    Only main.py and the modules in the working directory stay in the
+    traceback. `line` is in main.py.
+    """
     frames = [
         f
         for f in traceback.extract_tb(e.__traceback__)
@@ -141,43 +165,65 @@ def _error(e):
         e.filename = os.path.relpath(e.filename, WORK)
     text = ""
     if frames:
-        # A module from the working directory appears under its relative path ("helper.py").
-        listing = "".join(traceback.format_list(frames)).replace(f'File "{WORK}/', 'File "')
+        # A module from the working directory appears under its
+        # relative path ("helper.py").
+        listing = "".join(traceback.format_list(frames))
+        listing = listing.replace(f'File "{WORK}/', 'File "')
         text = "Traceback (most recent call last):\n" + listing
-    # Paths in messages ("consider renaming '/home/pyodide/lab/a.py'") are shown relative too.
-    text += "".join(traceback.format_exception_only(type(e), e)).replace(WORK + "/", "")
-    message = str(e).replace(WORK + "/", "")
-    return {"type": type(e).__name__, "message": message, "line": line, "traceback": text}
+    # With its traceback, so the message gets Python's hints ("Did you
+    # mean: 'price'?"). Paths in messages ("consider renaming
+    # '/home/pyodide/lab/a.py'") are shown relative too.
+    exception = traceback.TracebackException.from_exception(e)
+    last = "".join(exception.format_exception_only())
+    text += last.replace(WORK + "/", "")
+    return {
+        "type": type(e).__name__,
+        "message": str(e).replace(WORK + "/", ""),
+        "line": line,
+        "traceback": text,
+    }
 
 
 def _exit(code=None):
-    """exit()/quit() for the reader's code. The built-in ones close sys.stdin, which would break
-    input() in every later run on this interpreter."""
+    """exit() and quit() for the reader's code.
+
+    The built-in ones close sys.stdin, which would break input() in
+    every later run on this interpreter.
+    """
     raise SystemExit(code)
 
 
 def _echo_input(prompt=""):
-    """input() that echoes the line read into stdout, as a terminal shows what you type."""
+    """input() that echoes the line read, as a terminal shows it."""
     line = builtins.input(prompt)
     sys.stdout.write(line + "\n")
     return line
 
 
 def _namespace():
-    """Fresh globals. exit, quit and input are replaced in a copy of the builtins, so they don't
-    show up in the program's globals or dir()."""
+    """Fresh globals.
+
+    exit, quit and input are replaced in a copy of the builtins, so
+    they don't show up in the program's globals or dir().
+    """
     replaced = {"exit": _exit, "quit": _exit, "input": _echo_input}
-    return {"__name__": "__main__", "__builtins__": {**builtins.__dict__, **replaced}}
+    names = {**builtins.__dict__, **replaced}
+    return {"__name__": "__main__", "__builtins__": names}
 
 
 _scopes = {}
 
 
 def lab_run(src, scope=None, fresh=False, display=False):
-    """Run src as main.py: with fresh globals, or in the namespace `scope` (kept between runs;
-    `fresh` empties it). With `display`, the last expression's repr is printed, as in a notebook.
-    Returns JSON: {"error": null or the error, "expr": source of the last expression or null}."""
-    linecache.cache[FILENAME] = (len(src), None, src.splitlines(True), FILENAME)
+    """Run src as main.py.
+
+    With fresh globals, or in the namespace `scope` (kept between runs;
+    `fresh` empties it). With `display`, the last expression's repr is
+    printed, as in a notebook. Returns JSON: {"error": null or the
+    error, "expr": source of the last expression or null}.
+    """
+    lines = src.splitlines(True)
+    linecache.cache[FILENAME] = (len(src), None, lines, FILENAME)
     if scope is None:
         ns = _namespace()
     else:
@@ -189,12 +235,14 @@ def lab_run(src, scope=None, fresh=False, display=False):
     try:
         tree = ast.parse(src, FILENAME)
         last = None
-        if scope is not None and tree.body and isinstance(tree.body[-1], ast.Expr):
-            last = tree.body.pop()
+        body = tree.body
+        if scope is not None and body and isinstance(body[-1], ast.Expr):
+            last = body.pop()
         exec(compile(tree, FILENAME, "exec"), ns)
         if last is not None:
             expr = ast.get_source_segment(src, last)
-            value = eval(compile(ast.Expression(last.value), FILENAME, "eval"), ns)
+            code = compile(ast.Expression(last.value), FILENAME, "eval")
+            value = eval(code, ns)
             if display and value is not None:
                 print(repr(value))
     except SystemExit:

@@ -26,7 +26,9 @@ PCAP's copies are newer than `../PCEP_prep`'s). Deployed as a static site to Git
 Content rules: the text addresses the reader as "you"/"du" and never names a target audience (no "students",
 "beginners", "bootcamp" etc.). Assume no programming knowledge; introduce every term the first time it appears.
 Every module ships with both `en` and `de` content. Code, identifiers, strings in code and Python's output stay
-English in both languages; German prose keeps Python's decimal point (`3.5`). Module text structure: short intuition
+English in both languages; German prose keeps Python's decimal point (`3.5`). All Python follows **PEP 8**
+(snippets and the app's `.py` files; `python/pep8.test.ts` runs pycodestyle, a deliberate exception goes in its
+`ALLOWED` with the reason). Module text structure: short intuition
 → memory step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes → short takeaway (EN
 "**Takeaway:**", DE "**Merke:**"). Ship a module with **one** example first and put further ideas in PLAN.md's
 "Additional examples" backlog. Every claim the text makes about Python output is pinned in the module test against

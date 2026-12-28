@@ -48,6 +48,72 @@ export const terms: GlossaryTerm[] = [
 		},
 		modules: ['start/first-script'],
 		docs: ['reference:comments']
+	},
+	{
+		id: 'variable',
+		term: { en: 'variable', de: 'Variable' },
+		definition: {
+			en: 'A name that points to a value in memory, such as price after price = 3. It keeps that value until the name is assigned again.',
+			de: 'Ein Name, der auf einen Wert im Speicher zeigt, etwa price nach price = 3. Er behält diesen Wert, bis dem Namen neu zugewiesen wird.'
+		},
+		modules: ['values/variables-and-names'],
+		docs: ['reference:naming'],
+		see: ['assignment', 'object']
+	},
+	{
+		id: 'assignment',
+		term: { en: 'assignment', de: 'Zuweisung' },
+		definition: {
+			en: 'name = value: Python works out the value on the right, then lets the name on the left point to it. Assigning again moves the name to the new value; other names keep theirs.',
+			de: 'name = wert: Python rechnet den Wert rechts aus und lässt dann den Namen links auf ihn zeigen. Eine neue Zuweisung setzt den Namen auf den neuen Wert um; andere Namen behalten ihren.'
+		},
+		modules: ['values/variables-and-names'],
+		docs: ['reference:assignment'],
+		see: ['variable']
+	},
+	{
+		id: 'object',
+		term: { en: 'object', de: 'Objekt' },
+		definition: {
+			en: 'A value in memory. Every value in Python is an object with a type; names point to objects, and two names can point to the same one.',
+			de: 'Ein Wert im Speicher. Jeder Wert in Python ist ein Objekt mit einem Typ; Namen zeigen auf Objekte, und zwei Namen können auf dasselbe zeigen.'
+		},
+		modules: ['values/variables-and-names'],
+		docs: ['reference:objects'],
+		see: ['variable', 'type']
+	},
+	{
+		id: 'type',
+		term: { en: 'type', de: 'Typ' },
+		definition: {
+			en: 'The kind of a value, which decides what you can do with it: str for text, int for whole numbers, float for numbers with a decimal point. type(value) tells you.',
+			de: 'Die Art eines Werts; sie bestimmt, was du damit tun kannst: str für Text, int für ganze Zahlen, float für Zahlen mit Dezimalpunkt. type(wert) verrät sie.'
+		},
+		modules: ['values/input-and-conversion'],
+		docs: ['type', 'types:numeric'],
+		see: ['string', 'type-conversion']
+	},
+	{
+		id: 'type-conversion',
+		term: { en: 'type conversion', de: 'Typumwandlung' },
+		definition: {
+			en: 'Making a value of another type from a value: int("36") gives the number 36, float("3.5") gives 3.5, str(42) gives the text "42".',
+			de: 'Aus einem Wert einen Wert eines anderen Typs machen: int("36") ergibt die Zahl 36, float("3.5") ergibt 3.5, str(42) ergibt den Text "42".'
+		},
+		modules: ['values/input-and-conversion'],
+		docs: ['int', 'float', 'str'],
+		see: ['type', 'input']
+	},
+	{
+		id: 'input',
+		term: { en: 'input()', de: 'input()' },
+		definition: {
+			en: 'Shows a prompt, waits for a typed line and returns it, always as a string, even if it holds only digits.',
+			de: 'Zeigt einen Prompt an, wartet auf eine getippte Zeile und gibt sie zurück, immer als String, auch wenn sie nur Ziffern enthält.'
+		},
+		modules: ['values/input-and-conversion'],
+		docs: ['input'],
+		see: ['type-conversion']
 	}
 ];
 

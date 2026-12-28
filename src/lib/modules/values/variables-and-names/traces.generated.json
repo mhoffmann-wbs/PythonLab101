@@ -1,0 +1,262 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"total": {
+			"spec": "dc77618bed4b4992",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "price",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "int",
+							"kind": "value",
+							"repr": "3"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "price",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "int",
+							"kind": "value",
+							"repr": "3"
+						},
+						{
+							"id": 2,
+							"type": "int",
+							"kind": "value",
+							"repr": "2"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "price",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "int",
+							"kind": "value",
+							"repr": "3"
+						},
+						{
+							"id": 2,
+							"type": "int",
+							"kind": "value",
+							"repr": "2"
+						},
+						{
+							"id": 3,
+							"type": "int",
+							"kind": "value",
+							"repr": "6"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "price",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 2,
+							"type": "int",
+							"kind": "value",
+							"repr": "2"
+						},
+						{
+							"id": 3,
+							"type": "int",
+							"kind": "value",
+							"repr": "6"
+						},
+						{
+							"id": 4,
+							"type": "int",
+							"kind": "value",
+							"repr": "4"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "price",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 2,
+							"type": "int",
+							"kind": "value",
+							"repr": "2"
+						},
+						{
+							"id": 3,
+							"type": "int",
+							"kind": "value",
+							"repr": "6"
+						},
+						{
+							"id": 4,
+							"type": "int",
+							"kind": "value",
+							"repr": "4"
+						}
+					],
+					"out": "6\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

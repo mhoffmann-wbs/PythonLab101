@@ -27,4 +27,27 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 	it('comment: Python ignores everything after #', () => {
 		expect(py('print(1)  # print(2)\n# print(3)')).toBe('1');
 	});
+
+	it('variable / assignment: a name keeps its value; assigning again moves only that name', () => {
+		expect(
+			py('price = 3\ntotal = price * 2\nother = price\nprice = 4\nprint(price, total, other)')
+		).toBe('4 6 3');
+	});
+
+	it('object: every value has a type; two names can point to the same object', () => {
+		expect(py('a = [1]\nb = a\nprint(a is b, type(3).__name__)')).toBe('True int');
+	});
+
+	it('type and type conversion: str, int, float; int("36"), float("3.5"), str(42)', () => {
+		expect(py('print(type("36").__name__, type(36).__name__, type(3.5).__name__)')).toBe(
+			'str int float'
+		);
+		expect(py('print(int("36") + 1, float("3.5"), str(42) + "!")')).toBe('37 3.5 42!');
+	});
+
+	it('input(): returns a string, even for digits', () => {
+		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
+			'? str\n'
+		);
+	});
 });

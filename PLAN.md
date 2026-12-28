@@ -118,7 +118,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
       Pyodide); first glossary terms
 - [x] CLAUDE.md, PLAN.md; check / lint / test / build green; a11y audit light + dark at zero violations
 
-### Phase 1 – Platform spike
+### Phase 1 – Platform spike ✅ (2026-12-28)
 
 - [x] Port PCAP's runtime into the worker: `harness.py` (scripts with fresh globals + sandbox cells; replaces
       `capture.ts`), error capture with `explain.ts` (EN/DE), 5 s timeout + worker restart (`client.ts`), `input()`
@@ -132,7 +132,9 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - [x] `MemoryView` + `StepPlayer`; live retrace of edited code; `<Predict>` (`viz/steps.ts`: one or two sentences
       per step in EN/DE, changed names/objects, output so far; step chips up to 40 steps, a slider beyond). Checked
       with a temporary demo in both themes, `W=500`, live retrace; a11y zero (2026-12-28)
-- [ ] ⭐ `values/variables-and-names` (reference module) and `values/input-and-conversion`
+- [x] ⭐ `values/variables-and-names` (reference module) and `values/input-and-conversion` (+ glossary: variable,
+      assignment, object, type, type conversion, input()). PEP 8 for all Python (`pep8.test.ts`, pycodestyle);
+      `harness.py` keeps Python's "Did you mean" hints (2026-12-28)
 
 ### Phase 2 – Reference chapters, missions, sandbox
 
@@ -169,3 +171,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 ## Additional examples (backlog)
 
 - `start/first-script`: `print` with `sep=` and `end=` (PCEP 1.4.2 asks for both; maybe in `input-and-conversion`).
+- `values/variables-and-names`: multiple assignment (`a, b = 1, 2`) and swapping (`a, b = b, a`) as a step-through;
+  augmented assignment (`count += 1`); `del name`; a step-through with `id()` (careful: small ints are cached).
+- `values/input-and-conversion`: `round()` for a float result; `bool("False")` is `True`; `int("0x1A", 16)`
+  (bases, links to `numbers-bits-notation`); `print(..., sep="")` to glue the answer to text.
