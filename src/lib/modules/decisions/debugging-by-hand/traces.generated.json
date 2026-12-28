@@ -1,0 +1,138 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"shipping": {
+			"spec": "14c5ae3f061fcba0",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "50",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "50",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "50",
+										"type": "int"
+									}
+								},
+								{
+									"name": "shipping",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "50",
+										"type": "int"
+									}
+								},
+								{
+									"name": "shipping",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Shipping: 5\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}
