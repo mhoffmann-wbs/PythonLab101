@@ -1,0 +1,736 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"trap": {
+			"spec": "bbaffcfb9073d575",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "add",
+							"line": 2,
+							"vars": [
+								{
+									"name": "item",
+									"value": {
+										"repr": "'a'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "add",
+							"line": 3,
+							"vars": [
+								{
+									"name": "item",
+									"value": {
+										"repr": "'a'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "add",
+							"line": 3,
+							"vars": [
+								{
+									"name": "item",
+									"value": {
+										"repr": "'a'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"ref": 2
+					}
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "add",
+							"line": 2,
+							"vars": [
+								{
+									"name": "item",
+									"value": {
+										"repr": "'b'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "add",
+							"line": 3,
+							"vars": [
+								{
+									"name": "item",
+									"value": {
+										"repr": "'b'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								},
+								{
+									"repr": "'b'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "add",
+							"line": 3,
+							"vars": [
+								{
+									"name": "item",
+									"value": {
+										"repr": "'b'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								},
+								{
+									"repr": "'b'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"ref": 2
+					}
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "second",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								},
+								{
+									"repr": "'b'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "add",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "first",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "second",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "add",
+							"params": "(item, items=…)",
+							"builtin": false,
+							"defaults": [
+								{
+									"name": "items",
+									"value": {
+										"ref": 2
+									}
+								}
+							],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'a'",
+									"type": "str"
+								},
+								{
+									"repr": "'b'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['a', 'b']\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

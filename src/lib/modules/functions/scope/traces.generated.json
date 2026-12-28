@@ -1,0 +1,371 @@
+{
+	"tracer": "d833a91e60e50eec",
+	"traces": {
+		"shadow": {
+			"spec": "8b99f7a3d776c2b9",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "double",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "double",
+							"params": "(number)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "double",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "double",
+							"line": 5,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "double",
+							"params": "(number)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "double",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "double",
+							"line": 6,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "double",
+							"params": "(number)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "double",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "double",
+							"line": 6,
+							"vars": [
+								{
+									"name": "number",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "double",
+							"params": "(number)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "8",
+						"type": "int"
+					}
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "double",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "answer",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "double",
+							"params": "(number)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "10",
+										"type": "int"
+									}
+								},
+								{
+									"name": "double",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "answer",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "double",
+							"params": "(number)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "8 10\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}
