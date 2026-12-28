@@ -87,7 +87,9 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   own phased story (vocabulary in `ui/art.css`, phases in `ui/artPhases.svelte.ts`).
 - **Modules**: a folder `src/lib/modules/<chapter>/<slug>/` with `meta.ts` (`order`, `title`, `summary`, `docs`,
   `related`), `content.{en,de}.md`, `examples.ts` (every Python snippet the content shows, as
-  `export default { name: String.raw'…' }` with backticks), optional `traces.ts` (step-through snippets, Phase 1),
+  `export default { name: String.raw'…' }` with backticks), optional `traces.ts` (step-through snippets:
+  `export default { name: { code: String.raw'…', heap?: 'all', stdin?, maxSteps? } }`, a `TraceSpec`; after any change
+  run `node scripts/gen_traces.mjs`, which writes `traces.generated.json`; `modules/traces.test.ts` fails while stale),
   optional `Lesson.svelte` / `Art.svelte`, and a `<slug>.test.ts` pinning the text's claims.
 - **`src/lib/python/`** (runtime ported from PCAP_prep): `PythonPanel` (`<PythonPanel code={examples.x} files={…} />`,
   editable CodeMirror with the highlighted `<pre>` as prerendered fallback) runs code through `client.ts`
@@ -102,6 +104,13 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   dev/preview, `static/coi-sw.js` on GitHub Pages; without it the panel shows an input box. Lines read are echoed
   into stdout like a terminal. The tests run the same `harness.py` in `.venv` (`runProgram`), so browser and tests
   agree.
+- **Tracer** (`python/trace.py`, schema in `python/traceTypes.ts`; design stays in the main session): a step before
+  every line and at every return/yield/exception, each a full snapshot of the frames (`Global` first) and the heap
+  objects they reach. Heap ids and frame ids are stable for the whole trace. Containers, functions (with defaults
+  and closure cells), classes, instances, generators and modules are heap objects; scalars are inline unless
+  `heap: 'all'` (None/True/False always inline). Limits: 200 steps, 30 items per container, 80 objects per step.
+  CPython and Pyodide give identical JSON (checked); `traceSnippets()` pins `PYTHONHASHSEED=0`, so a live retrace in
+  Pyodide may order a set of strings differently. Tests: `trace.test.ts`.
 
 ## Verifying UI changes
 

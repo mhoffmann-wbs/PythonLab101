@@ -156,10 +156,18 @@ def _exit(code=None):
     raise SystemExit(code)
 
 
+def _echo_input(prompt=""):
+    """input() that echoes the line read into stdout, as a terminal shows what you type."""
+    line = builtins.input(prompt)
+    sys.stdout.write(line + "\n")
+    return line
+
+
 def _namespace():
-    """Fresh globals. exit and quit go into a copy of the builtins, so they don't show up in the
-    program's globals or dir()."""
-    return {"__name__": "__main__", "__builtins__": {**builtins.__dict__, "exit": _exit, "quit": _exit}}
+    """Fresh globals. exit, quit and input are replaced in a copy of the builtins, so they don't
+    show up in the program's globals or dir()."""
+    replaced = {"exit": _exit, "quit": _exit, "input": _echo_input}
+    return {"__name__": "__main__", "__builtins__": {**builtins.__dict__, **replaced}}
 
 
 _scopes = {}

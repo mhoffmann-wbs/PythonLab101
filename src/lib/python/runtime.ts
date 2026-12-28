@@ -1,6 +1,8 @@
 // Runs the reader's code in a Pyodide instance with harness.py (ported from PCAP_prep's
 // runtime.ts). Synchronous once the packages are loaded, so input() can block on shared memory.
 import harness from './harness.py?raw';
+import tracer from './trace.py?raw';
+import { MAX_TRACE_STEPS, type Trace } from './traceTypes.ts';
 import type { RunRequest, RunResult } from './protocol.ts';
 
 /** The working directory; emptied and seeded with the run's files before every run. */
@@ -26,6 +28,7 @@ type Harness = {
 	run: (src: string, scope: string | undefined, fresh: boolean, display: boolean) => string;
 	files: () => string;
 	figures: () => string;
+	trace: (src: string, heapAll: boolean, maxSteps: number) => string;
 };
 
 const harnesses = new WeakMap<Pyodide, Harness>();
@@ -35,13 +38,15 @@ function harnessFor(py: Pyodide): Harness {
 	if (!h) {
 		const ns = py.globals.get('dict')() as PyProxy;
 		py.runPython(harness, { globals: ns });
+		py.runPython(tracer, { globals: ns });
 		ns.get('lab_init')(WORK_DIR);
 		h = {
 			reset: ns.get('lab_reset'),
 			prepare: ns.get('lab_prepare'),
 			run: ns.get('lab_run') as Harness['run'],
 			files: ns.get('lab_files') as Harness['files'],
-			figures: ns.get('lab_figures') as Harness['figures']
+			figures: ns.get('lab_figures') as Harness['figures'],
+			trace: ns.get('lab_trace') as Harness['trace']
 		};
 		harnesses.set(py, h);
 	}
@@ -62,7 +67,7 @@ export interface RunHooks {
 	onStderr?: (text: string) => void;
 	/**
 	 * Called (and may block) when input() has no stdin lines left: a line, or null to end the input.
-	 * Every line read is echoed into stdout.
+	 * harness.py echoes every line read into stdout.
 	 */
 	onInput?: () => string | null;
 }
@@ -89,17 +94,26 @@ export function runPython(py: Pyodide, req: RunRequest, hooks: RunHooks = {}): R
 	const lines = req.stdin ? req.stdin.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : [];
 	py.setStdout({ write: out.write });
 	py.setStderr({ write: err.write });
-	const encoder = new TextEncoder();
 	py.setStdin({
-		stdin: () => {
-			const line = lines.length ? lines.shift() : hooks.onInput?.();
-			if (typeof line !== 'string') return undefined; // end of input: EOFError
-			// Echo the line read, as a terminal does (testing.ts does the same).
-			out.write(encoder.encode(line + '\n'));
-			return line;
-		}
+		stdin: () => (lines.length ? lines.shift() : (hooks.onInput?.() ?? undefined))
 	});
 	h.reset(JSON.stringify(req.files ?? {}));
+	const files = () => JSON.parse(h.files()) as RunResult['files'];
+	if (req.trace) {
+		const trace = JSON.parse(
+			h.trace(req.code, req.trace.heap === 'all', req.trace.maxSteps ?? MAX_TRACE_STEPS)
+		) as Trace;
+		const { error } = trace;
+		return {
+			stdout: out.text(),
+			stderr: err.text(),
+			error,
+			expr: null,
+			files: files(),
+			images: [],
+			trace
+		};
+	}
 	const { error, expr } = JSON.parse(
 		h.run(req.code, req.scope, req.fresh ?? false, req.display ?? false)
 	) as Pick<RunResult, 'error' | 'expr'>;
@@ -108,7 +122,8 @@ export function runPython(py: Pyodide, req: RunRequest, hooks: RunHooks = {}): R
 		stderr: err.text(),
 		error,
 		expr,
-		files: JSON.parse(h.files()),
-		images: JSON.parse(h.figures())
+		files: files(),
+		images: JSON.parse(h.figures()),
+		trace: null
 	};
 }

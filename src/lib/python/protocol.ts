@@ -1,5 +1,6 @@
 // What a run asks for and returns, and the messages between the page (client.ts) and the Pyodide
 // worker (pyodide.worker.ts). Ported from PCAP_prep.
+import type { Trace, TraceSpec } from './traceTypes.ts';
 
 export interface RunRequest {
 	code: string;
@@ -21,6 +22,8 @@ export interface RunRequest {
 	fresh?: boolean;
 	/** Print the last expression's repr (only with a scope). */
 	display?: boolean;
+	/** Record a memory step-through instead of a plain run (scope is ignored). */
+	trace?: Pick<TraceSpec, 'heap' | 'maxSteps'>;
 }
 
 export interface PyError {
@@ -43,6 +46,8 @@ export interface RunResult {
 	files: Record<string, string | null>;
 	/** matplotlib figures as base64 PNGs. */
 	images: string[];
+	/** The step-through, for a run with `trace`. */
+	trace: Trace | null;
 }
 
 export type ToWorker =

@@ -126,7 +126,9 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
       `require-corp` (it sends CORS and CORP `cross-origin`; the service worker leaves cross-origin requests alone),
       so Pyodide stays on the CDN. Checked in headless Chrome with preview headers and on a header-less static server
       (service worker path) (2026-12-28)
-- [ ] Heap tracer (`trace.py`) and its JSON schema; `gen_traces.mjs` + staleness test
+- [x] Heap tracer (`trace.py`) and its JSON schema (`traceTypes.ts`); `gen_traces.mjs` + staleness test
+      (`modules/traces.test.ts`: hashes of tracer and spec, re-recording in `.venv` gives the same JSON); the runtime
+      takes `trace` for live retraces. CPython and Pyodide traces identical on 10 probe snippets (2026-12-28)
 - [ ] `MemoryView` + `StepPlayer`; live retrace of edited code; `<Predict>`
 - [ ] ⭐ `values/variables-and-names` (reference module) and `values/input-and-conversion`
 

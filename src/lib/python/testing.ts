@@ -4,11 +4,13 @@
 //   describe.skipIf(!hasVenvPython())('python', () => { … runSnippet(code) … })
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { RunRequest, RunResult } from './protocol.ts';
+import type { Trace, TraceFile, TraceSpec } from './traceTypes.ts';
 
 const PYTHON = resolve('.venv/bin/python');
 
@@ -71,22 +73,14 @@ export function runFailing(
 	}
 }
 
+const pythonSource = (name: string) =>
+	readFileSync(fileURLToPath(new URL(`./${name}`, import.meta.url)), 'utf8');
+
 /** One run as the browser does it (python/harness.py), with what it returns. */
 export type Program = Omit<RunRequest, 'interactive'>;
 
 const DRIVER = String.raw`
 import contextlib, io, json, os, shutil, sys, tempfile
-
-
-class EchoIn(io.StringIO):
-    """stdin that echoes every line read into stdout, as the browser's runtime does."""
-
-    def readline(self, *args):
-        line = super().readline(*args)
-        if line:
-            sys.stdout.write(line if line.endswith("\n") else line + "\n")
-        return line
-
 
 jobs = json.loads(sys.stdin.read())
 work = os.path.realpath(tempfile.mkdtemp(prefix="pythonlab-"))
@@ -94,14 +88,14 @@ lab_init(work)
 outcomes = []
 for job in jobs:
     lab_reset(json.dumps(job.get("files", {})))
-    sys.stdin = EchoIn(job.get("stdin", ""))
+    sys.stdin = io.StringIO(job.get("stdin", ""))
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         lab_prepare(job["code"])
         result = json.loads(lab_run(job["code"], job.get("scope"), job.get("fresh", False), job.get("display", False)))
         files = json.loads(lab_files())
         images = json.loads(lab_figures())
-    outcomes.append({"stdout": out.getvalue(), "stderr": err.getvalue(), **result, "files": files, "images": images})
+    outcomes.append({"stdout": out.getvalue(), "stderr": err.getvalue(), **result, "files": files, "images": images, "trace": None})
 os.chdir("/")
 shutil.rmtree(work)
 print(json.dumps(outcomes))
@@ -113,9 +107,8 @@ print(json.dumps(outcomes))
  * variables, as in the sandbox). stdout reads like a terminal: input()'s prompt, then the line read.
  */
 export function runPrograms(jobs: Program[]): RunResult[] {
-	const harness = readFileSync(fileURLToPath(new URL('./harness.py', import.meta.url)), 'utf8');
 	return JSON.parse(
-		execFileSync(PYTHON, ['-c', `${harness}\n${DRIVER}`], {
+		execFileSync(PYTHON, ['-c', `${pythonSource('harness.py')}\n${DRIVER}`], {
 			input: JSON.stringify(jobs),
 			encoding: 'utf8',
 			timeout: 120_000,
@@ -127,4 +120,71 @@ export function runPrograms(jobs: Program[]): RunResult[] {
 /** `runPrograms` for one program. */
 export function runProgram(code: string, options: Omit<Program, 'code'> = {}): RunResult {
 	return runPrograms([{ code, ...options }])[0]!;
+}
+
+const TRACE_DRIVER = String.raw`
+import contextlib, io, json, os, shutil, sys, tempfile
+specs = json.loads(sys.stdin.read())
+work = os.path.realpath(tempfile.mkdtemp(prefix="pythonlab-"))
+lab_init(work)
+traces = []
+for spec in specs:
+    lab_reset("{}")
+    sys.stdin = io.StringIO(spec.get("stdin", ""))
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        trace = lab_trace(spec["code"], spec.get("heap") == "all", spec.get("maxSteps", MAX_STEPS))
+    traces.append(json.loads(trace))
+os.chdir("/")
+shutil.rmtree(work)
+print(json.dumps(traces))
+`;
+
+/** Step-throughs of snippets, recorded by python/trace.py in `.venv` (as gen_traces.mjs does). */
+export function traceSnippets(specs: TraceSpec[]): Trace[] {
+	const source = `${pythonSource('harness.py')}\n${pythonSource('trace.py')}\n${TRACE_DRIVER}`;
+	return JSON.parse(
+		execFileSync(PYTHON, ['-c', source], {
+			input: JSON.stringify(specs),
+			// A fixed hash seed: sets of strings iterate in the same order on every run.
+			env: { ...process.env, PYTHONHASHSEED: '0' },
+			encoding: 'utf8',
+			timeout: 120_000,
+			maxBuffer: 256 * 1024 * 1024
+		})
+	);
+}
+
+/** The tracer's own source, so generated traces can tell when it changed. */
+export const tracerSource = () => pythonSource('harness.py') + pythonSource('trace.py');
+
+const sha = (text: string) => createHash('sha256').update(text).digest('hex').slice(0, 16);
+
+/** The hashes a traces.generated.json must carry to be up to date. */
+export const traceHashes = (specs: Record<string, TraceSpec>) => ({
+	tracer: sha(tracerSource()),
+	specs: Object.fromEntries(
+		Object.entries(specs).map(([name, s]) => [name, sha(JSON.stringify(s))])
+	)
+});
+
+/** Records a module's traces.ts snippets: the content of its traces.generated.json. */
+export function buildTraceFile(specs: Record<string, TraceSpec>): TraceFile {
+	const names = Object.keys(specs);
+	const traces = traceSnippets(names.map((name) => specs[name]!));
+	const hashes = traceHashes(specs);
+	return {
+		tracer: hashes.tracer,
+		traces: Object.fromEntries(
+			names.map((name, i) => [name, { spec: hashes.specs[name]!, ...traces[i]! }])
+		)
+	};
+}
+
+/** Every module folder with a traces.ts, relative to the repo root. */
+export function traceModules(): string[] {
+	const root = resolve('src/lib/modules');
+	return readdirSync(root, { recursive: true, encoding: 'utf8' })
+		.filter((path) => path.endsWith(`${sep}traces.ts`) || path === 'traces.ts')
+		.map((path) => join('src/lib/modules', dirname(path)))
+		.sort();
 }

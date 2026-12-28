@@ -37,7 +37,15 @@ class FakeWorker implements WorkerLike {
 		this.emit({
 			type: 'done',
 			id,
-			result: { stdout: req.code, stderr: '', error: null, files: {}, expr: null, images: [] }
+			result: {
+				stdout: req.code,
+				stderr: '',
+				error: null,
+				files: {},
+				expr: null,
+				images: [],
+				trace: null
+			}
 		});
 	}
 	/** Reads the page's answer from the shared buffer and finishes the run with it. */
@@ -48,7 +56,15 @@ class FakeWorker implements WorkerLike {
 		this.emit({
 			type: 'done',
 			id: this.asking!,
-			result: { stdout: out, stderr: '', error: null, files: {}, expr: null, images: [] }
+			result: {
+				stdout: out,
+				stderr: '',
+				error: null,
+				files: {},
+				expr: null,
+				images: [],
+				trace: null
+			}
 		});
 	}
 	terminate() {
