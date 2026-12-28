@@ -1,0 +1,1333 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"records": {
+			"spec": "d248409171a51593",
+			"steps": [
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "Emma\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "5\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "book",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								},
+								{
+									"name": "book",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								},
+								{
+									"name": "book",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								},
+								{
+									"name": "book",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								},
+								{
+									"name": "book",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "books",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "record",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "total",
+									"value": {
+										"repr": "8",
+										"type": "int"
+									}
+								},
+								{
+									"name": "book",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Dune'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'title'",
+										"type": "str"
+									},
+									{
+										"repr": "'Emma'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'rating'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "8\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

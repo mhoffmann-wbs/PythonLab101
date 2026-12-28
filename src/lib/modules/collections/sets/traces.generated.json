@@ -1,0 +1,902 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"tickets": {
+			"spec": "377b5d3815880de5",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "common",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "common",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "common",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "common",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "{1, 2, 3, 4}\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "common",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "{3}\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "monday",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "tuesday",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "both",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "common",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "1",
+									"type": "int"
+								},
+								{
+									"repr": "2",
+									"type": "int"
+								},
+								{
+									"repr": "3",
+									"type": "int"
+								},
+								{
+									"repr": "4",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "set",
+							"kind": "set",
+							"items": [
+								{
+									"repr": "3",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "{2, 3}\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

@@ -46,6 +46,12 @@ export const pythonDocs = {
 	IndexError: ['library/exceptions.html#IndexError', 'IndexError', 'api'],
 	ValueError: ['library/exceptions.html#ValueError', 'ValueError', 'api'],
 	'lib:copy': ['library/copy.html', 'copy', 'api'],
+	tuple: ['library/stdtypes.html#tuple', 'tuple()', 'api'],
+	set: ['library/stdtypes.html#set', 'set()', 'api'],
+	dict: ['library/stdtypes.html#dict', 'dict()', 'api'],
+	KeyError: ['library/exceptions.html#KeyError', 'KeyError', 'api'],
+	TypeError: ['library/exceptions.html#TypeError', 'TypeError', 'api'],
+	'lib:json': ['library/json.html', 'json', 'api'],
 	// Built-in types
 	'types:numeric': [
 		'library/stdtypes.html#numeric-types-int-float-complex',
@@ -80,6 +86,14 @@ export const pythonDocs = {
 		'guide'
 	],
 	'types:list': ['library/stdtypes.html#lists', 'Lists', 'guide'],
+	'types:tuple': ['library/stdtypes.html#tuples', 'Tuples', 'guide'],
+	'types:set': ['library/stdtypes.html#set-types-set-frozenset', 'Set types', 'guide'],
+	'types:dict': ['library/stdtypes.html#typesmapping', 'Mapping types (dict)', 'guide'],
+	'types:dict-views': [
+		'library/stdtypes.html#dictionary-view-objects',
+		'Dictionary view objects',
+		'guide'
+	],
 	'howto:sorting': ['howto/sorting.html', 'Sorting techniques', 'guide'],
 	// Tutorial
 	'tutorial:lists': ['tutorial/introduction.html#lists', 'Lists', 'guide'],
@@ -99,6 +113,13 @@ export const pythonDocs = {
 		'guide'
 	],
 	'tutorial:del': ['tutorial/datastructures.html#the-del-statement', 'The del statement', 'guide'],
+	'tutorial:tuples': [
+		'tutorial/datastructures.html#tuples-and-sequences',
+		'Tuples and sequences',
+		'guide'
+	],
+	'tutorial:sets': ['tutorial/datastructures.html#sets', 'Sets', 'guide'],
+	'tutorial:dictionaries': ['tutorial/datastructures.html#dictionaries', 'Dictionaries', 'guide'],
 	'tutorial:looping': [
 		'tutorial/datastructures.html#looping-techniques',
 		'Looping techniques',
@@ -328,6 +349,9 @@ export const pythonDocs = {
 	'glossary:interpreted': ['glossary.html#term-interpreted', 'interpreted', 'guide'],
 	'glossary:repl': ['glossary.html#term-REPL', 'REPL', 'guide'],
 	'glossary:mutable': ['glossary.html#term-mutable', 'mutable', 'guide'],
+	'glossary:immutable': ['glossary.html#term-immutable', 'immutable', 'guide'],
+	'glossary:hashable': ['glossary.html#term-hashable', 'hashable', 'guide'],
+	'glossary:dictionary': ['glossary.html#term-dictionary', 'dictionary', 'guide'],
 	'glossary:sequence': ['glossary.html#term-sequence', 'sequence', 'guide'],
 	'glossary:list-comprehension': [
 		'glossary.html#term-list-comprehension',

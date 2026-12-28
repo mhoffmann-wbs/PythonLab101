@@ -64,8 +64,8 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 4. **`text`**: string-basics (M), string-methods, formatting, text-checks (`is…()`, ordering, `ord`/`chr`, Unicode)
 5. **`lists`**: ✅ list-basics, ✅ list-mutation (M: aliasing vs. copy), ✅ sort-and-search, ✅ nested-lists (M: the
    shared-row trap), ✅ list-comprehensions
-6. **`collections`** Tuples, sets & dicts: tuples, sets, dict-basics (M), dict-iteration, nested-data (M: list of
-   dicts, a JSON-like shape, the bridge to pandas)
+6. **`collections`** Tuples, sets & dicts: ✅ tuples, ✅ sets, ✅ dict-basics (M), ✅ dict-iteration, ✅ nested-data
+   (M: list of dicts, a JSON-like shape, the bridge to pandas)
 7. **`functions`**: ✅ why-functions (C), ✅ def-and-return (M), ✅ parameters-and-arguments (M: the mutable
    default), ✅ args-kwargs, ✅ scope (M), ✅ recursion (M)
 8. **`errors`**: exceptions-intro (C), try-except, exception-hierarchy, defensive-input (C, `assert`)
@@ -155,6 +155,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] Chapter 5 modules (2026-12-28): 5 modules, EN/DE, claims pinned. Chapter 5 comes before functions
         (chapter 7) in reading order, so its code uses no `def`
   - [x] Chapter 5 missions (3 `io`: top three, undo list, above average) and 10 glossary terms (2026-12-28)
+  - [x] Chapter 6 modules (2026-12-28): 5 modules, EN/DE, claims pinned; no `def` (chapter 7 comes later)
 
 ### Phase 4 – Files & standard library
 
@@ -227,3 +228,11 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - `lists/list-comprehensions`: word lengths; a comprehension over `range`; `int(x) for x in text.split()`; with
   `sum`/`max`.
 - `functions/parameters-and-arguments`: introduces lists as if new; reword now that chapter 5 exists.
+- `collections/tuples`: a tuple holding a list; `for x, y in points`; `*rest`; tuple comparison; `+`, `count`,
+  `index`; tuples as dict keys.
+- `collections/sets`: `<=`/`issubset`, `^`, `frozenset`, set comprehensions, `update`/`|=`; dedupe keeping order;
+  `in` on a list vs. a set.
+- `collections/dict-basics`: `setdefault`; `update` and `|`; a dict as a menu lookup table; `dict(zip(...))`.
+- `collections/dict-iteration`: counting words with `split()`; the top scorer over `items()`; inverting a dict.
+- `collections/nested-data`: a dict of dicts (id → record); grouping records into a dict of lists; `json.loads`
+  of a small string; sorting records by a field (after chapter 12, needs `key=`).

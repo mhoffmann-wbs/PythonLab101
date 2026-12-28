@@ -1,0 +1,613 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"stock": {
+			"spec": "52ce6a83ef6ff064",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cake'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cake'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "5",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cake'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cake'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cake'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'scone'",
+										"type": "str"
+									},
+									{
+										"repr": "7",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cake'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'scone'",
+										"type": "str"
+									},
+									{
+										"repr": "7",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "{'tea': 4, 'cake': 2, 'scone': 7}\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'scone'",
+										"type": "str"
+									},
+									{
+										"repr": "7",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'scone'",
+										"type": "str"
+									},
+									{
+										"repr": "7",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "None 4\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "stock",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "shop",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "count",
+									"value": {
+										"repr": "5",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'tea'",
+										"type": "str"
+									},
+									{
+										"repr": "4",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'scone'",
+										"type": "str"
+									},
+									{
+										"repr": "7",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "2 True\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

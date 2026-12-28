@@ -1,0 +1,1270 @@
+{
+	"tracer": "eacfed85aff1c951",
+	"traces": {
+		"counting": {
+			"spec": "0a2131f2ce2ae8f2",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'banana'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'banana'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'cherry'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'cherry'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cherry'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "2",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cherry'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cherry'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cherry'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "votes",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "counts",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "vote",
+									"value": {
+										"repr": "'apple'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'banana'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								},
+								{
+									"repr": "'cherry'",
+									"type": "str"
+								},
+								{
+									"repr": "'apple'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'apple'",
+										"type": "str"
+									},
+									{
+										"repr": "3",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'banana'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								],
+								[
+									{
+										"repr": "'cherry'",
+										"type": "str"
+									},
+									{
+										"repr": "1",
+										"type": "int"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "{'apple': 3, 'banana': 1, 'cherry': 1}\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}
