@@ -97,6 +97,8 @@ export interface TraceFrame {
 	/** The line this frame is at (for an outer frame: the line with the call). */
 	line: number;
 	vars: Binding[];
+	/** The frame of a generator (a generator function or a generator expression); absent otherwise. */
+	generator?: true;
 }
 
 export interface TraceStep {

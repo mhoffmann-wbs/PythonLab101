@@ -144,6 +144,70 @@ describe.skipIf(!hasVenvPython())('step helpers on a method called from a method
 	});
 });
 
+describe.skipIf(!hasVenvPython())('step helpers on closures, lambdas and generators', () => {
+	const [closure, lam, genexpr, loop] = traceSnippets([
+		{
+			code:
+				'def make_counter():\n    count = 0\n\n    def step():\n        nonlocal count\n' +
+				'        count += 1\n        return count\n\n    return step\n\n\ntick = make_counter()\nprint(tick())'
+		},
+		{ code: 'double = lambda x: x * 2\nprint(double(4))' },
+		{ code: 'nums = [1, 2]\ntotal = sum(n * n for n in nums)' },
+		{
+			code:
+				'def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\n\n' +
+				'for x in countdown(1):\n    print(x)'
+		}
+	]);
+	const texts = (trace: typeof closure, lang: 'en' | 'de') =>
+		trace.steps.map((_, i) => describeStep(trace, i, lang));
+
+	it('names the function another name points to, and the cell a closure keeps', () => {
+		expect(texts(closure, 'en')[6]).toEqual([
+			'`tick` now points to the function `step`.',
+			'Next: line 13.'
+		]);
+		expect(texts(closure, 'en')[8]).toEqual([
+			'`count` is now `1`.',
+			'`count` lives in a cell that `tick` keeps, so the new value stays after the call.',
+			'Next: line 7.'
+		]);
+		expect(texts(closure, 'de')[8]![1]).toBe(
+			'`count` liegt in einer Zelle, die `tick` behält, so bleibt der neue Wert nach dem Aufruf erhalten.'
+		);
+	});
+
+	it('calls a lambda "the lambda function"', () => {
+		expect(texts(lam, 'en')).toEqual([
+			['The program starts. Line 1 runs first.'],
+			['`double` now points to a new lambda function.', 'Next: line 2.'],
+			['The lambda function is called: a new frame holds its names.', 'Next: line 1.'],
+			['The lambda function returns `8`; its frame goes away.'],
+			['The program has finished.']
+		]);
+		expect(texts(lam, 'de')[1]![0]).toBe('`double` zeigt jetzt auf eine neue Lambda-Funktion.');
+	});
+
+	it('a generator starts running, pauses, resumes and runs out of values', () => {
+		expect(loop.steps.filter((s) => s.frames.at(-1)!.generator).length).toBeGreaterThan(0);
+		expect(texts(loop, 'en')[2]![0]).toBe('`countdown` starts running: its frame holds its names.');
+		expect(texts(loop, 'en')[7]![0]).toBe('`countdown` resumes where it paused.');
+		expect(texts(loop, 'en')[9]).toEqual([
+			'`countdown` has no more values: it is finished, and its frame goes away.'
+		]);
+		expect(texts(loop, 'de')[2]![0]).toBe(
+			'`countdown` beginnt zu laufen: Sein Frame hält seine Namen.'
+		);
+		expect(texts(genexpr, 'en')[3]).toEqual([
+			'`n` is now `1`.',
+			'The generator expression hands out `1` and pauses.'
+		]);
+		expect(texts(genexpr, 'de')[7]).toEqual([
+			'Der Generatorausdruck hat keine Werte mehr: Er ist fertig, und sein Frame verschwindet.'
+		]);
+	});
+});
+
 describe('codeParts', () => {
 	it('splits backtick spans into code parts', () => {
 		expect(codeParts('`b` points to `a`.')).toEqual([

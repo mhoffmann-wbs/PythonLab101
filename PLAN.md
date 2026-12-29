@@ -190,6 +190,10 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         claims pinned; no `raise`, lambda or generators (chapters 12, 13)
   - [x] Chapter 11 missions (3 `function`: step counter, two carts (shared class list), square is a rectangle
         (`super`, `__repr__`); checks share one namespace, so `(c := StepCounter(1000))` keeps `c`) and 8 glossary terms
+  - [ ] Chapter 12. Platform (2026-12-29): generator frames carry `generator: true` (a `for` over `gen()` binds no
+        name to the generator); step sentences say a generator "starts running", "hands out", "has no more values";
+        "the lambda function", "the generator expression"; "`tick` now points to the function `step`"; a closure
+        cell that changes: "`count` lives in a cell that `tick` keeps, so the new value stays after the call"
 
 ### Phase 6 – Closing
 

@@ -313,12 +313,15 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
             if code.co_filename == FILENAME and not _class_body(code):
                 module = frame.f_code.co_name == "<module>"
                 names = scope if module else dict(frame.f_locals)
-                stack.append({
+                entry = {
                     "id": frame_id(frame),
                     "name": "Global" if module else frame.f_code.co_name,
                     "line": frame.f_lineno,
                     "vars": heap.bindings(names.items()),
-                })
+                }
+                if code.co_flags & inspect.CO_GENERATOR:
+                    entry["generator"] = True
+                stack.append(entry)
             frame = frame.f_back
         return stack[::-1]
 

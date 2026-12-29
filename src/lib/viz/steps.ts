@@ -108,8 +108,27 @@ function noun(o: HeapObject, lang: Lang): string {
 	if (o.kind === 'instance') return lang === 'en' ? `${o.type} object` : `${o.type}-Objekt`;
 	if (o.kind === 'value' || o.kind === 'object')
 		return lang === 'en' ? `${o.type} object \`${o.repr}\`` : `${o.type}-Objekt \`${o.repr}\``;
+	if (o.kind === 'function' && o.name === '<lambda>')
+		return lang === 'en' ? 'lambda function' : 'Lambda-Funktion';
 	return KIND[lang][o.kind] ?? o.type;
 }
+
+/** " `step`" after "function" when the name pointing to it is another one (`tick` → `step`). */
+function fnName(o: HeapObject, name: string): string {
+	if (o.kind !== 'function' || o.builtin || o.name === '<lambda>') return '';
+	const short = o.name.split('.').at(-1)!;
+	return short === name ? '' : ` \`${short}\``;
+}
+
+/** How a frame is named in a sentence: `` `count()` ``, "the lambda function", … */
+function frameLabel(f: TraceFrame, lang: Lang, call: boolean): string {
+	if (f.name === '<lambda>') return lang === 'en' ? 'the lambda function' : 'die Lambda-Funktion';
+	if (f.name === '<genexpr>')
+		return lang === 'en' ? 'the generator expression' : 'der Generatorausdruck';
+	return call ? `\`${f.name}()\`` : `\`${f.name}\``;
+}
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const article = (o: HeapObject, definite: boolean, lang: Lang) => {
 	if (lang === 'en') return definite ? 'the' : /^[aeiou]/i.test(noun(o, lang)) ? 'an' : 'a';
@@ -139,10 +158,12 @@ function valueText(step: TraceStep, value: Value, name: string, isNew: boolean, 
 			? `the same ${noun(o, lang)} as ${who}`
 			: `${o.kind === 'generator' ? 'denselben' : DE_ARTICLE[o.kind] === 'die' ? 'dieselbe' : 'dasselbe'} ${noun(o, lang)} wie ${who}`;
 	}
+	const named = fnName(o, name);
 	if (isNew)
 		return lang === 'en'
-			? `a new ${noun(o, lang)}`
-			: `${o.kind === 'generator' ? 'einen neuen' : DE_ARTICLE[o.kind] === 'die' ? 'eine neue' : 'ein neues'} ${noun(o, lang)}`;
+			? `a new ${noun(o, lang)}${named}`
+			: `${o.kind === 'generator' ? 'einen neuen' : DE_ARTICLE[o.kind] === 'die' ? 'eine neue' : 'ein neues'} ${noun(o, lang)}${named}`;
+	if (named) return `${article(o, true, lang)} ${noun(o, lang)}${named}`;
 	return `${article(o, false, lang)} ${noun(o, lang)}`;
 }
 
@@ -206,9 +227,32 @@ function enteredText(trace: Trace, index: number, f: TraceFrame, lang: Lang): st
 				? `\`${owner}.${f.name}()\` is called: a new frame holds its names, and \`self\` points to the same ${noun(o, lang)} as \`${owner}\`.`
 				: `\`${owner}.${f.name}()\` wird aufgerufen: Ein neuer Frame hält ihre Namen, und \`self\` zeigt auf dasselbe ${noun(o, lang)} wie \`${owner}\`.`;
 	}
+	if (f.generator)
+		return lang === 'en'
+			? `${capital(frameLabel(f, lang, false))} starts running: its frame holds its names.`
+			: `${capital(frameLabel(f, lang, false))} beginnt zu laufen: Sein Frame hält seine Namen.`;
 	return lang === 'en'
-		? `\`${f.name}()\` is called: a new frame holds its names.`
-		: `\`${f.name}()\` wird aufgerufen: Ein neuer Frame hält ihre Namen.`;
+		? `${capital(frameLabel(f, lang, true))} is called: a new frame holds its names.`
+		: `${capital(frameLabel(f, lang, true))} wird aufgerufen: Ein neuer Frame hält ihre Namen.`;
+}
+
+/** "`count` lives in a cell that `tick` keeps, …" for a closure cell that changed. */
+function cellText(step: TraceStep, cell: number, lang: Lang): string {
+	for (const fn of step.heap) {
+		if (fn.kind !== 'function') continue;
+		const free = fn.closure.find((b) => 'ref' in b.value && b.value.ref === cell)?.name;
+		if (!free) continue;
+		const holder = namesFromInside(step, fn.id)[0];
+		const inside = step.frames.at(-1)?.name === fn.name.split('.').at(-1);
+		if (holder && inside)
+			return lang === 'en'
+				? `\`${free}\` lives in a cell that \`${holder}\` keeps, so the new value stays after the call.`
+				: `\`${free}\` liegt in einer Zelle, die \`${holder}\` behält, so bleibt der neue Wert nach dem Aufruf erhalten.`;
+		return lang === 'en'
+			? `The cell that holds \`${free}\` changed.`
+			: `Die Zelle, die \`${free}\` hält, hat sich geändert.`;
+	}
+	return lang === 'en' ? 'The cell changed.' : 'Die Zelle hat sich geändert.';
 }
 
 /** What the previous step did, as up to three short sentences. */
@@ -225,8 +269,8 @@ function effects(trace: Trace, index: number, lang: Lang): string[] {
 		out.push(
 			resumed
 				? lang === 'en'
-					? `\`${f.name}\` resumes where it paused.`
-					: `\`${f.name}\` macht weiter, wo er pausiert hat.`
+					? `${capital(frameLabel(f, lang, false))} resumes where it paused.`
+					: `${capital(frameLabel(f, lang, false))} macht weiter, wo er pausiert hat.`
 				: enteredText(trace, index, f, lang)
 		);
 	}
@@ -262,6 +306,10 @@ function effects(trace: Trace, index: number, lang: Lang): string[] {
 		}
 		if (rebound.has(id)) continue;
 		if (o.kind === 'function' || o.kind === 'class' || o.kind === 'generator') continue;
+		if (o.kind === 'cell') {
+			out.push(cellText(step, id, lang));
+			continue;
+		}
 		const names = otherNames(step, id, '');
 		const via = names.length
 			? lang === 'en'
@@ -289,7 +337,9 @@ const retText = (step: TraceStep, lang: Lang) => {
 export function describeStep(trace: Trace, index: number, lang: Lang): string[] {
 	const step = trace.steps[index]!;
 	const done = effects(trace, index, lang);
-	const fn = step.frames.at(-1)?.name ?? '';
+	const top = step.frames.at(-1);
+	const fn = top ? capital(frameLabel(top, lang, false)) : '';
+	const call = top ? capital(frameLabel(top, lang, true)) : '';
 	const en = lang === 'en';
 	switch (step.event) {
 		case 'line':
@@ -304,18 +354,28 @@ export function describeStep(trace: Trace, index: number, lang: Lang): string[] 
 						: `Als Nächstes: Zeile ${step.line}.`
 			];
 		case 'return':
+			if (
+				top?.generator &&
+				(!step.retval || ('repr' in step.retval && step.retval.repr === 'None'))
+			)
+				return [
+					...done,
+					en
+						? `${fn} has no more values: it is finished, and its frame goes away.`
+						: `${fn} hat keine Werte mehr: Er ist fertig, und sein Frame verschwindet.`
+				];
 			return [
 				...done,
 				en
-					? `\`${fn}()\` returns ${retText(step, lang)}; its frame goes away.`
-					: `\`${fn}()\` gibt ${retText(step, lang)} zurück; ihr Frame verschwindet.`
+					? `${call} returns ${retText(step, lang)}; its frame goes away.`
+					: `${call} gibt ${retText(step, lang)} zurück; ihr Frame verschwindet.`
 			];
 		case 'yield':
 			return [
 				...done,
 				en
-					? `\`${fn}\` hands out ${retText(step, lang)} and pauses.`
-					: `\`${fn}\` liefert ${retText(step, lang)} und pausiert.`
+					? `${fn} hands out ${retText(step, lang)} and pauses.`
+					: `${fn} liefert ${retText(step, lang)} und pausiert.`
 			];
 		case 'exception':
 			return [
