@@ -77,9 +77,11 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 12. **`functional`**: ✅ comprehensions-deep, ✅ lambda-and-key, ✅ map-filter, ✅ closures (M), ✅ generators (M)
 13. **`craft`** Robust code: ✅ raise-and-propagate (M), ✅ else-finally-custom, ✅ own-modules (`__main__`),
     ✅ packages-and-pip, ✅ testing-and-debugging (C)
-14. **`ecosystem`**: numpy, pandas, matplotlib, requests (static block + parsing a JSON string: no HTTP in the
-    browser), scikit-learn, choosing-a-tool (C). Each: what it is for, a typical use case, a small runnable taste
-15. **`on-your-computer`**: installing-python, scripts-and-repl, editors-vscode, jupyter, venv-and-pip
+14. **`ecosystem`**: ✅ numpy, ✅ pandas, ✅ matplotlib, ✅ requests (static block + parsing a JSON string: no HTTP
+    in the browser), ✅ scikit-learn, ✅ choosing-a-tool (C). Each: what it is for, a typical use case, a small
+    runnable taste
+15. **`on-your-computer`**: ✅ installing-python, ✅ scripts-and-repl, ✅ editors-vscode, ✅ jupyter,
+    ✅ venv-and-pip
 
 ## Coverage checklist (internal only, never shown in the UI)
 
@@ -212,7 +214,12 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 
 ### Phase 6 – Closing
 
-- [ ] Chapters 14 and 15; `scripts/requirements.txt` gains scikit-learn at the Pyodide version
+- [x] Chapters 14 and 15; `scripts/requirements.txt` gains scikit-learn at the Pyodide version (2026-12-29):
+      scikit-learn 1.8.0 and scipy 1.18.0 (the Pyodide build's); 11 modules, EN/DE, claims pinned; no
+      step-throughs (third-party objects) and no missions (chapter 15 happens outside the browser); terminal
+      commands are static `bash` blocks, `requests.get` is a static block (pinned only as valid Python); jupyter's
+      panels share one `scope`, so they behave like notebook cells; venv-and-pip claims nothing about
+      `sys.prefix` (Pyodide and `.venv` differ); 21 doc names (`sys`, `venv`, `using/…`); 13 glossary terms
 - [ ] Per-chapter `ChapterArt` stories (replacing the placeholder); glossary complete
 - [ ] Final pass: both languages, both themes, `W=500`; a11y audit; Pages deploy
 

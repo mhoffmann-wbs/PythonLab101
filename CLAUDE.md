@@ -53,7 +53,7 @@ python3.14 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
 ```
 
 The `.venv` must be **Python 3.14**, the version Pyodide v314.0.7 runs (`hasVenvPython()` checks it): error messages
-and reprs differ between versions. `scripts/requirements.txt` pins numpy/pandas/matplotlib (for the ecosystem
+and reprs differ between versions. `scripts/requirements.txt` pins numpy/pandas/matplotlib/scikit-learn (for the ecosystem
 chapter) to the Pyodide build in `python/pyodide.worker.ts`; bump both together. Test helpers in `python/testing.ts`:
 `runSnippet(code, { files, stdin })` (stdout of `python -c`; throws on error), `runFailing(code)` (stdout + stderr of
 code that must fail), `runProgram(code, { files, stdin, scope })` / `runPrograms(jobs)` (the browser's harness: stdout

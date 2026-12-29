@@ -154,9 +154,13 @@ export const terms: GlossaryTerm[] = [
 			en: 'A file of Python code that runs from top to bottom. In a script only print() shows something; a value on its own line shows nothing.',
 			de: 'Eine Datei mit Python-Code, die von oben nach unten läuft. In einem Skript zeigt nur print() etwas an; ein Wert allein in einer Zeile zeigt nichts.'
 		},
-		modules: ['start/interpreter-and-repl', 'start/first-script'],
+		modules: [
+			'start/interpreter-and-repl',
+			'start/first-script',
+			'on-your-computer/scripts-and-repl'
+		],
 		docs: ['tutorial:interpreter'],
-		see: ['repl']
+		see: ['repl', 'terminal']
 	},
 	{
 		id: 'repl',
@@ -165,7 +169,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'Python with the >>> prompt: it reads a line, runs it, prints the value of an expression typed on its own, and waits for the next line.',
 			de: 'Python mit der Eingabeaufforderung >>>: Es liest eine Zeile, führt sie aus, zeigt den Wert eines allein getippten Ausdrucks und wartet auf die nächste Zeile.'
 		},
-		modules: ['start/interpreter-and-repl'],
+		modules: ['start/interpreter-and-repl', 'on-your-computer/scripts-and-repl'],
 		docs: ['glossary:repl', 'tutorial:interactive'],
 		see: ['script']
 	},
@@ -437,8 +441,13 @@ export const terms: GlossaryTerm[] = [
 			en: 'A bug is a mistake that makes a program do the wrong thing; debugging is finding and fixing it, for example by tracing the program by hand or with print().',
 			de: 'Ein Bug ist ein Fehler, durch den ein Programm das Falsche tut; Debugging heißt, ihn zu finden und zu beheben, etwa indem du das Programm von Hand oder mit print() verfolgst.'
 		},
-		modules: ['decisions/debugging-by-hand', 'craft/testing-and-debugging'],
-		docs: ['print', 'lib:pdb']
+		modules: [
+			'decisions/debugging-by-hand',
+			'craft/testing-and-debugging',
+			'on-your-computer/editors-vscode'
+		],
+		docs: ['print', 'lib:pdb'],
+		see: ['breakpoint']
 	},
 	{
 		id: 'while-loop',
@@ -1303,9 +1312,9 @@ export const terms: GlossaryTerm[] = [
 			en: 'pip installs packages other people wrote from the Python Package Index (PyPI). You type python -m pip install requests in a terminal, not in Python code.',
 			de: 'pip installiert Pakete, die andere geschrieben haben, aus dem Python Package Index (PyPI). Du tippst python -m pip install requests in ein Terminal, nicht in Python-Code.'
 		},
-		modules: ['craft/packages-and-pip'],
+		modules: ['craft/packages-and-pip', 'on-your-computer/venv-and-pip'],
 		docs: ['installing', 'tutorial:venv'],
-		see: ['package']
+		see: ['package', 'virtual-environment', 'third-party-package']
 	},
 	{
 		id: 'unit-test',
@@ -1317,6 +1326,145 @@ export const terms: GlossaryTerm[] = [
 		modules: ['craft/testing-and-debugging'],
 		docs: ['lib:unittest', 'unittest.main'],
 		see: ['assert', 'debugging']
+	},
+	{
+		id: 'third-party-package',
+		term: { en: 'third-party package', de: 'Paket von Dritten' },
+		definition: {
+			en: 'A package that is not part of the standard library, such as numpy, pandas or requests: other people write it, and you install it with python -m pip install numpy before you can import it.',
+			de: 'Ein Paket, das nicht zur Standardbibliothek gehört, etwa numpy, pandas oder requests: Andere schreiben es, und du installierst es mit python -m pip install numpy, bevor du es importieren kannst.'
+		},
+		modules: ['ecosystem/numpy', 'ecosystem/choosing-a-tool'],
+		docs: ['installing', 'glossary:package'],
+		see: ['pip', 'package']
+	},
+	{
+		id: 'array',
+		term: { en: 'array (numpy)', de: 'Array (numpy)' },
+		definition: {
+			en: 'numpy’s row of values that all have one type. Arithmetic works on every value at once: np.array([1, 2, 3]) * 2 is [2 4 6], while the list [1, 2, 3] * 2 repeats the list.',
+			de: 'numpys Reihe von Werten, die alle einen Typ haben. Rechnen wirkt auf jeden Wert auf einmal: np.array([1, 2, 3]) * 2 ist [2 4 6], während die Liste [1, 2, 3] * 2 die Liste wiederholt.'
+		},
+		modules: ['ecosystem/numpy'],
+		see: ['mask', 'third-party-package']
+	},
+	{
+		id: 'mask',
+		term: { en: 'mask (boolean mask)', de: 'Maske (boolesche Maske)' },
+		definition: {
+			en: 'An array or Series of True and False that a comparison gives, one per value. In square brackets it keeps the values (or rows) where it is True: temps[temps > 20]. Combine conditions with & and |, not and/or.',
+			de: 'Ein Array oder eine Series aus True und False, die ein Vergleich liefert, einer pro Wert. In eckigen Klammern behält sie die Werte (oder Zeilen), bei denen sie True ist: temps[temps > 20]. Bedingungen verbindest du mit & und |, nicht mit and/or.'
+		},
+		modules: ['ecosystem/numpy', 'ecosystem/pandas'],
+		see: ['array', 'dataframe']
+	},
+	{
+		id: 'dataframe',
+		term: { en: 'DataFrame and Series (pandas)', de: 'DataFrame und Series (pandas)' },
+		definition: {
+			en: 'A DataFrame is pandas’ table: columns with names, rows labelled by an index. One column, such as sales["cups"], is a Series: values together with the index. pd.read_csv("file.csv") reads a CSV file into a DataFrame.',
+			de: 'Ein DataFrame ist die Tabelle von pandas: Spalten mit Namen, Zeilen mit einem Index als Beschriftung. Eine Spalte, etwa sales["cups"], ist eine Series: Werte zusammen mit dem Index. pd.read_csv("file.csv") liest eine CSV-Datei in einen DataFrame.'
+		},
+		modules: ['ecosystem/pandas'],
+		docs: ['lib:csv'],
+		see: ['mask']
+	},
+	{
+		id: 'http-request',
+		term: { en: 'HTTP request and API', de: 'HTTP-Anfrage und API' },
+		definition: {
+			en: 'A program asks a server at a URL for data, and the server sends a response: a status code (200 means OK, 404 not found) and a body, often JSON. An API is a service made for programs to ask. With requests: requests.get(url).',
+			de: 'Ein Programm fragt einen Server unter einer URL nach Daten, und der Server schickt eine Antwort: einen Statuscode (200 heißt OK, 404 nicht gefunden) und einen Inhalt, oft JSON. Eine API ist ein Dienst, den Programme fragen können. Mit requests: requests.get(url).'
+		},
+		modules: ['ecosystem/requests'],
+		docs: ['lib:urllib.request', 'json.loads'],
+		see: ['json']
+	},
+	{
+		id: 'model',
+		term: { en: 'model (machine learning)', de: 'Modell (maschinelles Lernen)' },
+		definition: {
+			en: 'An object that learns a rule from examples, with model.fit(features, target), and then predicts the target for new examples with model.predict(...). In scikit-learn the features are a list with one inner list per example: [[1], [2], [3]].',
+			de: 'Ein Objekt, das eine Regel aus Beispielen lernt, mit model.fit(features, target), und dann für neue Beispiele das Ziel vorhersagt, mit model.predict(...). In scikit-learn sind die Merkmale eine Liste mit einer inneren Liste pro Beispiel: [[1], [2], [3]].'
+		},
+		modules: ['ecosystem/scikit-learn', 'objects/reading-library-objects'],
+		see: ['object']
+	},
+	{
+		id: 'terminal',
+		term: { en: 'terminal and PATH', de: 'Terminal und PATH' },
+		definition: {
+			en: 'A window where you type commands instead of clicking, such as python hello.py. The PATH is the list of folders the terminal searches for the program you name; if Python’s folder is not on it, python is an unknown command.',
+			de: 'Ein Fenster, in das du Befehle tippst, statt zu klicken, etwa python hello.py. Der PATH ist die Liste der Ordner, in denen das Terminal das genannte Programm sucht; fehlt Pythons Ordner darin, ist python ein unbekannter Befehl.'
+		},
+		modules: ['on-your-computer/installing-python', 'on-your-computer/scripts-and-repl'],
+		docs: ['using', 'using:cmdline'],
+		see: ['script', 'command-line-argument']
+	},
+	{
+		id: 'command-line-argument',
+		term: { en: 'command line argument (sys.argv)', de: 'Kommandozeilenargument (sys.argv)' },
+		definition: {
+			en: 'A word typed after the script’s name. Python puts them into the list sys.argv, the script’s name first, all as strings: python greet.py Ada gives ["greet.py", "Ada"].',
+			de: 'Ein Wort, das du hinter den Namen des Skripts tippst. Python legt sie in die Liste sys.argv, den Namen des Skripts zuerst, alle als Strings: python greet.py Ada ergibt ["greet.py", "Ada"].'
+		},
+		modules: ['on-your-computer/scripts-and-repl'],
+		docs: ['sys.argv', 'using:cmdline'],
+		see: ['terminal']
+	},
+	{
+		id: 'editor',
+		term: { en: 'code editor and IDE', de: 'Code-Editor und IDE' },
+		definition: {
+			en: 'A program for writing code: it colours the code, underlines mistakes and runs the file. An IDE (integrated development environment) adds more tools in one window, such as a debugger. Examples: VS Code with the Python extension, IDLE, PyCharm.',
+			de: 'Ein Programm zum Schreiben von Code: Es färbt den Code ein, unterstreicht Fehler und führt die Datei aus. Eine IDE (integrierte Entwicklungsumgebung) bringt mehr Werkzeuge in einem Fenster mit, etwa einen Debugger. Beispiele: VS Code mit der Python-Erweiterung, IDLE, PyCharm.'
+		},
+		modules: ['on-your-computer/editors-vscode'],
+		docs: ['using:editors', 'lib:idle'],
+		see: ['breakpoint']
+	},
+	{
+		id: 'breakpoint',
+		term: { en: 'breakpoint and debugger', de: 'Haltepunkt und Debugger' },
+		definition: {
+			en: 'A debugger runs your program step by step and shows the variables. A breakpoint is a line where it stops before that line runs; from there you step over one line at a time or continue. In code, breakpoint() stops the same way in the text debugger pdb.',
+			de: 'Ein Debugger führt dein Programm Schritt für Schritt aus und zeigt die Variablen. Ein Haltepunkt (Breakpoint) ist eine Zeile, an der er anhält, bevor sie läuft; von dort gehst du Zeile für Zeile weiter oder lässt das Programm weiterlaufen. Im Code hält breakpoint() genauso an, im Text-Debugger pdb.'
+		},
+		modules: ['on-your-computer/editors-vscode'],
+		docs: ['breakpoint', 'lib:pdb'],
+		see: ['debugging', 'editor']
+	},
+	{
+		id: 'notebook',
+		term: { en: 'notebook (Jupyter)', de: 'Notebook (Jupyter)' },
+		definition: {
+			en: 'A file (.ipynb) of code and text cells, with the output under each cell. The last expression of a cell is shown without print. Cells share their variables and run in the order you run them, not from top to bottom.',
+			de: 'Eine Datei (.ipynb) aus Code- und Textzellen, mit der Ausgabe unter jeder Zelle. Der letzte Ausdruck einer Zelle wird ohne print angezeigt. Zellen teilen ihre Variablen und laufen in der Reihenfolge, in der du sie ausführst, nicht von oben nach unten.'
+		},
+		modules: ['on-your-computer/jupyter'],
+		docs: ['tutorial:interactive'],
+		see: ['kernel', 'repl']
+	},
+	{
+		id: 'kernel',
+		term: { en: 'kernel', de: 'Kernel' },
+		definition: {
+			en: 'The running Python behind a notebook. It keeps every variable the cells create until you restart it; "Restart Kernel and Run All Cells" empties it and runs every cell once, from top to bottom.',
+			de: 'Das laufende Python hinter einem Notebook. Es behält jede Variable, die die Zellen anlegen, bis du es neu startest; "Restart Kernel and Run All Cells" leert es und führt jede Zelle einmal aus, von oben nach unten.'
+		},
+		modules: ['on-your-computer/jupyter'],
+		see: ['notebook']
+	},
+	{
+		id: 'virtual-environment',
+		term: { en: 'virtual environment (venv)', de: 'virtuelle Umgebung (venv)' },
+		definition: {
+			en: 'A folder, usually .venv, with its own place for installed packages, so each project gets the versions it needs. Create it with python -m venv .venv, activate it, install with pip, and share requirements.txt instead of the folder.',
+			de: 'Ein Ordner, meist .venv, mit einem eigenen Platz für installierte Pakete, damit jedes Projekt die Versionen bekommt, die es braucht. Du legst ihn mit python -m venv .venv an, aktivierst ihn, installierst mit pip und gibst requirements.txt weiter statt des Ordners.'
+		},
+		modules: ['on-your-computer/venv-and-pip', 'craft/packages-and-pip'],
+		docs: ['tutorial:venv', 'lib:venv', 'glossary:virtual-environment'],
+		see: ['pip']
 	}
 ];
 

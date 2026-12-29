@@ -4,5 +4,7 @@
 numpy==2.4.6
 pandas==3.0.2
 matplotlib==3.10.8
+scikit-learn==1.8.0
+scipy==1.18.0
 # PEP 8 check of every snippet and of the app's own .py files (src/lib/python/pep8.test.ts).
 pycodestyle==2.15.0

@@ -368,4 +368,31 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		expect(tests.stderr).toContain('AssertionError: 2 != 3');
 		expect(tests.stderr).toMatch(/^Ran 1 test in /m);
 	});
+
+	it('ecosystem: arrays, masks, DataFrame and Series, a model fits and predicts', () => {
+		expect(
+			runProgram(
+				'import numpy as np\n\nprint(np.array([1, 2, 3]) * 2, [1, 2, 3] * 2)\ntemps = np.array([18.5, 21.0, 23.5])\nprint(temps[temps > 20])'
+			).stdout
+		).toBe('[2 4 6] [1, 2, 3, 1, 2, 3]\n[21.  23.5]\n');
+		expect(
+			runProgram(
+				'import pandas as pd\n\nsales = pd.DataFrame({"cups": [12, 7]})\nprint(type(sales).__name__, type(sales["cups"]).__name__)'
+			).stdout
+		).toBe('DataFrame Series\n');
+		expect(
+			runProgram(
+				'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nmodel.fit([[1], [2], [3]], [2, 4, 6])\nprint(round(float(model.predict([[4]])[0]), 2))'
+			).stdout
+		).toBe('8.0\n');
+	});
+
+	it('on your computer: sys.argv holds strings, script first; a cell shows its last expression', () => {
+		expect(runProgram('import sys\n\nsys.argv = ["greet.py", "Ada"]\nprint(sys.argv)').stdout).toBe(
+			"['greet.py', 'Ada']\n"
+		);
+		expect(
+			runProgram('x = 2\nx * 3', { scope: 'glossary', fresh: true, display: true }).stdout
+		).toBe('6\n');
+	});
 });
