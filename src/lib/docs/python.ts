@@ -39,6 +39,17 @@ export const pythonDocs = {
 	None: ['library/constants.html#None', 'None', 'api'],
 	exceptions: ['library/exceptions.html', 'Built-in exceptions', 'guide'],
 	RecursionError: ['library/exceptions.html#RecursionError', 'RecursionError', 'api'],
+	StopIteration: ['library/exceptions.html#StopIteration', 'StopIteration', 'api'],
+	UnboundLocalError: ['library/exceptions.html#UnboundLocalError', 'UnboundLocalError', 'api'],
+	map: ['library/functions.html#map', 'map()', 'api'],
+	filter: ['library/functions.html#filter', 'filter()', 'api'],
+	iter: ['library/functions.html#iter', 'iter()', 'api'],
+	any: ['library/functions.html#any', 'any()', 'api'],
+	all: ['library/functions.html#all', 'all()', 'api'],
+	callable: ['library/functions.html#callable', 'callable()', 'api'],
+	'lib:itertools': ['library/itertools.html', 'itertools', 'api'],
+	'itertools.islice': ['library/itertools.html#itertools.islice', 'itertools.islice()', 'api'],
+	'itertools.count': ['library/itertools.html#itertools.count', 'itertools.count()', 'api'],
 	list: ['library/stdtypes.html#list', 'list()', 'api'],
 	sorted: ['library/functions.html#sorted', 'sorted()', 'api'],
 	reversed: ['library/functions.html#reversed', 'reversed()', 'api'],
@@ -220,6 +231,58 @@ export const pythonDocs = {
 		'guide'
 	],
 	'howto:sorting': ['howto/sorting.html', 'Sorting techniques', 'guide'],
+	'howto:sorting-key': ['howto/sorting.html#key-functions', 'Key functions', 'guide'],
+	'howto:functional': ['howto/functional.html', 'Functional programming HOWTO', 'guide'],
+	'howto:generators': [
+		'howto/functional.html#generators',
+		'Generators (functional HOWTO)',
+		'guide'
+	],
+	'types:iterator': ['library/stdtypes.html#iterator-types', 'Iterator types', 'guide'],
+	'types:generator': ['library/stdtypes.html#generator-types', 'Generator types', 'guide'],
+	'tutorial:lambda': [
+		'tutorial/controlflow.html#lambda-expressions',
+		'Lambda expressions',
+		'guide'
+	],
+	'tutorial:iterators': ['tutorial/classes.html#iterators', 'Iterators', 'guide'],
+	'tutorial:generators': ['tutorial/classes.html#generators', 'Generators', 'guide'],
+	'tutorial:generator-expressions': [
+		'tutorial/classes.html#generator-expressions',
+		'Generator expressions',
+		'guide'
+	],
+	'reference:lambda': ['reference/expressions.html#lambda', 'Lambdas', 'guide'],
+	'reference:comprehensions': [
+		'reference/expressions.html#displays-for-lists-sets-and-dictionaries',
+		'Displays for lists, sets and dictionaries',
+		'guide'
+	],
+	'reference:dict-displays': [
+		'reference/expressions.html#dictionary-displays',
+		'Dictionary displays',
+		'guide'
+	],
+	'reference:generator-expressions': [
+		'reference/expressions.html#generator-expressions',
+		'Generator expressions',
+		'guide'
+	],
+	'reference:yield': [
+		'reference/simple_stmts.html#yield-statements',
+		'The yield statement',
+		'guide'
+	],
+	'reference:yield-expressions': [
+		'reference/expressions.html#yield-expressions',
+		'Yield expressions',
+		'guide'
+	],
+	'reference:name-resolution': [
+		'reference/executionmodel.html#resolution-of-names',
+		'Resolution of names',
+		'guide'
+	],
 	// Tutorial
 	'tutorial:lists': ['tutorial/introduction.html#lists', 'Lists', 'guide'],
 	'tutorial:f-strings': [
@@ -587,7 +650,34 @@ export const pythonDocs = {
 	'glossary:object': ['glossary.html#term-object', 'object', 'guide'],
 	'glossary:class': ['glossary.html#term-class', 'class', 'guide'],
 	'glossary:method': ['glossary.html#term-method', 'method', 'guide'],
-	'glossary:attribute': ['glossary.html#term-attribute', 'attribute', 'guide']
+	'glossary:attribute': ['glossary.html#term-attribute', 'attribute', 'guide'],
+	'glossary:lambda': ['glossary.html#term-lambda', 'lambda', 'guide'],
+	'glossary:key-function': ['glossary.html#term-key-function', 'key function', 'guide'],
+	'glossary:iterable': ['glossary.html#term-iterable', 'iterable', 'guide'],
+	'glossary:iterator': ['glossary.html#term-iterator', 'iterator', 'guide'],
+	'glossary:generator': ['glossary.html#term-generator', 'generator', 'guide'],
+	'glossary:generator-iterator': [
+		'glossary.html#term-generator-iterator',
+		'generator iterator',
+		'guide'
+	],
+	'glossary:generator-expression': [
+		'glossary.html#term-generator-expression',
+		'generator expression',
+		'guide'
+	],
+	'glossary:nested-scope': ['glossary.html#term-nested-scope', 'nested scope', 'guide'],
+	'glossary:closure-variable': ['glossary.html#term-closure-variable', 'closure variable', 'guide'],
+	'glossary:dictionary-comprehension': [
+		'glossary.html#term-dictionary-comprehension',
+		'dictionary comprehension',
+		'guide'
+	],
+	'glossary:set-comprehension': [
+		'glossary.html#term-set-comprehension',
+		'set comprehension',
+		'guide'
+	]
 } as const satisfies Record<string, readonly [string, string, Kind]>;
 
 export type PythonDoc = keyof typeof pythonDocs;

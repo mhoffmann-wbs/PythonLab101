@@ -1163,6 +1163,83 @@ export const terms: GlossaryTerm[] = [
 		modules: ['objects/reading-library-objects'],
 		docs: ['reference:special-methods', 'object.__repr__', 'object.__str__'],
 		see: ['init', 'class']
+	},
+	{
+		id: 'dict-comprehension',
+		term: { en: 'dict and set comprehension', de: 'Dict- und Set-Comprehension' },
+		definition: {
+			en: 'A comprehension in curly braces. With key: value it builds a dict, {w: len(w) for w in words}; with one expression a set, {w[0] for w in words}. Empty {} is a dict, not a set.',
+			de: 'Eine Comprehension in geschweiften Klammern. Mit Schlüssel: Wert baut sie ein Dictionary, {w: len(w) for w in words}; mit einem Ausdruck eine Menge, {w[0] for w in words}. Leeres {} ist ein Dictionary, keine Menge.'
+		},
+		modules: ['functional/comprehensions-deep'],
+		docs: ['glossary:dictionary-comprehension', 'glossary:set-comprehension'],
+		see: ['list-comprehension', 'dictionary', 'set']
+	},
+	{
+		id: 'lambda',
+		term: { en: 'lambda', de: 'lambda' },
+		definition: {
+			en: 'A small function without a name, written as one expression: lambda pair: pair[1]. It returns the value of the expression. It is used inline, for example as a key.',
+			de: 'Eine kleine Funktion ohne Namen, als ein Ausdruck geschrieben: lambda pair: pair[1]. Sie gibt den Wert des Ausdrucks zurück. Man setzt sie direkt ein, etwa als key.'
+		},
+		modules: ['functional/lambda-and-key', 'functional/map-filter'],
+		docs: ['tutorial:lambda', 'glossary:lambda'],
+		see: ['function', 'key-function']
+	},
+	{
+		id: 'key-function',
+		term: { en: 'key function', de: 'Schlüsselfunktion (key)' },
+		definition: {
+			en: 'A function that sorted(), min() and max() call once per item; they compare the results instead of the items. sorted(words, key=len) sorts by length. Pass it without brackets.',
+			de: 'Eine Funktion, die sorted(), min() und max() für jedes Element einmal aufrufen; sie vergleichen die Ergebnisse statt der Elemente. sorted(words, key=len) sortiert nach Länge. Übergib sie ohne Klammern.'
+		},
+		modules: ['functional/lambda-and-key', 'lists/sort-and-search'],
+		docs: ['howto:sorting-key', 'glossary:key-function'],
+		see: ['lambda']
+	},
+	{
+		id: 'iterator',
+		term: { en: 'iterator', de: 'Iterator' },
+		definition: {
+			en: 'An object that hands out one item at a time when next() asks; map(), filter() and generators are iterators. It is used up after one pass: a second list() of it gives [].',
+			de: 'Ein Objekt, das ein Element nach dem anderen herausgibt, wenn next() danach fragt; map(), filter() und Generatoren sind Iteratoren. Nach einem Durchlauf ist es aufgebraucht: Ein zweites list() davon ergibt [].'
+		},
+		modules: ['functional/map-filter', 'functional/generators'],
+		docs: ['glossary:iterator', 'types:iterator'],
+		see: ['generator']
+	},
+	{
+		id: 'closure',
+		term: { en: 'closure', de: 'Closure' },
+		definition: {
+			en: 'An inner function together with the outer variables it uses. Python keeps those in cells, so they live on after the outer call ends; nonlocal lets the inner function assign to them.',
+			de: 'Eine innere Funktion zusammen mit den äußeren Variablen, die sie benutzt. Python hält diese in Zellen, so leben sie weiter, wenn der äußere Aufruf endet; nonlocal erlaubt der inneren Funktion, ihnen etwas zuzuweisen.'
+		},
+		modules: ['functional/closures'],
+		docs: ['glossary:closure-variable', 'reference:nonlocal'],
+		see: ['scope', 'frame']
+	},
+	{
+		id: 'generator',
+		term: { en: 'generator', de: 'Generator' },
+		definition: {
+			en: 'What a function with yield returns when called; none of its lines have run yet. Each next() runs it to the next yield, hands out that value and pauses. At the end, next() raises StopIteration.',
+			de: 'Was eine Funktion mit yield beim Aufruf zurückgibt; noch keine ihrer Zeilen ist gelaufen. Jedes next() lässt sie bis zum nächsten yield laufen, liefert diesen Wert und pausiert. Am Ende löst next() StopIteration aus.'
+		},
+		modules: ['functional/generators'],
+		docs: ['glossary:generator', 'tutorial:generators'],
+		see: ['iterator', 'generator-expression']
+	},
+	{
+		id: 'generator-expression',
+		term: { en: 'generator expression', de: 'Generatorausdruck' },
+		definition: {
+			en: 'A comprehension in round brackets, (n * n for n in nums): it builds no list but hands out the values one at a time. In a call the extra brackets can go: sum(n * n for n in nums).',
+			de: 'Eine Comprehension in runden Klammern, (n * n for n in nums): Sie baut keine Liste, sondern liefert die Werte einzeln. In einem Aufruf können die zusätzlichen Klammern entfallen: sum(n * n for n in nums).'
+		},
+		modules: ['functional/generators', 'functional/comprehensions-deep'],
+		docs: ['glossary:generator-expression', 'tutorial:generator-expressions'],
+		see: ['generator', 'list-comprehension']
 	}
 ];
 

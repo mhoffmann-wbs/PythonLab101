@@ -293,4 +293,40 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 			'? str\n'
 		);
 	});
+	it('chapter 12: dict/set comprehension, lambda, key function, iterator', () => {
+		expect(
+			py(
+				'words = ["ab", "c"]\nprint({w: len(w) for w in words}, sorted({w[0] for w in words}), type({}).__name__)'
+			)
+		).toBe("{'ab': 2, 'c': 1} ['a', 'c'] dict");
+		expect(py('pairs = [("a", 2), ("b", 1)]\nprint(sorted(pairs, key=lambda pair: pair[1]))')).toBe(
+			"[('b', 1), ('a', 2)]"
+		);
+		expect(py('print(sorted(["ccc", "a", "bb"], key=len))')).toBe("['a', 'bb', 'ccc']");
+		expect(py('m = map(int, ["1", "2"])\nprint(next(m), list(m), list(m))')).toBe('1 [2] []');
+	});
+
+	it('chapter 12: closure, generator, generator expression', () => {
+		expect(
+			py(
+				'def outer():\n    n = 0\n\n    def inner():\n        nonlocal n\n        n += 1\n        return n\n\n    return inner\n\n\nf = outer()\nf()\nprint(f())'
+			)
+		).toBe('2');
+		expect(
+			runFailing(
+				'def gen():\n    print("run")\n    yield 1\n\n\ng = gen()\nprint(next(g))\nnext(g)'
+			)
+				.stderr.trim()
+				.split('\n')
+				.at(-1)
+		).toBe('StopIteration');
+		expect(
+			runFailing(
+				'def gen():\n    print("run")\n    yield 1\n\n\ng = gen()\nprint(next(g))\nnext(g)'
+			).stdout
+		).toBe('run\n1\n');
+		expect(
+			py('nums = [1, 2, 3]\nprint(sum(n * n for n in nums), type(n * n for n in nums).__name__)')
+		).toBe('14 generator');
+	});
 });

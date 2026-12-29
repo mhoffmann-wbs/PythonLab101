@@ -1,0 +1,1338 @@
+{
+	"tracer": "fe7bdd3398005d14",
+	"traces": {
+		"countdown": {
+			"spec": "25451e495982c6f6",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "created",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 2,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 3,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "yield",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 3,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "3",
+						"type": "int"
+					}
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "suspended",
+							"line": 3,
+							"locals": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "3\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 4,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 2,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 3,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "yield",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 3,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "2",
+						"type": "int"
+					}
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "suspended",
+							"line": 3,
+							"locals": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "2\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 4,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "2",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 2,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 3,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "yield",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 3,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "1",
+						"type": "int"
+					}
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "rest",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "suspended",
+							"line": 3,
+							"locals": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "rest",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "suspended",
+							"line": 3,
+							"locals": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "1\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "rest",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 4,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "rest",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 2,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "rest",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "countdown",
+							"line": 2,
+							"vars": [
+								{
+									"name": "n",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							],
+							"generator": true
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "running",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "None",
+						"type": "NoneType"
+					}
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "countdown",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "g",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "rest",
+									"value": {
+										"repr": "1",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "countdown",
+							"params": "(n)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "generator",
+							"kind": "generator",
+							"name": "countdown",
+							"state": "closed",
+							"line": null,
+							"locals": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

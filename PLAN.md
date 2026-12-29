@@ -190,10 +190,14 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         claims pinned; no `raise`, lambda or generators (chapters 12, 13)
   - [x] Chapter 11 missions (3 `function`: step counter, two carts (shared class list), square is a rectangle
         (`super`, `__repr__`); checks share one namespace, so `(c := StepCounter(1000))` keeps `c`) and 8 glossary terms
-  - [ ] Chapter 12. Platform (2026-12-29): generator frames carry `generator: true` (a `for` over `gen()` binds no
+  - [x] Chapter 12 (2026-12-29). Platform: generator frames carry `generator: true` (a `for` over `gen()` binds no
         name to the generator); step sentences say a generator "starts running", "hands out", "has no more values";
         "the lambda function", "the generator expression"; "`tick` now points to the function `step`"; a closure
         cell that changes: "`count` lives in a cell that `tick` keeps, so the new value stays after the call"
+        5 modules (comprehensions-deep, lambda-and-key, map-filter, closures (M), generators (M)), EN/DE, claims
+        pinned; no `raise`; no lambda bound to a name (E731); 33 doc names. 3 `function` missions (leaderboard:
+        tuple key with `-points`; budget: closure with `nonlocal`; batches: generator keeps the last short batch) and
+        7 glossary terms
 
 ### Phase 6 – Closing
 
@@ -303,3 +307,12 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - `objects/inheritance-isinstance`: an override that extends the parent via `super().describe()`; `isinstance` with a
   tuple; `bool` is a subclass of `int`
 - `objects/reading-library-objects`: `__eq__` for two equal points; configure in `__init__` vs. learn in `fit`
+- `functional/comprehensions-deep`: invert a dict (`{v: k for k, v in d.items()}`); a dict comprehension with a filter;
+  pairs with two `for` parts (`[(a, b) for a in range(3) for b in range(2)]`)
+- `functional/lambda-and-key`: `max(d, key=d.get)`; `key=lambda w: (len(w), w)`; `key=abs`; a missing key gives `KeyError`
+- `functional/map-filter`: `map` over two iterables (`map(pow, bases, exps)`); `map(len, words)` with `max`/`sum`;
+  `all(map(...))` as input validation; a `for` loop over a map object
+- `functional/closures`: a second step-through with two counters (two cells); `make_accumulator`; a call counter
+  wrapped around a function (lead-in to decorators)
+- `functional/generators`: reading a file's lines lazily; Fibonacci with `islice`; a filtering generator (`yield` in a
+  `for` with `if`); `any(...)`/`max(...)` over a generator expression
