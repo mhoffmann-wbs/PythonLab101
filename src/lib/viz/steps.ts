@@ -341,8 +341,17 @@ export function describeStep(trace: Trace, index: number, lang: Lang): string[] 
 	const fn = top ? capital(frameLabel(top, lang, false)) : '';
 	const call = top ? capital(frameLabel(top, lang, true)) : '';
 	const en = lang === 'en';
+	const prev = index > 0 ? trace.steps[index - 1] : undefined;
+	const raised = prev?.event === 'exception';
 	switch (step.event) {
 		case 'line':
+			if (raised && prev.frames.at(-1)?.id === top?.id)
+				return [
+					...done,
+					en
+						? `Python skips the rest of the block and jumps to line ${step.line}.`
+						: `Python überspringt den Rest des Blocks und springt zu Zeile ${step.line}.`
+				];
 			return [
 				...done,
 				index === 0
@@ -378,6 +387,29 @@ export function describeStep(trace: Trace, index: number, lang: Lang): string[] 
 					: `${fn} liefert ${retText(step, lang)} und pausiert.`
 			];
 		case 'exception':
+			if (raised && prev.frames.length > step.frames.length && top) {
+				// The exception left the frame above without being caught: it goes on in the caller.
+				const left = prev.frames.at(-1)!;
+				const kind = (step.detail ?? '').split(':')[0];
+				const its = left.generator || left.name === '<genexpr>' ? 'sein' : 'ihr';
+				const where =
+					top.name === 'Global'
+						? en
+							? 'the `Global` frame'
+							: 'im `Global`-Frame'
+						: en
+							? frameLabel(top, lang, true)
+							: `in ${frameLabel(top, lang, true)}`;
+				return en
+					? [
+							`${capital(frameLabel(left, lang, true))} does not catch the \`${kind}\`: its frame goes away.`,
+							`The exception goes on at line ${step.line} in ${where}, where the call was.`
+						]
+					: [
+							`${capital(frameLabel(left, lang, true))} fängt die Ausnahme \`${kind}\` nicht ab: ${capital(its)} Frame verschwindet.`,
+							`Sie geht in Zeile ${step.line} ${where} weiter, wo der Aufruf stand.`
+						];
+			}
 			return [
 				...done,
 				en

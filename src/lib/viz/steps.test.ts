@@ -206,6 +206,34 @@ describe.skipIf(!hasVenvPython())('step helpers on closures, lambdas and generat
 			'Der Generatorausdruck hat keine Werte mehr: Er ist fertig, und sein Frame verschwindet.'
 		]);
 	});
+
+	it('an exception that is not caught leaves its frame and goes on in the caller', () => {
+		const [raised] = traceSnippets([
+			{
+				code: 'def check(n):\n    if n < 0:\n        raise ValueError("negative")\n\n\ntry:\n    check(-1)\nexcept ValueError:\n    print("caught")'
+			}
+		]);
+		const at = raised!.steps.findIndex((s) => s.event === 'exception');
+		const say = (trace: typeof raised, i: number) => ({
+			en: describeStep(trace!, i, 'en'),
+			de: describeStep(trace!, i, 'de')
+		});
+		expect(describeStep(raised!, at, 'en')).toEqual(['Line 3 raises `ValueError: negative`.']);
+		expect(say(raised!, at + 1)).toEqual({
+			en: [
+				'`check()` does not catch the `ValueError`: its frame goes away.',
+				'The exception goes on at line 7 in the `Global` frame, where the call was.'
+			],
+			de: [
+				'`check()` fängt die Ausnahme `ValueError` nicht ab: Ihr Frame verschwindet.',
+				'Sie geht in Zeile 7 im `Global`-Frame weiter, wo der Aufruf stand.'
+			]
+		});
+		expect(say(raised!, at + 2)).toEqual({
+			en: ['Python skips the rest of the block and jumps to line 8.'],
+			de: ['Python überspringt den Rest des Blocks und springt zu Zeile 8.']
+		});
+	});
 });
 
 describe('codeParts', () => {

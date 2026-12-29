@@ -198,6 +198,10 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         pinned; no `raise`; no lambda bound to a name (E731); 33 doc names. 3 `function` missions (leaderboard:
         tuple key with `-points`; budget: closure with `nonlocal`; batches: generator keeps the last short batch) and
         7 glossary terms
+  - [ ] Chapter 13. Platform (2026-12-29): an exception that leaves a frame uncaught reads "`check()` does not catch
+        the `ValueError`: its frame goes away. The exception goes on at line 7 in the `Global` frame, where the call
+        was."; the line after an exception in the same frame reads "Python skips the rest of the block and jumps to
+        line 8."
 
 ### Phase 6 – Closing
 
