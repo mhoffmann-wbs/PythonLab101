@@ -329,4 +329,43 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 			py('nums = [1, 2, 3]\nprint(sum(n * n for n in nums), type(n * n for n in nums).__name__)')
 		).toBe('14 generator');
 	});
+
+	it('chapter 13: raise, else and finally, custom exception, __name__, package, unittest', () => {
+		expect(
+			py(
+				'def check(age):\n    if age < 0:\n        raise ValueError("age cannot be negative")\n    print("not reached")\n\n\ndef read(age):\n    return check(age)\n\n\ntry:\n    read(-1)\nexcept ValueError as error:\n    print(error)'
+			)
+		).toBe('age cannot be negative');
+		expect(
+			py(
+				'def f(x):\n    try:\n        1 / x\n    except ZeroDivisionError:\n        print("except")\n    else:\n        print("else")\n        return x\n    finally:\n        print("finally")\n\n\nf(1)\nf(0)'
+			)
+		).toBe('else\nfinally\nexcept\nfinally');
+		const uncaught = runFailing('try:\n    1 / 0\nfinally:\n    print("finally")');
+		expect(uncaught.stdout).toBe('finally\n');
+		expect(uncaught.stderr.trim().split('\n').at(-1)).toBe('ZeroDivisionError: division by zero');
+		expect(
+			py(
+				'class ShopError(Exception):\n    pass\n\n\nclass OutOfStockError(ShopError):\n    pass\n\n\ntry:\n    raise OutOfStockError("cake")\nexcept ShopError as error:\n    print(type(error).__name__, error)'
+			)
+		).toBe('OutOfStockError cake');
+		const files = {
+			'helper.py': 'print(__name__)\nif __name__ == "__main__":\n    print("direct")\n',
+			'shop/__init__.py': 'print("init")\n',
+			'shop/prices.py': 'VAT = 0.2\n'
+		};
+		expect(
+			runProgram(
+				'import helper\nimport shop.prices\nimport shop.prices\nprint(__name__, shop.prices.VAT)',
+				{
+					files
+				}
+			).stdout
+		).toBe('helper\ninit\n__main__ 0.2\n');
+		const tests = runProgram(
+			'import unittest\n\n\nclass T(unittest.TestCase):\n    def test_one(self):\n        self.assertEqual(1 + 1, 3)\n\n\nunittest.main()'
+		);
+		expect(tests.stderr).toContain('AssertionError: 2 != 3');
+		expect(tests.stderr).toMatch(/^Ran 1 test in /m);
+	});
 });

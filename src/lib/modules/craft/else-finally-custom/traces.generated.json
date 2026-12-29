@@ -1,0 +1,733 @@
+{
+	"tracer": "6a4a7ab86b86537f",
+	"traces": {
+		"order": {
+			"spec": "d1de612c6f2b136e",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "check",
+							"line": 2,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "check",
+							"line": 3,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "check",
+							"line": 7,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "number",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "check",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "number",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "got 4\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "check",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "number",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "done with 4\n",
+					"detail": null,
+					"retval": {
+						"repr": "None",
+						"type": "NoneType"
+					}
+				},
+				{
+					"event": "line",
+					"line": 13,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 2,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 3,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 3,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": "ValueError: invalid literal for int() with base 10: 'x'",
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 4,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 5,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "not a number\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'x'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "done with x\n",
+					"detail": null,
+					"retval": {
+						"repr": "None",
+						"type": "NoneType"
+					}
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "check",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

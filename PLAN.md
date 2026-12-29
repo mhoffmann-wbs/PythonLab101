@@ -74,9 +74,9 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 10. **`files-data`**: ✅ text-files (M), ✅ csv, ✅ json (M), ✅ pathlib, ✅ re
 11. **`objects`**: ✅ objects-and-methods (M), ✅ classes-init (M), ✅ class-vs-instance-vars (M),
     ✅ inheritance-isinstance (M), ✅ reading-library-objects (C: `fit`/`predict`, `repr`, `dir`)
-12. **`functional`**: comprehensions-deep, lambda-and-key, map-filter, closures (M), generators (M)
-13. **`craft`** Robust code: raise-and-propagate (M), else-finally-custom, own-modules (`__main__`), packages-and-pip,
-    testing-and-debugging (C)
+12. **`functional`**: ✅ comprehensions-deep, ✅ lambda-and-key, ✅ map-filter, ✅ closures (M), ✅ generators (M)
+13. **`craft`** Robust code: ✅ raise-and-propagate (M), ✅ else-finally-custom, ✅ own-modules (`__main__`),
+    ✅ packages-and-pip, ✅ testing-and-debugging (C)
 14. **`ecosystem`**: numpy, pandas, matplotlib, requests (static block + parsing a JSON string: no HTTP in the
     browser), scikit-learn, choosing-a-tool (C). Each: what it is for, a typical use case, a small runnable taste
 15. **`on-your-computer`**: installing-python, scripts-and-repl, editors-vscode, jupyter, venv-and-pip
@@ -180,9 +180,9 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   - [x] 4 missions (`io`: shopping list, save a setting (JSON, `writes`); `function`: points per player (csv),
         find the times (re)) and 7 glossary terms
 
-### Phase 5 – Advanced part
+### Phase 5 – Advanced part ✅ (2026-12-29)
 
-- [ ] Chapter 11, then 12 and 13 (`own-modules` uses the harness's multi-file support) (+ missions)
+- [x] Chapter 11, then 12 and 13 (`own-modules` uses the harness's multi-file support) (+ missions)
   - [x] Chapter 11 (2026-12-29): a `class` statement traces as one step (the class body is skipped); step
         sentences name the new object `__init__` sets up, `self`, the caller (`a.add()`, or "on the same object"
         for `super().__init__`) and changed attributes (`self.count is now 0`, `Counter.total is now 1`); bound
@@ -198,10 +198,17 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         pinned; no `raise`; no lambda bound to a name (E731); 33 doc names. 3 `function` missions (leaderboard:
         tuple key with `-points`; budget: closure with `nonlocal`; batches: generator keeps the last short batch) and
         7 glossary terms
-  - [ ] Chapter 13. Platform (2026-12-29): an exception that leaves a frame uncaught reads "`check()` does not catch
+  - [x] Chapter 13 (2026-12-29). Platform: an exception that leaves a frame uncaught reads "`check()` does not catch
         the `ValueError`: its frame goes away. The exception goes on at line 7 in the `Global` frame, where the call
         was."; the line after an exception in the same frame reads "Python skips the rest of the block and jumps to
-        line 8."
+        line 8."; every run is a real module `__main__` (`sys.modules["__main__"]`, `sys.argv == ["main.py"]` while it
+        runs), so `unittest.main()` works in a panel as in a terminal. 5 modules (raise-and-propagate (M),
+        else-finally-custom, own-modules (seeded `prices.py`), packages-and-pip (seeded `shop/`; pip as static
+        text), testing-and-debugging (C)), EN/DE, claims pinned; Pyodide's `AttributeError` for a file that hides a
+        standard library module has no "consider renaming" hint (CPython's has), so the text only names it for a
+        terminal; a local `random.py` doesn't hide `random` in the panel (the harness imported it already); 17 doc
+        names. 3 `function` missions (quantity: `raise ValueError`; logbook: `finally` on every way out; not enough
+        money: own exception class) and 7 glossary terms
 
 ### Phase 6 – Closing
 
@@ -320,3 +327,14 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   wrapped around a function (lead-in to decorators)
 - `functional/generators`: reading a file's lines lazily; Fibonacci with `islice`; a filtering generator (`yield` in a
   `for` with `if`); `any(...)`/`max(...)` over a generator expression
+- `craft/raise-and-propagate`: validate records in a loop and collect the messages; `raise` in `__init__` (a negative
+  balance); `KeyError` vs. `ValueError` in a lookup function; catching at the top of a menu loop to ask again
+- `craft/else-finally-custom`: `return` inside `finally` (overrides the result, swallows the error) as a pitfall; a
+  custom exception with an extra attribute via `super().__init__(message)`; `raise … from error`; a retry loop with
+  `break` in `else`
+- `craft/own-modules`: a `config.py` of settings; `import prices as p` and why `from prices import *` is discouraged;
+  a circular import; `dir(prices)` and a module docstring
+- `craft/packages-and-pip`: relative imports (`from . import stock`); a subpackage and re-exporting names in
+  `__init__.py`; `__all__`; `pip show` and `pip freeze > requirements.txt` (chapter 15)
+- `craft/testing-and-debugging`: `assertTrue`/`assertIn`/`assertAlmostEqual` (`0.1 + 0.2`); `setUp` with a fresh cart
+  per test; writing the failing test first; bisecting a bug in a longer function

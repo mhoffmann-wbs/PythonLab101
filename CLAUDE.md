@@ -110,8 +110,8 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   (`pythonRunner`: one shared worker, created on the first Run; runs queued; a run over 5 s terminates the worker and
   the next run starts a fresh one; the clock stops while downloading packages and while `input()` waits).
   `pyodide.worker.ts` loads Pyodide from the jsDelivr CDN (it sends CORS + CORP, so it works under COEP) and runs
-  `harness.py` via `runtime.ts`: every run is `main.py` with fresh globals in a working directory holding only the
-  panel's `files`; a run with a `scope` (sandbox) is a notebook cell whose namespace carries over and whose last
+  `harness.py` via `runtime.ts`: every run is `main.py` with fresh globals (a fresh module `__main__`, so
+  `unittest.main()` works) in a working directory holding only the panel's `files`; a run with a `scope` (sandbox) is a notebook cell whose namespace carries over and whose last
   expression is printed. Errors come back as `PyError` with the traceback trimmed to the reader's own files;
   `explain.ts` explains them (EN/DE; patterns pinned in `explain.test.ts`). `input()` asks in the panel through
   shared memory (`inputChannel.ts`), which needs cross-origin isolation: COOP/COEP headers in `vite.config.ts` for

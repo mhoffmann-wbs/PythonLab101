@@ -18,6 +18,7 @@ import os
 import shutil
 import sys
 import traceback
+import types
 
 FILENAME = "main.py"
 WORK = None
@@ -209,16 +210,39 @@ def _quiet_input(prompt=""):
     return builtins.input()
 
 
-def _namespace(quiet_input=False):
-    """Fresh globals.
+def _main_module(quiet_input=False):
+    """A fresh module __main__; its __dict__ is the program's globals.
 
     exit, quit and input are replaced in a copy of the builtins, so
     they don't show up in the program's globals or dir().
     """
     read = _quiet_input if quiet_input else _echo_input
     replaced = {"exit": _exit, "quit": _exit, "input": read}
-    names = {**builtins.__dict__, **replaced}
-    return {"__name__": "__main__", "__builtins__": names}
+    main = types.ModuleType("__main__")
+    main.__builtins__ = {**builtins.__dict__, **replaced}
+    return main
+
+
+@contextlib.contextmanager
+def _running_as_main(main):
+    """sys.modules["__main__"] is the program while it runs.
+
+    So code that looks itself up there finds the program's names, as
+    in a terminal: unittest.main() finds the program's test classes.
+    sys.argv is that of `python main.py`.
+    """
+    before = sys.modules.get("__main__")
+    argv = sys.argv
+    sys.modules["__main__"] = main
+    sys.argv = [FILENAME]
+    try:
+        yield
+    finally:
+        sys.argv = argv
+        if before is None:
+            del sys.modules["__main__"]
+        else:
+            sys.modules["__main__"] = before
 
 
 def _lines(text):
@@ -284,11 +308,12 @@ def lab_run(src, scope=None, fresh=False, display=False,
     lines = src.splitlines(True)
     linecache.cache[FILENAME] = (len(src), None, lines, FILENAME)
     if scope is None:
-        ns = _namespace(quiet_input)
+        main = _main_module(quiet_input)
     else:
         if fresh or scope not in _scopes:
-            _scopes[scope] = _namespace()
-        ns = _scopes[scope]
+            _scopes[scope] = _main_module()
+        main = _scopes[scope]
+    ns = main.__dict__
     error = None
     expr = None
     try:
@@ -297,11 +322,13 @@ def lab_run(src, scope=None, fresh=False, display=False,
         body = tree.body
         if scope is not None and body and isinstance(body[-1], ast.Expr):
             last = body.pop()
-        exec(compile(tree, FILENAME, "exec"), ns)
+        with _running_as_main(main):
+            exec(compile(tree, FILENAME, "exec"), ns)
         if last is not None:
             expr = ast.get_source_segment(src, last)
             code = compile(ast.Expression(last.value), FILENAME, "eval")
-            value = eval(code, ns)
+            with _running_as_main(main):
+                value = eval(code, ns)
             if display and value is not None:
                 print(repr(value))
     except SystemExit:
@@ -313,5 +340,6 @@ def lab_run(src, scope=None, fresh=False, display=False,
         sys.stderr.flush()
     checks = []
     if error is None:
-        checks = [_check(ns, c) for c in json.loads(checks_json)]
+        with _running_as_main(main):
+            checks = [_check(ns, c) for c in json.loads(checks_json)]
     return json.dumps({"error": error, "expr": expr, "checks": checks})

@@ -1,0 +1,885 @@
+{
+	"tracer": "6a4a7ab86b86537f",
+	"traces": {
+		"raise": {
+			"spec": "872b161d65f04b48",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 13,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "read_age",
+							"line": 8,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'-4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "read_age",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'-4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "read_age",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'-4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check_age",
+							"line": 2,
+							"vars": [
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "read_age",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'-4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check_age",
+							"line": 3,
+							"vars": [
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "read_age",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'-4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "check_age",
+							"line": 3,
+							"vars": [
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": "ValueError: age cannot be negative",
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "read_age",
+							"line": 9,
+							"vars": [
+								{
+									"name": "text",
+									"value": {
+										"repr": "'-4'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "age",
+									"value": {
+										"repr": "-4",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": "ValueError: age cannot be negative",
+					"retval": null
+				},
+				{
+					"event": "exception",
+					"line": 13,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 13,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": "ValueError: age cannot be negative",
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 14,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 14,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 15,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 15,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "error",
+									"value": {
+										"ref": 3
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "ValueError",
+							"kind": "object",
+							"repr": "ValueError('age cannot be negative')"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 16,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 16,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "Problem: age cannot be negative\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "check_age",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "read_age",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "check_age",
+							"params": "(age)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "read_age",
+							"params": "(text)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "Done\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

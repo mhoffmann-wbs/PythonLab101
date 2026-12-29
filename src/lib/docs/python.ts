@@ -131,6 +131,21 @@ export const pythonDocs = {
 	'lib:datetime': ['library/datetime.html', 'datetime', 'api'],
 	'lib:collections': ['library/collections.html', 'collections', 'api'],
 	'lib:index': ['library/index.html', 'standard library index', 'guide'],
+	'lib:unittest': ['library/unittest.html', 'unittest', 'api'],
+	'unittest.TestCase': ['library/unittest.html#unittest.TestCase', 'unittest.TestCase', 'api'],
+	'unittest.TestCase.assertEqual': [
+		'library/unittest.html#unittest.TestCase.assertEqual',
+		'TestCase.assertEqual()',
+		'api'
+	],
+	'unittest.TestCase.assertRaises': [
+		'library/unittest.html#unittest.TestCase.assertRaises',
+		'TestCase.assertRaises()',
+		'api'
+	],
+	'unittest.main': ['library/unittest.html#unittest.main', 'unittest.main()', 'api'],
+	'lib:pdb': ['library/pdb.html', 'pdb', 'api'],
+	breakpoint: ['library/functions.html#breakpoint', 'breakpoint()', 'api'],
 	dir: ['library/functions.html#dir', 'dir()', 'api'],
 	ModuleNotFoundError: [
 		'library/exceptions.html#ModuleNotFoundError',
@@ -319,6 +334,16 @@ export const pythonDocs = {
 	'tutorial:sets': ['tutorial/datastructures.html#sets', 'Sets', 'guide'],
 	'tutorial:dictionaries': ['tutorial/datastructures.html#dictionaries', 'Dictionaries', 'guide'],
 	'tutorial:modules': ['tutorial/modules.html', 'Modules', 'guide'],
+	'tutorial:modules-as-scripts': [
+		'tutorial/modules.html#executing-modules-as-scripts',
+		'Executing modules as scripts',
+		'guide'
+	],
+	'lib:__main__': ['library/__main__.html', '__main__', 'api'],
+	'lib:statistics': ['library/statistics.html', 'statistics', 'api'],
+	'tutorial:packages': ['tutorial/modules.html#packages', 'Packages', 'guide'],
+	'tutorial:venv': ['tutorial/venv.html', 'Virtual environments and packages', 'guide'],
+	installing: ['installing/index.html', 'Installing Python modules', 'guide'],
 	'tutorial:files': [
 		'tutorial/inputoutput.html#reading-and-writing-files',
 		'Reading and writing files',
@@ -367,6 +392,17 @@ export const pythonDocs = {
 		'Handling exceptions',
 		'guide'
 	],
+	'tutorial:cleanup': [
+		'tutorial/errors.html#defining-clean-up-actions',
+		'Defining clean-up actions',
+		'guide'
+	],
+	'tutorial:user-exceptions': [
+		'tutorial/errors.html#user-defined-exceptions',
+		'User-defined exceptions',
+		'guide'
+	],
+	'tutorial:raising': ['tutorial/errors.html#raising-exceptions', 'Raising exceptions', 'guide'],
 	'tutorial:if': ['tutorial/controlflow.html#if-statements', 'if statements', 'guide'],
 	'tutorial:for': ['tutorial/controlflow.html#for-statements', 'for statements', 'guide'],
 	'tutorial:range': [
@@ -508,6 +544,11 @@ export const pythonDocs = {
 	],
 	'reference:subscriptions': ['reference/expressions.html#subscriptions', 'Subscriptions', 'guide'],
 	'reference:slicings': ['reference/expressions.html#slicings', 'Slicings', 'guide'],
+	'reference:raise': [
+		'reference/simple_stmts.html#the-raise-statement',
+		'The raise statement',
+		'guide'
+	],
 	'reference:del': ['reference/simple_stmts.html#the-del-statement', 'The del statement', 'guide'],
 	'reference:try': [
 		'reference/compound_stmts.html#the-try-statement',

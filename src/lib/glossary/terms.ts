@@ -437,8 +437,8 @@ export const terms: GlossaryTerm[] = [
 			en: 'A bug is a mistake that makes a program do the wrong thing; debugging is finding and fixing it, for example by tracing the program by hand or with print().',
 			de: 'Ein Bug ist ein Fehler, durch den ein Programm das Falsche tut; Debugging heißt, ihn zu finden und zu beheben, etwa indem du das Programm von Hand oder mit print() verfolgst.'
 		},
-		modules: ['decisions/debugging-by-hand'],
-		docs: ['print']
+		modules: ['decisions/debugging-by-hand', 'craft/testing-and-debugging'],
+		docs: ['print', 'lib:pdb']
 	},
 	{
 		id: 'while-loop',
@@ -875,7 +875,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'An exception ends the function where it is raised and passes to its caller, then to that caller, until something handles it or it reaches the top and the program stops with a traceback.',
 			de: 'Eine Exception beendet die Funktion, in der sie ausgelöst wird, und geht an deren Aufrufer, dann an dessen Aufrufer, bis etwas sie behandelt oder sie oben ankommt und das Programm mit einem Traceback stoppt.'
 		},
-		modules: ['errors/exceptions-intro'],
+		modules: ['errors/exceptions-intro', 'craft/raise-and-propagate'],
 		docs: ['tutorial:exceptions'],
 		see: ['runtime-error', 'call-stack', 'try-except']
 	},
@@ -930,7 +930,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'A file of Python code with names in it: functions, values and more. import math binds the name math to the module, and math.pi reaches a name inside it.',
 			de: 'Eine Datei mit Python-Code und Namen darin: Funktionen, Werte und mehr. import math bindet den Namen math an das Modul, und math.pi erreicht einen Namen darin.'
 		},
-		modules: ['stdlib/import-and-namespaces'],
+		modules: ['stdlib/import-and-namespaces', 'craft/own-modules'],
 		docs: ['tutorial:modules', 'glossary:module'],
 		see: ['import', 'namespace', 'standard-library']
 	},
@@ -1240,6 +1240,83 @@ export const terms: GlossaryTerm[] = [
 		modules: ['functional/generators', 'functional/comprehensions-deep'],
 		docs: ['glossary:generator-expression', 'tutorial:generator-expressions'],
 		see: ['generator', 'list-comprehension']
+	},
+	{
+		id: 'raise',
+		term: { en: 'raise', de: 'raise' },
+		definition: {
+			en: 'raise ValueError("age cannot be negative") creates an exception object with that message and ends the function at once. The exception then passes from caller to caller until an except catches it.',
+			de: 'raise ValueError("age cannot be negative") erzeugt ein Exception-Objekt mit dieser Meldung und beendet die Funktion sofort. Die Exception geht dann von Aufrufer zu Aufrufer, bis ein except sie abfängt.'
+		},
+		modules: ['craft/raise-and-propagate'],
+		docs: ['reference:raise', 'tutorial:raising'],
+		see: ['exception-propagation', 'try-except', 'custom-exception']
+	},
+	{
+		id: 'else-finally',
+		term: { en: 'else and finally', de: 'else und finally' },
+		definition: {
+			en: 'Two more parts of a try statement: else runs only if the try block raised nothing, finally runs in every case, even after an exception nobody catches and after a return in the try block.',
+			de: 'Zwei weitere Teile einer try-Anweisung: else läuft nur, wenn der try-Block nichts ausgelöst hat, finally läuft in jedem Fall, auch nach einer Exception, die niemand abfängt, und nach einem return im try-Block.'
+		},
+		modules: ['craft/else-finally-custom'],
+		docs: ['reference:try', 'tutorial:cleanup'],
+		see: ['try-except']
+	},
+	{
+		id: 'custom-exception',
+		term: { en: 'custom exception', de: 'eigene Exception' },
+		definition: {
+			en: 'A class of your own that inherits from Exception, such as class OutOfStockError(Exception). You raise it like any other, and except catches it by its name or by a base class.',
+			de: 'Eine eigene Klasse, die von Exception erbt, etwa class OutOfStockError(Exception). Du löst sie aus wie jede andere, und except fängt sie über ihren Namen oder über eine Basisklasse.'
+		},
+		modules: ['craft/else-finally-custom'],
+		docs: ['tutorial:user-exceptions', 'Exception'],
+		see: ['exception-hierarchy', 'raise']
+	},
+	{
+		id: 'main-guard',
+		term: { en: 'if __name__ == "__main__":', de: 'if __name__ == "__main__":' },
+		definition: {
+			en: '__name__ is "__main__" in the file you run and the module\'s own name in a file that is imported. So the code under this line runs only when the file is started directly, not on import.',
+			de: '__name__ ist "__main__" in der Datei, die du startest, und der eigene Name des Moduls in einer importierten Datei. Der Code unter dieser Zeile läuft also nur, wenn die Datei direkt gestartet wird, nicht beim Import.'
+		},
+		modules: ['craft/own-modules', 'craft/testing-and-debugging'],
+		docs: ['lib:__main__', 'tutorial:modules-as-scripts'],
+		see: ['module', 'import']
+	},
+	{
+		id: 'package',
+		term: { en: 'package', de: 'Paket' },
+		definition: {
+			en: 'A folder of modules with a file __init__.py in it. import shop.prices imports the module prices from the folder shop; __init__.py runs once, on the first import.',
+			de: 'Ein Ordner mit Modulen und einer Datei __init__.py darin. import shop.prices importiert das Modul prices aus dem Ordner shop; __init__.py läuft einmal, beim ersten Import.'
+		},
+		modules: ['craft/packages-and-pip'],
+		docs: ['tutorial:packages'],
+		see: ['module', 'pip']
+	},
+	{
+		id: 'pip',
+		term: { en: 'pip and PyPI', de: 'pip und PyPI' },
+		definition: {
+			en: 'pip installs packages other people wrote from the Python Package Index (PyPI). You type python -m pip install requests in a terminal, not in Python code.',
+			de: 'pip installiert Pakete, die andere geschrieben haben, aus dem Python Package Index (PyPI). Du tippst python -m pip install requests in ein Terminal, nicht in Python-Code.'
+		},
+		modules: ['craft/packages-and-pip'],
+		docs: ['installing', 'tutorial:venv'],
+		see: ['package']
+	},
+	{
+		id: 'unit-test',
+		term: { en: 'test (unittest)', de: 'Test (unittest)' },
+		definition: {
+			en: 'Code that calls a function with inputs whose answers you know and checks the results. With unittest, each test_ method of a TestCase class is one test, and assertEqual shows both values when they differ.',
+			de: 'Code, der eine Funktion mit Eingaben aufruft, deren Antworten du kennst, und die Ergebnisse prüft. Mit unittest ist jede test_-Methode einer TestCase-Klasse ein Test, und assertEqual zeigt beide Werte, wenn sie sich unterscheiden.'
+		},
+		modules: ['craft/testing-and-debugging'],
+		docs: ['lib:unittest', 'unittest.main'],
+		see: ['assert', 'debugging']
 	}
 ];
 

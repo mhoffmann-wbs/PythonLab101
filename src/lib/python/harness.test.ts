@@ -34,6 +34,26 @@ describe.skipIf(!hasVenvPython())('harness', () => {
 		expect([a.stdout, b.stdout]).toEqual(['1\n', '2\n']);
 	});
 
+	it('runs the program as the module __main__ with argv ["main.py"], as a terminal does', () => {
+		const [own, after] = runPrograms([
+			{
+				code: 'import sys\nx = 5\nprint(sys.modules["__main__"].x, sys.argv)',
+				scope: 'cells'
+			},
+			{ code: 'import sys\nprint(hasattr(sys.modules["__main__"], "x"))' }
+		]);
+		expect(own!.stdout).toBe("5 ['main.py']\n");
+		expect(after!.stdout).toBe('False\n');
+		const tests = runPrograms([
+			{
+				code: 'import unittest\n\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        pass\n\n\nunittest.main()\nprint("no")'
+			}
+		])[0]!;
+		expect(tests.error).toBeNull();
+		expect(tests.stdout).toBe('');
+		expect(tests.stderr).toMatch(/^Ran 1 test in .*\n\nOK\n$/m);
+	});
+
 	it('reports a syntax error with its line, before anything runs', () => {
 		const r = runProgram('print("a")\nprint("b"');
 		expect(r.stdout).toBe('');

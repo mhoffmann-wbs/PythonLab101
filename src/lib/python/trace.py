@@ -1,9 +1,9 @@
 # Memory step-through: runs code as main.py under sys.settrace and
 # records, before every line and at every return, yield and exception,
 # the call frames and the heap objects they reach. Loaded into
-# harness.py's namespace (it uses FILENAME, _namespace and _error). The
-# JSON shape is python/traceTypes.ts. Grown from PCAP_prep's pcap_trace
-# and its _Values.
+# harness.py's namespace (it uses FILENAME, _main_module,
+# _running_as_main and _error). The JSON shape is python/traceTypes.ts.
+# Grown from PCAP_prep's pcap_trace and its _Values.
 import dis
 import inspect
 import types
@@ -292,7 +292,8 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
     lines = src.splitlines(True)
     linecache.cache[FILENAME] = (len(src), None, lines, FILENAME)
     max_steps = min(max_steps, MAX_STEPS)
-    scope = _namespace()
+    main = _main_module()
+    scope = main.__dict__
     heap = _Heap(heap_all)
     frame_ids = {}
     frame_keep = []  # keeps traced frames alive: no id() reuse
@@ -381,7 +382,8 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
     try:
         code = compile(src, FILENAME, "exec")
         sys.settrace(tracer)
-        exec(code, scope)
+        with _running_as_main(main):
+            exec(code, scope)
     except _TraceLimit:
         truncated = True
     except SystemExit:
