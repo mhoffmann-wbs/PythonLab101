@@ -123,6 +123,27 @@ describe.skipIf(!hasVenvPython())('step helpers on classes and objects', () => {
 	});
 });
 
+describe.skipIf(!hasVenvPython())('step helpers on a method called from a method', () => {
+	const [sub] = traceSnippets([
+		{
+			code:
+				'class Shape:\n    def __init__(self, name):\n        self.name = name\n\n\n' +
+				'class Square(Shape):\n    def __init__(self, side):\n' +
+				'        super().__init__("square")\n        self.side = side\n\n\nsq = Square(3)'
+		}
+	]);
+
+	it('super().__init__ runs on the same object, not on a name from an outer frame', () => {
+		const i = sub.steps.findIndex((s) => s.frames.length === 3);
+		expect(describeStep(sub, i, 'en')[0]).toBe(
+			'`__init__()` is called on the same Square object: a new frame holds its names, and `self` points to that object again.'
+		);
+		expect(describeStep(sub, i, 'de')[0]).toBe(
+			'`__init__()` wird auf demselben Square-Objekt aufgerufen: Ein neuer Frame hält ihre Namen, und `self` zeigt wieder auf dieses Objekt.'
+		);
+	});
+});
+
 describe('codeParts', () => {
 	it('splits backtick spans into code parts', () => {
 		expect(codeParts('`b` points to `a`.')).toEqual([

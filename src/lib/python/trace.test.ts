@@ -119,6 +119,26 @@ describe.skipIf(!hasVenvPython())('trace.py', () => {
 		expect(vars(init).self).toEqual(vars(end).d);
 	});
 
+	it('draws a method of a built-in type, bound to its object, as a method', () => {
+		const [t] = traceSnippets([
+			{ code: 'items = [3]\nadd = items.append\nshout = "hi".upper\nn = len' }
+		]);
+		const last = t!.steps.at(-1)!;
+		const get = (name: string) => {
+			const v = last.frames[0]!.vars.find((b) => b.name === name)!.value;
+			return 'ref' in v ? last.heap.find((o) => o.id === v.ref) : v;
+		};
+		const items = get('items') as { id: number };
+		expect(get('add')).toMatchObject({
+			kind: 'method',
+			name: 'append',
+			self: { ref: items.id },
+			function: { repr: 'list.append' }
+		});
+		expect(get('shout')).toMatchObject({ kind: 'method', self: { repr: "'hi'" } });
+		expect(get('n')).toMatchObject({ kind: 'function', name: 'len', builtin: true });
+	});
+
 	it('echoes the line input() read into the output', () => {
 		expect(ask.steps.map((s) => s.out)).toEqual(['', 'Name? ada\n', 'ADA\n']);
 	});

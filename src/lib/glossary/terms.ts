@@ -78,8 +78,8 @@ export const terms: GlossaryTerm[] = [
 			en: 'A value in memory. Every value in Python is an object with a type; names point to objects, and two names can point to the same one.',
 			de: 'Ein Wert im Speicher. Jeder Wert in Python ist ein Objekt mit einem Typ; Namen zeigen auf Objekte, und zwei Namen können auf dasselbe zeigen.'
 		},
-		modules: ['values/variables-and-names'],
-		docs: ['reference:objects'],
+		modules: ['values/variables-and-names', 'objects/objects-and-methods'],
+		docs: ['reference:objects', 'glossary:object'],
 		see: ['variable', 'type']
 	},
 	{
@@ -612,8 +612,8 @@ export const terms: GlossaryTerm[] = [
 			en: 'A function that belongs to an object and is called with a dot, such as items.append(4). Many list methods change the list and return None.',
 			de: 'Eine Funktion, die zu einem Objekt gehört und mit einem Punkt aufgerufen wird, etwa items.append(4). Viele Listenmethoden ändern die Liste und geben None zurück.'
 		},
-		modules: ['text/string-methods', 'lists/list-mutation', 'lists/sort-and-search'],
-		docs: ['types:str-methods', 'tutorial:more-on-lists'],
+		modules: ['text/string-methods', 'lists/list-mutation', 'objects/objects-and-methods'],
+		docs: ['types:str-methods', 'tutorial:more-on-lists', 'glossary:method'],
 		see: ['function-call']
 	},
 	{
@@ -1075,6 +1075,94 @@ export const terms: GlossaryTerm[] = [
 		},
 		modules: ['files-data/re'],
 		docs: ['lib:re', 'howto:regex']
+	},
+	{
+		id: 'class',
+		term: { en: 'class', de: 'Klasse' },
+		definition: {
+			en: 'A type you define yourself with the class statement: it bundles data (attributes) and the functions that work on it (methods). Calling the class, such as Account("Ada", 50), makes a new object of that type.',
+			de: 'Ein Typ, den du selbst mit der class-Anweisung definierst: Er bündelt Daten (Attribute) und die Funktionen, die mit ihnen arbeiten (Methoden). Ein Aufruf der Klasse, etwa Account("Ada", 50), erzeugt ein neues Objekt dieses Typs.'
+		},
+		modules: ['objects/classes-init'],
+		docs: ['tutorial:classes', 'reference:class', 'glossary:class'],
+		see: ['instance', 'method', 'type']
+	},
+	{
+		id: 'instance',
+		term: { en: 'instance', de: 'Instanz' },
+		definition: {
+			en: 'An object made from a class. Every instance has its own attributes, so changing one instance leaves the others alone. type(obj) names its class.',
+			de: 'Ein Objekt, das aus einer Klasse erzeugt wurde. Jede Instanz hat eigene Attribute, eine Änderung an einer Instanz lässt die anderen also unberührt. type(obj) nennt ihre Klasse.'
+		},
+		modules: ['objects/classes-init', 'objects/class-vs-instance-vars'],
+		docs: ['tutorial:instance-objects'],
+		see: ['class', 'attribute']
+	},
+	{
+		id: 'attribute',
+		term: { en: 'attribute', de: 'Attribut' },
+		definition: {
+			en: 'A name that belongs to an object, read and set with a dot: acc.balance, (3 + 4j).real. Methods are attributes too; dir(obj) lists the names an object has.',
+			de: 'Ein Name, der zu einem Objekt gehört, gelesen und gesetzt mit einem Punkt: acc.balance, (3 + 4j).real. Auch Methoden sind Attribute; dir(obj) listet die Namen, die ein Objekt hat.'
+		},
+		modules: ['objects/objects-and-methods', 'objects/classes-init'],
+		docs: ['glossary:attribute', 'reference:attribute-references', 'dir'],
+		see: ['method', 'instance']
+	},
+	{
+		id: 'self',
+		term: { en: 'self', de: 'self' },
+		definition: {
+			en: 'The first parameter of a method: the object the method was called on. acc.deposit(20) runs Account.deposit(acc, 20), so inside, self is acc and self.balance is its attribute.',
+			de: 'Der erste Parameter einer Methode: das Objekt, auf dem die Methode aufgerufen wurde. acc.deposit(20) führt Account.deposit(acc, 20) aus, darin ist self also acc und self.balance sein Attribut.'
+		},
+		modules: ['objects/classes-init'],
+		docs: ['tutorial:random-remarks', 'tutorial:method-objects'],
+		see: ['method', 'init']
+	},
+	{
+		id: 'init',
+		term: { en: '__init__', de: '__init__' },
+		definition: {
+			en: 'The method Python calls by itself right after it made a new instance, with the arguments given to the class. It sets the starting attributes on self and returns None.',
+			de: 'Die Methode, die Python von selbst aufruft, gleich nachdem es eine neue Instanz erzeugt hat, mit den Argumenten, die der Klasse übergeben wurden. Sie setzt die Startattribute an self und gibt None zurück.'
+		},
+		modules: ['objects/classes-init'],
+		docs: ['object.__init__', 'tutorial:class-objects'],
+		see: ['self', 'special-method']
+	},
+	{
+		id: 'class-variable',
+		term: { en: 'class variable', de: 'Klassenvariable' },
+		definition: {
+			en: 'A name assigned in the class body: it lives once, on the class, and every instance finds it unless the instance has its own attribute of that name. A list there is shared by all instances.',
+			de: 'Ein Name, der im Klassenkörper zugewiesen wird: Es gibt ihn einmal, an der Klasse, und jede Instanz findet ihn, außer sie hat selbst ein Attribut dieses Namens. Eine Liste dort teilen sich alle Instanzen.'
+		},
+		modules: ['objects/class-vs-instance-vars'],
+		docs: ['tutorial:class-instance-variables'],
+		see: ['instance', 'alias']
+	},
+	{
+		id: 'inheritance',
+		term: { en: 'inheritance (subclass)', de: 'Vererbung (Unterklasse)' },
+		definition: {
+			en: "class Square(Rectangle): makes a subclass that has every method of its base class and can add or override methods. super().__init__(…) runs the base class's __init__. isinstance(obj, Rectangle) is True for a Square too.",
+			de: 'class Square(Rectangle): erzeugt eine Unterklasse, die jede Methode ihrer Basisklasse hat und Methoden ergänzen oder überschreiben kann. super().__init__(…) führt das __init__ der Basisklasse aus. isinstance(obj, Rectangle) ist auch für ein Square True.'
+		},
+		modules: ['objects/inheritance-isinstance'],
+		docs: ['tutorial:inheritance', 'super', 'isinstance'],
+		see: ['class', 'exception-hierarchy']
+	},
+	{
+		id: 'special-method',
+		term: { en: 'special method (__repr__, __str__)', de: 'Spezialmethode (__repr__, __str__)' },
+		definition: {
+			en: 'A method with two underscores on each side that Python calls by itself: __init__ when an object is made, __repr__ for repr() and the REPL, __str__ for print() and str(). Without __str__, print uses __repr__.',
+			de: 'Eine Methode mit zwei Unterstrichen auf jeder Seite, die Python von selbst aufruft: __init__, wenn ein Objekt entsteht, __repr__ für repr() und die REPL, __str__ für print() und str(). Ohne __str__ nimmt print __repr__.'
+		},
+		modules: ['objects/reading-library-objects'],
+		docs: ['reference:special-methods', 'object.__repr__', 'object.__str__'],
+		see: ['init', 'class']
 	}
 ];
 

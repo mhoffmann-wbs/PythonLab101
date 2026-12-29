@@ -1,0 +1,2484 @@
+{
+	"tracer": "56cb053ebb7eb871",
+	"traces": {
+		"square": {
+			"spec": "4d49d376c80a387c",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 21,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 21,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 14,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 21,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "__init__",
+							"line": 14,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 21,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "__init__",
+							"line": 14,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "__init__",
+							"line": 3,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 21,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "__init__",
+							"line": 14,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						},
+						{
+							"id": 3,
+							"name": "__init__",
+							"line": 3,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "None",
+						"type": "NoneType"
+					}
+				},
+				{
+					"event": "line",
+					"line": 15,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 21,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "__init__",
+							"line": 15,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 15,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 21,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "__init__",
+							"line": 15,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "None",
+						"type": "NoneType"
+					}
+				},
+				{
+					"event": "line",
+					"line": 22,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 22,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 22,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						},
+						{
+							"id": 4,
+							"name": "describe",
+							"line": 9,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 22,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						},
+						{
+							"id": 4,
+							"name": "describe",
+							"line": 9,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "'a square'",
+						"type": "str"
+					}
+				},
+				{
+					"event": "line",
+					"line": 23,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 23,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "a square\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 18,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 23,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						},
+						{
+							"id": 5,
+							"name": "area",
+							"line": 18,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 18,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 23,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						},
+						{
+							"id": 5,
+							"name": "area",
+							"line": 18,
+							"vars": [
+								{
+									"name": "self",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"repr": "9",
+						"type": "int"
+					}
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "Shape",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "Square",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "sq",
+									"value": {
+										"ref": 9
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "type",
+							"kind": "class",
+							"name": "Shape",
+							"bases": [],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "describe",
+									"value": {
+										"ref": 4
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.__init__",
+							"params": "(self, name)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 3,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 4,
+							"type": "function",
+							"kind": "function",
+							"name": "Shape.describe",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 5,
+							"type": "type",
+							"kind": "class",
+							"name": "Square",
+							"bases": [
+								"Shape"
+							],
+							"attrs": [
+								{
+									"name": "__init__",
+									"value": {
+										"ref": 6
+									}
+								},
+								{
+									"name": "area",
+									"value": {
+										"ref": 8
+									}
+								}
+							]
+						},
+						{
+							"id": 6,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.__init__",
+							"params": "(self, side)",
+							"builtin": false,
+							"defaults": [],
+							"closure": [
+								{
+									"name": "__class__",
+									"value": {
+										"ref": 7
+									}
+								}
+							]
+						},
+						{
+							"id": 7,
+							"type": "cell",
+							"kind": "cell",
+							"value": {
+								"ref": 5
+							}
+						},
+						{
+							"id": 8,
+							"type": "function",
+							"kind": "function",
+							"name": "Square.area",
+							"params": "(self)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 9,
+							"type": "Square",
+							"kind": "instance",
+							"cls": {
+								"ref": 5
+							},
+							"attrs": [
+								{
+									"name": "name",
+									"value": {
+										"repr": "'square'",
+										"type": "str"
+									}
+								},
+								{
+									"name": "side",
+									"value": {
+										"repr": "3",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"out": "9\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
+		}
+	}
+}

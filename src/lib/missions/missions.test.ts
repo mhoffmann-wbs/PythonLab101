@@ -24,8 +24,8 @@ describe('missions', () => {
 		}
 	});
 
-	it('cover chapters 0–3 and 7 (Phase 2)', () => {
-		for (const c of ['start', 'values', 'decisions', 'loops', 'functions'])
+	it('cover every chapter built so far (0–11)', () => {
+		for (const c of chapters.slice(0, 12).map((ch) => ch.id))
 			expect(missionsOf(c).length, c).toBeGreaterThanOrEqual(2);
 	});
 

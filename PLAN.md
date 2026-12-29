@@ -72,8 +72,8 @@ step-through → Python panel → `<Predict>` / `<TryThis>` → common mistakes 
 8. **`errors`**: ✅ exceptions-intro (C), ✅ try-except, ✅ exception-hierarchy, ✅ defensive-input (C, `assert`)
 9. **`stdlib`**: ✅ import-and-namespaces (M), ✅ math, ✅ random, ✅ datetime, ✅ collections-module
 10. **`files-data`**: ✅ text-files (M), ✅ csv, ✅ json (M), ✅ pathlib, ✅ re
-11. **`objects`**: objects-and-methods (M), classes-init (M), class-vs-instance-vars (M), inheritance-isinstance (M),
-    reading-library-objects (C: `fit`/`predict`, `repr`, `dir`)
+11. **`objects`**: ✅ objects-and-methods (M), ✅ classes-init (M), ✅ class-vs-instance-vars (M),
+    ✅ inheritance-isinstance (M), ✅ reading-library-objects (C: `fit`/`predict`, `repr`, `dir`)
 12. **`functional`**: comprehensions-deep, lambda-and-key, map-filter, closures (M), generators (M)
 13. **`craft`** Robust code: raise-and-propagate (M), else-finally-custom, own-modules (`__main__`), packages-and-pip,
     testing-and-debugging (C)
@@ -183,6 +183,13 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 ### Phase 5 – Advanced part
 
 - [ ] Chapter 11, then 12 and 13 (`own-modules` uses the harness's multi-file support) (+ missions)
+  - [x] Chapter 11 (2026-12-29): a `class` statement traces as one step (the class body is skipped); step
+        sentences name the new object `__init__` sets up, `self`, the caller (`a.add()`, or "on the same object"
+        for `super().__init__`) and changed attributes (`self.count is now 0`, `Counter.total is now 1`); bound
+        methods of built-in types are drawn as methods (`self`, `str.upper`); 21 doc names. 5 modules, EN/DE,
+        claims pinned; no `raise`, lambda or generators (chapters 12, 13)
+  - [x] Chapter 11 missions (3 `function`: step counter, two carts (shared class list), square is a rectangle
+        (`super`, `__repr__`); checks share one namespace, so `(c := StepCounter(1000))` keeps `c`) and 8 glossary terms
 
 ### Phase 6 – Closing
 
@@ -284,3 +291,11 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - `files-data/pathlib`: `with_suffix`; `rglob`; `Path.unlink()`; `shutil` copy/move; `os.path` as the older style.
 - `files-data/re`: named groups and `groupdict()`; `re.compile`; `re.split`; `re.IGNORECASE`; `\b`; alternation `|`;
   `re.finditer`; `\D`, `\W`, `\S`; a date-validation mission with `fullmatch`.
+
+- `objects/objects-and-methods`: chaining `text.strip().lower().split()`; `(3).bit_length()`; `id()` before and after
+  a list method vs. a str method
+- `objects/classes-init`: default arguments in `__init__` (`balance=0`); a method that calls another through `self`
+- `objects/class-vs-instance-vars`: an upper-case class constant (`MAX_SIZE`); `getattr`/`setattr` follow the same lookup
+- `objects/inheritance-isinstance`: an override that extends the parent via `super().describe()`; `isinstance` with a
+  tuple; `bool` is a subclass of `int`
+- `objects/reading-library-objects`: `__eq__` for two equal points; configure in `__init__` vs. learn in `fit`

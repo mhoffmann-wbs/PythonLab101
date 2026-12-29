@@ -244,6 +244,50 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		).toBe("3 ['3', '12'] None # and #");
 	});
 
+	it('class, instance, attribute, self, __init__: each instance has its own attributes', () => {
+		const account =
+			'class Account:\n    def __init__(self, owner, balance):\n        self.owner = owner\n' +
+			'        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n\n\n';
+		expect(
+			py(
+				account +
+					'acc = Account("Ada", 50)\nother = Account("Bob", 10)\nacc.deposit(20)\n' +
+					'Account.deposit(acc, 5)\nprint(acc.balance, other.balance, type(acc).__name__)\n' +
+					'print(acc.__init__("Cy", 0), (3 + 4j).real, "balance" in dir(acc))'
+			)
+		).toBe('75 10 Account\nNone 3.0 True');
+	});
+
+	it('class variable: one value on the class; a list there is shared; an instance can shadow it', () => {
+		expect(
+			py(
+				'class Dog:\n    kind = "dog"\n    tricks = []\n\n\na = Dog()\nb = Dog()\n' +
+					'a.tricks.append("sit")\nb.kind = "wolf"\nprint(a.kind, b.kind, Dog.kind, b.tricks)'
+			)
+		).toBe("dog wolf dog ['sit']");
+	});
+
+	it('inheritance: methods are inherited, super().__init__ runs the base, isinstance counts subclasses', () => {
+		expect(
+			py(
+				'class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n' +
+					'    def area(self):\n        return self.w * self.h\n\n\n' +
+					'class Square(Rectangle):\n    def __init__(self, side):\n        super().__init__(side, side)\n\n\n' +
+					'print(Square(3).area(), isinstance(Square(3), Rectangle))'
+			)
+		).toBe('9 True');
+	});
+
+	it('special methods: print uses __str__, repr and containers use __repr__, print falls back to __repr__', () => {
+		expect(
+			py(
+				'class T:\n    def __repr__(self):\n        return "T()"\n\n    def __str__(self):\n        return "a T"\n\n\n' +
+					'class R:\n    def __repr__(self):\n        return "R()"\n\n\n' +
+					'print(T(), repr(T()), [T()], str(T()), R())'
+			)
+		).toBe('a T T() [T()] a T R()');
+	});
+
 	it('input(): returns a string, even for digits', () => {
 		expect(runSnippet('x = input("? ")\nprint(type(x).__name__)', { stdin: '36\n' })).toBe(
 			'? str\n'

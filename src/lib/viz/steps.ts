@@ -192,10 +192,15 @@ function enteredText(trace: Trace, index: number, f: TraceFrame, lang: Lang): st
 			return lang === 'en'
 				? `A new ${noun(o, lang)} is made, and \`__init__()\` is called to set it up: \`self\` points to it.`
 				: `Ein neues ${noun(o, lang)} entsteht, und \`__init__()\` wird aufgerufen, um es einzurichten: \`self\` zeigt darauf.`;
-		const owner = step.frames
-			.filter((g) => g.id !== f.id)
+		// Name the object as the caller does: the frame below this one first, then outer frames.
+		const outer = step.frames.slice(0, step.frames.indexOf(f)).reverse();
+		const owner = outer
 			.flatMap((g) => g.vars)
 			.find((b) => 'ref' in b.value && b.value.ref === o.id)?.name;
+		if (owner === 'self')
+			return lang === 'en'
+				? `\`${f.name}()\` is called on the same ${noun(o, lang)}: a new frame holds its names, and \`self\` points to that object again.`
+				: `\`${f.name}()\` wird auf demselben ${noun(o, lang)} aufgerufen: Ein neuer Frame hält ihre Namen, und \`self\` zeigt wieder auf dieses Objekt.`;
 		if (owner)
 			return lang === 'en'
 				? `\`${owner}.${f.name}()\` is called: a new frame holds its names, and \`self\` points to the same ${noun(o, lang)} as \`${owner}\`.`

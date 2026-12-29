@@ -171,6 +171,20 @@ class _Heap:
         if isinstance(v, types.FunctionType):
             return self.function(v)
         builtin = (types.BuiltinFunctionType, types.BuiltinMethodType)
+        owner = getattr(v, "__self__", None)
+        bound = owner is not None and not isinstance(owner, types.ModuleType)
+        if isinstance(v, builtin) and bound:
+            # word.upper: a method of a built-in type, bound to word.
+            cls = owner if isinstance(owner, type) else type(owner)
+            return {
+                "kind": "method",
+                "name": v.__name__,
+                "self": self.value(owner),
+                "function": {
+                    "repr": f"{cls.__name__}.{v.__name__}",
+                    "type": "method_descriptor",
+                },
+            }
         if isinstance(v, builtin):
             return {
                 "kind": "function",
