@@ -1,5 +1,5 @@
 {
-	"tracer": "eacfed85aff1c951",
+	"tracer": "36909be29adaa9d4",
 	"traces": {
 		"total": {
 			"spec": "f2c4dd91133def61",
@@ -44,7 +44,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						}
 					],
@@ -83,7 +85,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						}
 					],
@@ -128,7 +132,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -186,7 +192,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -244,7 +252,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -302,7 +312,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -360,7 +372,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -418,7 +432,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -476,7 +492,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{
@@ -534,7 +552,9 @@
 							"type": "type",
 							"kind": "class",
 							"name": "Path",
-							"bases": ["PurePath"],
+							"bases": [
+								"PurePath"
+							],
 							"attrs": []
 						},
 						{

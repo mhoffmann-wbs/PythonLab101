@@ -78,6 +78,51 @@ describe.skipIf(!hasVenvPython())('step helpers on real traces', () => {
 	});
 });
 
+describe.skipIf(!hasVenvPython())('step helpers on classes and objects', () => {
+	const [obj] = traceSnippets([
+		{
+			code:
+				'class Counter:\n    total = 0\n\n    def __init__(self, start):\n' +
+				'        self.count = start\n        self.log = []\n        Counter.total += 1\n\n' +
+				'    def add(self, n):\n        self.count += n\n\n\na = Counter(0)\na.add(5)'
+		}
+	]);
+	const texts = (lang: 'en' | 'de') => obj.steps.map((_, i) => describeStep(obj, i, lang));
+
+	it('a class statement is one step: the class body is not traced', () => {
+		expect(obj.steps.map((s) => s.line)).toEqual([1, 13, 5, 6, 7, 7, 14, 10, 10, null]);
+		expect(obj.steps.every((s) => s.frames.every((f) => f.name !== 'Counter'))).toBe(true);
+	});
+
+	it('names the new object, self, and the attributes that change', () => {
+		expect(texts('en')).toEqual([
+			['The program starts. Line 1 runs first.'],
+			['`Counter` now points to a new class.', 'Next: line 13.'],
+			[
+				'A new Counter object is made, and `__init__()` is called to set it up: `self` points to it.',
+				'Next: line 5.'
+			],
+			['`self.count` is now `0`.', 'Next: line 6.'],
+			['`self.log` now points to a new list.', 'Next: line 7.'],
+			['`Counter.total` is now `1`.', '`__init__()` returns `None`; its frame goes away.'],
+			['`a` now points to a Counter object.', 'Next: line 14.'],
+			[
+				'`a.add()` is called: a new frame holds its names, and `self` points to the same Counter object as `a`.',
+				'Next: line 10.'
+			],
+			['`self.count` is now `5`.', '`add()` returns `None`; its frame goes away.'],
+			['The program has finished.']
+		]);
+		expect(texts('de')[2]![0]).toBe(
+			'Ein neues Counter-Objekt entsteht, und `__init__()` wird aufgerufen, um es einzurichten: `self` zeigt darauf.'
+		);
+		expect(texts('de')[7]![0]).toBe(
+			'`a.add()` wird aufgerufen: Ein neuer Frame hält ihre Namen, und `self` zeigt auf dasselbe Counter-Objekt wie `a`.'
+		);
+		expect(texts('de')[5]![0]).toBe('`Counter.total` ist jetzt `1`.');
+	});
+});
+
 describe('codeParts', () => {
 	it('splits backtick spans into code parts', () => {
 		expect(codeParts('`b` points to `a`.')).toEqual([

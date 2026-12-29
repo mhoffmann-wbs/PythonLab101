@@ -2,7 +2,7 @@
 // means in one or two sentences, what changed since the previous step, and the output so far.
 // Sentences mark code with `backticks` (StepPlayer renders them as <code>).
 import type { Lang } from '#lib/i18n/langs.ts';
-import type { HeapObject, Trace, TraceStep, Value } from '#lib/python/traceTypes.ts';
+import type { HeapObject, Trace, TraceFrame, TraceStep, Value } from '#lib/python/traceTypes.ts';
 
 /** Key of a name in a frame, stable across steps: `${frameId}:${name}`. */
 export const bindingKey = (frameId: number, name: string) => `${frameId}:${name}`;
@@ -146,6 +146,66 @@ function valueText(step: TraceStep, value: Value, name: string, isNew: boolean, 
 	return `${article(o, false, lang)} ${noun(o, lang)}`;
 }
 
+/** Names (innermost frame first) that point to the object. */
+function namesFromInside(step: TraceStep, id: number): string[] {
+	const names: string[] = [];
+	for (const frame of [...step.frames].reverse())
+		for (const b of frame.vars) if ('ref' in b.value && b.value.ref === id) names.push(b.name);
+	return names;
+}
+
+/** "`count` is now `5`" for the attributes of an instance or a class that are new or changed. */
+function attrChanges(step: TraceStep, old: HeapObject, o: HeapObject, lang: Lang): string[] {
+	if (o.kind !== 'instance' && o.kind !== 'class') return [];
+	if (old.kind !== o.kind) return [];
+	const owner = o.kind === 'class' ? o.name : namesFromInside(step, o.id)[0];
+	if (!owner) return [];
+	const before = new Map(old.attrs.map((b) => [b.name, b.value]));
+	const out: string[] = [];
+	for (const b of o.attrs) {
+		if (before.has(b.name) && same(before.get(b.name), b.value)) continue;
+		const v = b.value;
+		const target = 'ref' in v ? step.heap.find((x) => x.id === v.ref) : null;
+		if (target?.kind === 'function') continue;
+		const isNew = target ? !before.has(b.name) : false;
+		const what = valueText(step, b.value, '', isNew, lang);
+		const attr = `\`${owner}.${b.name}\``;
+		if (lang === 'en')
+			out.push('ref' in b.value ? `${attr} now points to ${what}.` : `${attr} is now ${what}.`);
+		else
+			out.push(
+				'ref' in b.value ? `${attr} zeigt jetzt auf ${what}.` : `${attr} ist jetzt ${what}.`
+			);
+	}
+	return out;
+}
+
+/** "`__init__()` is called …" with what `self` is, for a method call on an object. */
+function enteredText(trace: Trace, index: number, f: TraceFrame, lang: Lang): string {
+	const step = trace.steps[index]!;
+	const prev = trace.steps[index - 1]!;
+	const self = f.vars.find((b) => b.name === 'self')?.value;
+	const o = self && 'ref' in self ? step.heap.find((x) => x.id === self.ref) : undefined;
+	if (o?.kind === 'instance') {
+		const made = !prev.heap.some((x) => x.id === o.id);
+		if (made && f.name === '__init__')
+			return lang === 'en'
+				? `A new ${noun(o, lang)} is made, and \`__init__()\` is called to set it up: \`self\` points to it.`
+				: `Ein neues ${noun(o, lang)} entsteht, und \`__init__()\` wird aufgerufen, um es einzurichten: \`self\` zeigt darauf.`;
+		const owner = step.frames
+			.filter((g) => g.id !== f.id)
+			.flatMap((g) => g.vars)
+			.find((b) => 'ref' in b.value && b.value.ref === o.id)?.name;
+		if (owner)
+			return lang === 'en'
+				? `\`${owner}.${f.name}()\` is called: a new frame holds its names, and \`self\` points to the same ${noun(o, lang)} as \`${owner}\`.`
+				: `\`${owner}.${f.name}()\` wird aufgerufen: Ein neuer Frame hält ihre Namen, und \`self\` zeigt auf dasselbe ${noun(o, lang)} wie \`${owner}\`.`;
+	}
+	return lang === 'en'
+		? `\`${f.name}()\` is called: a new frame holds its names.`
+		: `\`${f.name}()\` wird aufgerufen: Ein neuer Frame hält ihre Namen.`;
+}
+
 /** What the previous step did, as up to three short sentences. */
 function effects(trace: Trace, index: number, lang: Lang): string[] {
 	if (index === 0) return [];
@@ -162,9 +222,7 @@ function effects(trace: Trace, index: number, lang: Lang): string[] {
 				? lang === 'en'
 					? `\`${f.name}\` resumes where it paused.`
 					: `\`${f.name}\` macht weiter, wo er pausiert hat.`
-				: lang === 'en'
-					? `\`${f.name}()\` is called: a new frame holds its names.`
-					: `\`${f.name}()\` wird aufgerufen: Ein neuer Frame hält ihre Namen.`
+				: enteredText(trace, index, f, lang)
 		);
 	}
 	if (entered.length) return out;
@@ -189,9 +247,15 @@ function effects(trace: Trace, index: number, lang: Lang): string[] {
 					points ? `\`${b.name}\` zeigt jetzt auf ${what}.` : `\`${b.name}\` ist jetzt ${what}.`
 				);
 		}
+	const prevHeap = new Map(prev.heap.map((o) => [o.id, o]));
 	for (const id of changedObjects(trace, index)) {
-		if (rebound.has(id)) continue;
 		const o = step.heap.find((x) => x.id === id)!;
+		const attrs = attrChanges(step, prevHeap.get(id)!, o, lang);
+		if (attrs.length) {
+			out.push(...attrs);
+			continue;
+		}
+		if (rebound.has(id)) continue;
 		if (o.kind === 'function' || o.kind === 'class' || o.kind === 'generator') continue;
 		const names = otherNames(step, id, '');
 		const via = names.length

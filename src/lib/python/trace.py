@@ -13,6 +13,7 @@ MAX_ITEMS = 30  # items of one container
 MAX_OBJECTS = 80  # objects in one step; more are drawn as their repr
 MAX_REPR = 60
 _YIELD = dis.opmap["YIELD_VALUE"]
+CO_NEWLOCALS = inspect.CO_NEWLOCALS
 # Drawn inline unless the snippet sets heap: 'all'. None, True and
 # False are always inline.
 _SCALARS = (int, float, complex, str, bytes, range)
@@ -87,6 +88,14 @@ def _visible(name):
 def _own_class(cls):
     """A class the reader's code defined, not one of Python's."""
     return getattr(cls, "__module__", None) == "__main__"
+
+
+def _class_body(code):
+    """The body of a class statement: it runs once to build the class.
+
+    The tracer skips it, so a class statement is one step.
+    """
+    return code.co_name != "<module>" and not code.co_flags & CO_NEWLOCALS
 
 
 def _inline(v):
@@ -286,7 +295,8 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
     def frames(frame):
         stack = []
         while frame is not None:
-            if frame.f_code.co_filename == FILENAME:
+            code = frame.f_code
+            if code.co_filename == FILENAME and not _class_body(code):
                 module = frame.f_code.co_name == "<module>"
                 names = scope if module else dict(frame.f_locals)
                 stack.append({
@@ -324,6 +334,8 @@ def lab_trace(src, heap_all=False, max_steps=MAX_STEPS):
 
     def tracer(frame, event, arg):
         if frame.f_code.co_filename != FILENAME:
+            return None
+        if _class_body(frame.f_code):
             return None
         if len(steps) >= max_steps:
             raise _TraceLimit

@@ -140,6 +140,18 @@ export const pythonDocs = {
 		'guide'
 	],
 	isinstance: ['library/functions.html#isinstance', 'isinstance()', 'api'],
+	issubclass: ['library/functions.html#issubclass', 'issubclass()', 'api'],
+	super: ['library/functions.html#super', 'super()', 'api'],
+	getattr: ['library/functions.html#getattr', 'getattr()', 'api'],
+	hasattr: ['library/functions.html#hasattr', 'hasattr()', 'api'],
+	setattr: ['library/functions.html#setattr', 'setattr()', 'api'],
+	vars: ['library/functions.html#vars', 'vars()', 'api'],
+	object: ['library/functions.html#object', 'object', 'api'],
+	'object.__init__': ['reference/datamodel.html#object.__init__', '__init__()', 'api'],
+	'object.__repr__': ['reference/datamodel.html#object.__repr__', '__repr__()', 'api'],
+	'object.__str__': ['reference/datamodel.html#object.__str__', '__str__()', 'api'],
+	'object.__eq__': ['reference/datamodel.html#object.__eq__', '__eq__()', 'api'],
+	'object.__dict__': ['reference/datamodel.html#object.__dict__', '__dict__', 'api'],
 	'math.sqrt': ['library/math.html#math.sqrt', 'math.sqrt()', 'api'],
 	'math.isclose': ['library/math.html#math.isclose', 'math.isclose()', 'api'],
 	'random.seed': ['library/random.html#random.seed', 'random.seed()', 'api'],
@@ -511,6 +523,45 @@ export const pythonDocs = {
 		'Function definitions',
 		'guide'
 	],
+	'reference:class': [
+		'reference/compound_stmts.html#class-definitions',
+		'Class definitions',
+		'guide'
+	],
+	'reference:attribute-references': [
+		'reference/expressions.html#attribute-references',
+		'Attribute references',
+		'guide'
+	],
+	'reference:special-methods': [
+		'reference/datamodel.html#special-method-names',
+		'Special method names',
+		'guide'
+	],
+	'tutorial:classes': ['tutorial/classes.html', 'Classes', 'guide'],
+	'tutorial:class-definition': [
+		'tutorial/classes.html#class-definition-syntax',
+		'Class definition syntax',
+		'guide'
+	],
+	'tutorial:class-objects': ['tutorial/classes.html#class-objects', 'Class objects', 'guide'],
+	'tutorial:instance-objects': [
+		'tutorial/classes.html#instance-objects',
+		'Instance objects',
+		'guide'
+	],
+	'tutorial:method-objects': ['tutorial/classes.html#method-objects', 'Method objects', 'guide'],
+	'tutorial:class-instance-variables': [
+		'tutorial/classes.html#class-and-instance-variables',
+		'Class and instance variables',
+		'guide'
+	],
+	'tutorial:random-remarks': [
+		'tutorial/classes.html#random-remarks',
+		'Random remarks (about self)',
+		'guide'
+	],
+	'tutorial:inheritance': ['tutorial/classes.html#inheritance', 'Inheritance', 'guide'],
 	// Glossary
 	glossary: ['glossary.html', 'Glossary', 'guide'],
 	'glossary:interpreted': ['glossary.html#term-interpreted', 'interpreted', 'guide'],
@@ -532,7 +583,11 @@ export const pythonDocs = {
 		'guide'
 	],
 	'glossary:parameter': ['glossary.html#term-parameter', 'parameter', 'guide'],
-	'glossary:argument': ['glossary.html#term-argument', 'argument', 'guide']
+	'glossary:argument': ['glossary.html#term-argument', 'argument', 'guide'],
+	'glossary:object': ['glossary.html#term-object', 'object', 'guide'],
+	'glossary:class': ['glossary.html#term-class', 'class', 'guide'],
+	'glossary:method': ['glossary.html#term-method', 'method', 'guide'],
+	'glossary:attribute': ['glossary.html#term-attribute', 'attribute', 'guide']
 } as const satisfies Record<string, readonly [string, string, Kind]>;
 
 export type PythonDoc = keyof typeof pythonDocs;
