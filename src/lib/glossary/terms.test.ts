@@ -92,6 +92,7 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 				'for i in range(5):\n    if i == 1:\n        continue\n    if i == 3:\n        break\n    print(i)'
 			)
 		).toBe('0\n2');
+		expect(py('n = 0\nwhile True:\n    n += 1\n    if n == 3:\n        break\nprint(n)')).toBe('3');
 		expect(py('for i in range(3):\n    pass\nelse:\n    print("no break")')).toBe('no break');
 		expect(py('for i in range(3):\n    break\nelse:\n    print("no break")')).toBe('');
 	});

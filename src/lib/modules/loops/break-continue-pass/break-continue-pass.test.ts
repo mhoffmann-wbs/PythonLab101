@@ -32,6 +32,34 @@ describe('loops/break-continue-pass step-through', () => {
 	});
 });
 
+describe('loops/break-continue-pass while True step-through', () => {
+	const steps = traces.traces.untilDone.steps as TraceStep[];
+	const lineSteps = steps.filter((s) => s.event === 'line');
+
+	it('each round reads first, then checks; done runs break and jumps to print', () => {
+		expect(lineSteps.map((s) => s.line)).toEqual([1, 2, 3, 4, 6, 2, 3, 4, 6, 2, 3, 4, 5, 7]);
+	});
+
+	it("line is '4', '7', 'done' at the if; total grows to 4, then 11", () => {
+		expect(lineSteps.filter((s) => s.line === 4).map((s) => val(s, 'line'))).toEqual([
+			"'4'",
+			"'7'",
+			"'done'"
+		]);
+		expect(lineSteps.filter((s) => s.line === 2).map((s) => val(s, 'total'))).toEqual([
+			'0',
+			'4',
+			'11'
+		]);
+	});
+
+	it('the output: Total: 11', () => {
+		expect(steps.map((s) => s.out).join('')).toBe(
+			'Price or done: 4\nPrice or done: 7\nPrice or done: done\nTotal: 11\n'
+		);
+	});
+});
+
 describe.skipIf(!hasVenvPython())('loops/break-continue-pass (Python in .venv)', () => {
 	it('search panel: position 3', () => {
 		expect(runProgram(examples.search).stdout).toBe('First space at position 3\n');
@@ -56,6 +84,26 @@ describe.skipIf(!hasVenvPython())('loops/break-continue-pass (Python in .venv)',
 		const [trace] = traceSnippets([{ code: examples.whileContinue, maxSteps: 60 }]);
 		expect(trace!.truncated).toBe(true);
 		expect(val(trace!.steps.at(-1)!, 'n')).toBe('2');
+	});
+
+	it('while True and the read-first loop print the same', () => {
+		for (const stdin of ['4\n7\ndone\n', 'done\n']) {
+			expect(runProgram(examples.readFirst, { stdin }).stdout).toBe(
+				runProgram(examples.untilDone, { stdin }).stdout
+			);
+		}
+		expect(runProgram(examples.readFirst, { stdin: '4\n7\ndone\n' }).stdout).toContain(
+			'Total: 11\n'
+		);
+	});
+
+	it('mistake: converting before the check fails on done', () => {
+		const code = examples.untilDone
+			.replace('line = input("Price or done: ")', 'line = int(input("Price or done: "))')
+			.replace('int(line)', 'line');
+		expect(
+			runProgram(code, { stdin: '4\ndone\n' }).error!.traceback.trimEnd().split('\n').at(-1)
+		).toBe("ValueError: invalid literal for int() with base 10: 'done'");
 	});
 
 	it('mistake: an empty if body is an IndentationError', () => {

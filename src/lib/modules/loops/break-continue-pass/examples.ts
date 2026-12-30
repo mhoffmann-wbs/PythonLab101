@@ -22,5 +22,18 @@ print("First space at position", position)`,
 while n < 5:
     if n == 2:
         continue
-    n = n + 1`
+    n = n + 1`,
+	untilDone: String.raw`total = 0
+while True:
+    line = input("Price or done: ")
+    if line == "done":
+        break
+    total = total + int(line)
+print("Total:", total)`,
+	readFirst: String.raw`total = 0
+line = input("Price or done: ")
+while line != "done":
+    total = total + int(line)
+    line = input("Price or done: ")
+print("Total:", total)`
 };

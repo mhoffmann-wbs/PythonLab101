@@ -552,8 +552,8 @@ export const terms: GlossaryTerm[] = [
 		id: 'break-continue',
 		term: { en: 'break and continue', de: 'break und continue' },
 		definition: {
-			en: 'break leaves the innermost loop at once; continue skips the rest of the current round and goes on with the next one.',
-			de: 'break verlässt die innerste Schleife sofort; continue überspringt den Rest der aktuellen Runde und macht mit der nächsten weiter.'
+			en: 'break leaves the innermost loop at once; continue skips the rest of the current round and goes on with the next one. while True: with a break inside runs until the break is reached.',
+			de: 'break verlässt die innerste Schleife sofort; continue überspringt den Rest der aktuellen Runde und macht mit der nächsten weiter. while True: mit einem break darin läuft, bis das break erreicht wird.'
 		},
 		modules: ['loops/break-continue-pass'],
 		docs: ['reference:break', 'reference:continue', 'tutorial:break-continue'],

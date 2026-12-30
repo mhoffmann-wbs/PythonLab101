@@ -65,6 +65,29 @@ Die Ausgabe ist `First space at position 3`.
 
 </TryThis>
 
+## Lesen bis done: while True
+
+Eine `while`-Schleife prüft ihre Bedingung **vor** jeder Runde. Liest das Programm Zeilen, bis
+jemand `done` eintippt, braucht es deshalb eine `input()`-Zeile vor der Schleife, für die erste
+Prüfung, und dieselbe Zeile noch einmal am Ende des Rumpfs, wie im Modul über `while`-Schleifen:
+
+<PythonPanel code={examples.readFirst} />
+
+Mit `break` schreibst du die `input()`-Zeile nur einmal. `while True:` hat eine Bedingung, die immer
+`True` ist, die Schleife selbst hört also nie auf; das `break` darin beendet sie. Jede Runde liest
+zuerst eine Zeile und prüft sie dann. Geh es durch: Jemand tippt `4`, `7` und `done`.
+
+<StepPlayer spec={specs.untilDone} trace={traces.traces.untilDone} />
+
+- Jede Runde beginnt mit `input()`, darum zeigt `line` auf den neuesten Text: `'4'`, dann `'7'`,
+  dann `'done'`.
+- Bei `'4'` und `'7'` ist das `if` `False`, und `total` wächst auf `4`, dann auf `11`.
+- Bei `'done'` läuft `break`, und der ▶ springt aus der Schleife zur `print`-Zeile: `Total: 11`.
+
+Beide Programme geben dasselbe aus. Nimm `while True:` mit `break`, wenn die Prüfung erst mitten in
+einer Runde möglich ist, nachdem etwas gelesen oder ausgerechnet wurde. Jedes `while True:` braucht
+ein `break`, das auch erreicht wird, sonst endet es nie.
+
 ## Typische Fehler
 
 - **Erwarten, dass `break` alle Schleifen verlässt.** Es verlässt nur die Schleife, in der es steht,
@@ -73,6 +96,10 @@ Die Ausgabe ist `First space at position 3`.
 - **`continue` in einer `while`-Schleife vor der Änderung des Zählers.** In `while n < 5:` mit
   `if n == 2: continue` vor `n = n + 1` erreicht `n` die `2` und kommt nicht weiter: Jede Runde springt
   zurück zur Prüfung, ohne den Zähler zu erreichen. Die Schleife ist endlos.
+- **Umwandeln vor der Prüfung.** `line = int(input(...))` macht den Text sofort zu einer Zahl.
+  Tippt jemand `done`, bricht das Programm mit
+  `ValueError: invalid literal for int() with base 10: 'done'` ab, bevor das `if` es sieht. Prüf
+  zuerst auf `done`, dann wandle um.
 - **Ein leerer Rumpf.** Nach einem Doppelpunkt braucht Python mindestens eine Zeile. Ein `if`, unter
   dem nichts eingerückt steht, bricht mit
   `IndentationError: expected an indented block after 'if' statement on line 2` ab. Schreib dort
@@ -82,4 +109,4 @@ Die Ausgabe ist `First space at position 3`.
 
 **Merke:** `break` verlässt die innerste Schleife sofort, `continue` springt zur nächsten Runde, und
 `pass` tut nichts, füllt aber einen Rumpf, der nicht leer sein darf. Eine Suchschleife hat typisch
-`if gefunden: break`.
+`if gefunden: break`; `while True:` mit `break` liest Eingaben bis zu einem Stoppwort.

@@ -64,6 +64,29 @@ The output is `First space at position 3`.
 
 </TryThis>
 
+## Read until done: while True
+
+A `while` loop checks its condition **before** each round. When the program reads lines until
+someone types `done`, that means one `input()` line before the loop, for the first check, and the
+same line again at the end of the body, as in the module on `while` loops:
+
+<PythonPanel code={examples.readFirst} />
+
+With `break` you can write the `input()` line just once. `while True:` has a condition that is
+always `True`, so the loop itself never stops; the `break` inside it does. Each round reads a line
+first, then checks it. Step through it: someone types `4`, `7` and `done`.
+
+<StepPlayer spec={specs.untilDone} trace={traces.traces.untilDone} />
+
+- Each round starts with `input()`, so `line` points to the newest text: `'4'`, then `'7'`, then
+  `'done'`.
+- For `'4'` and `'7'`, the `if` is `False`, and `total` grows to `4`, then `11`.
+- For `'done'`, `break` runs, and the ▶ jumps out of the loop to the `print` line: `Total: 11`.
+
+Both programs print the same. Choose `while True:` with `break` when the check can only happen in the
+middle of a round, after something has been read or worked out. Every `while True:` needs a `break`
+it actually reaches, or it never ends.
+
 ## Common mistakes
 
 - **Expecting `break` to leave all loops.** It leaves only the loop it is in, the innermost one. In the
@@ -72,6 +95,10 @@ The output is `First space at position 3`.
 - **`continue` in a `while` loop before the counter changes.** In `while n < 5:` with an
   `if n == 2: continue` before `n = n + 1`, `n` reaches `2` and never moves on: every round jumps back
   to the check without reaching the counter. The loop is endless.
+- **Converting before the check.** `line = int(input(...))` turns the text into a number at once,
+  so when someone types `done`, the program stops with
+  `ValueError: invalid literal for int() with base 10: 'done'` before the `if` can see it. Check
+  for `done` first, then convert.
 - **An empty body.** Python needs at least one line after a colon. An `if` with nothing indented below
   it stops with `IndentationError: expected an indented block after 'if' statement on line 2`. Write
   `pass` there until you know what belongs in it.
@@ -79,4 +106,5 @@ The output is `First space at position 3`.
 <PythonPanel code={examples.nested} />
 
 **Takeaway:** `break` leaves the innermost loop at once, `continue` skips to the next round, and `pass`
-does nothing but fills a body that must not be empty. A search loop typically has `if found: break`.
+does nothing but fills a body that must not be empty. A search loop typically has `if found: break`;
+`while True:` with a `break` reads input until a stop word.

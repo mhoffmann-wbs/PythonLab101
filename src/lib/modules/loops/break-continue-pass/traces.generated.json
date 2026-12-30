@@ -572,6 +572,449 @@
 			],
 			"truncated": false,
 			"error": null
+		},
+		"untilDone": {
+			"spec": "561b7ad4f6c394ea",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Price or done: 4\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "0",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'4'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'7'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Price or done: 7\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "4",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'7'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "11",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'7'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "11",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'7'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "11",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'done'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Price or done: done\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "11",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'done'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "11",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'done'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "total",
+									"value": {
+										"repr": "11",
+										"type": "int"
+									}
+								},
+								{
+									"name": "line",
+									"value": {
+										"repr": "'done'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [],
+					"out": "Total: 11\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
 		}
 	}
 }

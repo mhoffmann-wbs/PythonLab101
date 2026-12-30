@@ -286,7 +286,7 @@ names and glossary terms, missions only with what their chapter teaches.
 - [x] Numbers in chapter 1 (`values/operators-and-expressions`): `round(x, 2)` (and that `round(2.5)` is `2`),
       `abs`, `min`/`max` of several numbers, `divmod`; `decisions/booleans-comparisons` then points back instead
       of introducing `round` in passing. A mission (a bill split with rounding)
-- [ ] `while True:` with `break` (`loops/break-continue-pass`): read until `done` without repeating the
+- [x] `while True:` with `break` (`loops/break-continue-pass`): read until `done` without repeating the
       `input()` line; compared with the condition-first loop of `loops/while-loop`. A mission (a small menu)
 - [ ] Several return values (`functions/def-and-return`): `return low, high` and `low, high = spread(...)` as a
       step-through (one tuple object comes back and is unpacked); `divmod` as the built-in example

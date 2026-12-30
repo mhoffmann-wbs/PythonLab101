@@ -191,4 +191,81 @@ else:
 	]
 };
 
-export default [countdown, stepCounter, smallestDivisor];
+const tallyMenu: Mission = {
+	id: 'loops-tally-menu',
+	chapter: 'loops',
+	kind: 'io',
+	title: { en: 'Tally counter', de: 'Strichliste' },
+	task: {
+		en: `A tally counter with a small menu. Read one command per line until the command is \`quit\`:
+
+- \`add\` adds 1 to the count (it starts at 0) and prints nothing,
+- \`show\` prints the count, like \`Count: 2\`,
+- \`quit\` prints \`Bye\` and ends the program,
+- anything else prints \`Unknown command\`.
+
+For \`add\`, \`add\`, \`show\`, \`reset\`, \`quit\` the output is:
+
+\`\`\`
+Count: 2
+Unknown command
+Bye
+\`\`\``,
+		de: `Ein Zähler mit einem kleinen Menü. Lies einen Befehl pro Zeile, bis der Befehl \`quit\` ist:
+
+- \`add\` zählt 1 dazu (der Zähler beginnt bei 0) und gibt nichts aus,
+- \`show\` gibt den Zählerstand aus, etwa \`Count: 2\`,
+- \`quit\` gibt \`Bye\` aus und beendet das Programm,
+- alles andere gibt \`Unknown command\` aus.
+
+Für \`add\`, \`add\`, \`show\`, \`reset\`, \`quit\` ist die Ausgabe:
+
+\`\`\`
+Count: 2
+Unknown command
+Bye
+\`\`\``
+	},
+	starter: String.raw`count = 0
+command = input("Command: ")
+`,
+	solution: String.raw`count = 0
+while True:
+    command = input("Command: ")
+    if command == "quit":
+        break
+    elif command == "add":
+        count = count + 1
+    elif command == "show":
+        print("Count:", count)
+    else:
+        print("Unknown command")
+print("Bye")
+`,
+	hints: [
+		{
+			en: "You don't know how many commands come. `while True:` repeats for ever; read the command as the first line of the body.",
+			de: 'Du weißt nicht, wie viele Befehle kommen. `while True:` wiederholt endlos; lies den Befehl als erste Zeile des Rumpfs.'
+		},
+		{
+			en: 'An `if`/`elif`/`else` chain picks the command. For `quit`, `break` leaves the loop; `print("Bye")` goes after the loop.',
+			de: 'Eine `if`/`elif`/`else`-Kette wählt den Befehl. Bei `quit` verlässt `break` die Schleife; `print("Bye")` steht nach der Schleife.'
+		},
+		{
+			en: '`while True:`, then `command = input("Command: ")`, `if command == "quit": break`, `elif command == "add": count = count + 1`, `elif command == "show": print("Count:", count)`, `else: print("Unknown command")`.',
+			de: '`while True:`, dann `command = input("Command: ")`, `if command == "quit": break`, `elif command == "add": count = count + 1`, `elif command == "show": print("Count:", count)`, `else: print("Unknown command")`.'
+		}
+	],
+	success: {
+		en: 'Read, check, act, repeat: `while True:` with `break` is the usual shape of a menu, because the command can only be checked after it has been read.',
+		de: 'Lesen, prüfen, handeln, wiederholen: `while True:` mit `break` ist die übliche Form eines Menüs, weil der Befehl erst geprüft werden kann, wenn er gelesen ist.'
+	},
+	cases: [
+		{ stdin: 'add\nadd\nshow\nreset\nquit\n', stdout: 'Count: 2\nUnknown command\nBye\n' },
+		{ stdin: 'quit\n', stdout: 'Bye\n' },
+		{ stdin: 'show\nadd\nshow\nquit\n', stdout: 'Count: 0\nCount: 1\nBye\n' },
+		{ stdin: 'add\nAdd\nadd\nadd\nshow\nquit\n', stdout: 'Unknown command\nCount: 3\nBye\n' }
+	]
+};
+
+export default [countdown, stepCounter, tallyMenu, smallestDivisor];
