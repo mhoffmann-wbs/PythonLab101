@@ -17,7 +17,8 @@ export default {
 		'exceptions',
 		'str.isdigit',
 		'glossary:eafp',
-		'glossary:lbyl'
+		'glossary:lbyl',
+		'IndentationError'
 	],
 	related: [
 		'errors/exceptions-intro',

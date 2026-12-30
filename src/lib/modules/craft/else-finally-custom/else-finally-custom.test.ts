@@ -114,4 +114,38 @@ describe.skipIf(!hasVenvPython())('craft/else-finally-custom (Python in .venv)',
 			'TypeError: exceptions must derive from BaseException'
 		);
 	});
+
+	it('raise ... from: 2.5, then the KeyError in line 10 as the direct cause of the ShopError', () => {
+		const r = runProgram(examples.priceOf);
+		expect(r.stdout).toBe('2.5\n');
+		expect(r.error).toMatchObject({ type: 'ShopError', message: 'no price for cake' });
+		const tb = r.error!.traceback;
+		expect(tb.match(/Traceback \(most recent call last\):/g)).toHaveLength(2);
+		expect(tb).toContain('  File "main.py", line 10, in price_of\n    return prices[item]\n');
+		expect(tb).toContain(
+			"KeyError: 'cake'\n\nThe above exception was the direct cause of the following exception:\n\n"
+		);
+		expect(tb.endsWith('ShopError: no price for cake\n')).toBe(true);
+	});
+
+	it('without from: During handling...; with from None: only the ShopError', () => {
+		const without = runProgram(examples.priceOf.replace(' from error', ''));
+		expect(without.error!.traceback).toContain(
+			"KeyError: 'cake'\n\nDuring handling of the above exception, another exception occurred:\n\n"
+		);
+		const hidden = runProgram(examples.priceOf.replace(' from error', ' from None'));
+		expect(hidden.error!.traceback).not.toContain('KeyError');
+		expect(hidden.error!.traceback.match(/Traceback/g)).toHaveLength(1);
+	});
+
+	it('mistake: return in finally swallows the error, with a SyntaxWarning (also for break)', () => {
+		const r = runProgram(examples.finallyReturn);
+		expect(r.stdout).toBe('saved\n');
+		expect(r.error).toBeNull();
+		expect(r.stderr).toContain("SyntaxWarning: 'return' in a 'finally' block");
+		const loop = runProgram(
+			'for i in range(2):\n    try:\n        pass\n    finally:\n        break'
+		);
+		expect(loop.stderr).toContain("SyntaxWarning: 'break' in a 'finally' block");
+	});
 });

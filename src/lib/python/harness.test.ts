@@ -26,6 +26,38 @@ describe.skipIf(!hasVenvPython())('harness', () => {
 		);
 	});
 
+	it('shows chained exceptions as CPython does: the cause, or the one being handled', () => {
+		const cause = runProgram(
+			'try:\n    {}["tea"]\nexcept KeyError as error:\n    raise ValueError("no tea") from error'
+		);
+		expect(cause.error).toMatchObject({ type: 'ValueError', line: 4 });
+		expect(cause.error!.traceback).toBe(
+			'Traceback (most recent call last):\n' +
+				'  File "main.py", line 2, in <module>\n    {}["tea"]\n    ~~^^^^^^^\n' +
+				"KeyError: 'tea'\n" +
+				'\nThe above exception was the direct cause of the following exception:\n\n' +
+				'Traceback (most recent call last):\n' +
+				'  File "main.py", line 4, in <module>\n' +
+				'    raise ValueError("no tea") from error\n' +
+				'ValueError: no tea\n'
+		);
+		const context = runProgram('try:\n    1 / 0\nexcept ZeroDivisionError:\n    print(nothing)');
+		expect(context.error!.traceback).toContain(
+			'ZeroDivisionError: division by zero\n' +
+				'\nDuring handling of the above exception, another exception occurred:\n\n'
+		);
+		expect(context.error!.traceback).toMatch(/NameError: name 'nothing' is not defined\n$/);
+	});
+
+	it('leaves out a chained exception after from None, or one only inside a library', () => {
+		const none = runProgram(
+			'try:\n    1 / 0\nexcept ZeroDivisionError:\n    raise ValueError("x") from None'
+		);
+		expect(none.error!.traceback).not.toContain('ZeroDivisionError');
+		const library = runProgram('import json\njson.loads("{")');
+		expect(library.error!.traceback.match(/Traceback/g)).toHaveLength(1);
+	});
+
 	it('imports the reader’s modules afresh in every run', () => {
 		const [a, b] = runPrograms([
 			{ code: 'import helper\nprint(helper.N)', files: { 'helper.py': 'N = 1\n' } },

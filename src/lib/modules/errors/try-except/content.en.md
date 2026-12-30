@@ -133,8 +133,8 @@ final total?
 - **Naming the wrong kind of error.** `except ValueError:` does not catch a `ZeroDivisionError`.
   The program stops, as without the try statement.
 - **Forgetting the colon or the indentation.** `except ValueError` without the colon is a syntax
-  error, and an except line that does not start at the same indentation as its `try:` is an
-  `IndentationError`.
+  error, and an except line that does not start at the same indentation as its `try:` is
+  an <DocLink doc="IndentationError" />.
 
 Handling is only half of the story. Chapter 13 shows how to raise an exception yourself and how
 a try statement can also have `else` and `finally` parts. For now you only need `try` and `except`.

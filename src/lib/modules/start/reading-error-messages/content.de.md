@@ -67,6 +67,9 @@ gelaufen, und seine Ausgabe wird angezeigt. Die Namen, die dir am häufigsten be
 - `ZeroDivisionError`: `print(10 / 0)` bricht mit `ZeroDivisionError: division by zero` ab. Eine Division
   durch null hat kein Ergebnis.
 
+Jeder Typ hat einen eigenen Eintrag in der Dokumentation, mit einer kurzen Beschreibung, wann er
+auftritt: <DocLink doc="NameError" />, <DocLink doc="TypeError" /> und <DocLink doc="ZeroDivisionError" />.
+
 **Syntaxfehler** werden gefunden, bevor irgendetwas läuft. Python liest zuerst das ganze Programm, und wenn
 eine Zeile kein gültiges Python ist (eine fehlende Klammer, ein überzähliges Zeichen), startet es gar nicht.
 Dann wird nichts ausgegeben, nicht einmal die Zeilen über dem Fehler. Hier erscheint `Start` nicht:
@@ -74,7 +77,7 @@ Dann wird nichts ausgegeben, nicht einmal die Zeilen über dem Fehler. Hier ersc
 <PythonPanel code={examples.syntax} />
 
 Ein Syntaxfehler hat keine Überschrift `Traceback (most recent call last):`, nur Datei, Zeile, Codezeile
-und ein einzelnes `^`, dann `SyntaxError: invalid syntax`. Das `^` zeigt auf die Stelle, an der Python
+und ein einzelnes `^`, dann `SyntaxError: invalid syntax` (siehe <DocLink doc="SyntaxError" />). Das `^` zeigt auf die Stelle, an der Python
 das Problem bemerkt hat. Der eigentliche Fehler kann etwas früher liegen; schau also auch aufs Ende der
 vorigen Zeile. Hier trägt der Kasten unter dem Traceback die Überschrift **Ungültige Syntax**.
 

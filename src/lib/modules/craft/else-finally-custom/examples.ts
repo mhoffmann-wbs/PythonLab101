@@ -66,5 +66,29 @@ for item in ["tea", "cake"]:
     except ShopError as error:
         print(type(error).__name__, error)
     finally:
-        print("next")`
+        print("next")`,
+	priceOf: String.raw`class ShopError(Exception):
+    """Base class for the errors of this shop."""
+
+
+prices = {"tea": 2.5}
+
+
+def price_of(item):
+    try:
+        return prices[item]
+    except KeyError as error:
+        raise ShopError(f"no price for {item}") from error
+
+
+print(price_of("tea"))
+print(price_of("cake"))`,
+	finallyReturn: String.raw`def save():
+    try:
+        raise ValueError("disk full")
+    finally:
+        return "saved"
+
+
+print(save())`
 };

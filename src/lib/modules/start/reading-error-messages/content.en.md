@@ -66,6 +66,9 @@ failing line has run, and its output is shown. The names you will meet most ofte
 - `ZeroDivisionError`: `print(10 / 0)` stops with `ZeroDivisionError: division by zero`. Dividing
   by zero has no answer.
 
+Each type has its own entry in the documentation, with a short description of when it
+happens: <DocLink doc="NameError" />, <DocLink doc="TypeError" /> and <DocLink doc="ZeroDivisionError" />.
+
 **Syntax errors** are found before anything runs. Python first reads the whole program, and if a line
 isn't valid Python (a missing bracket, a stray symbol), it refuses to start, so nothing is printed,
 not even the lines above the mistake. Here, `Start` is not printed:
@@ -73,7 +76,7 @@ not even the lines above the mistake. Here, `Start` is not printed:
 <PythonPanel code={examples.syntax} />
 
 A syntax error has no `Traceback (most recent call last):` heading, only the file, the line, the
-code line and a single `^`, followed by `SyntaxError: invalid syntax`. The `^` points to the spot where Python
+code line and a single `^`, followed by `SyntaxError: invalid syntax` (see <DocLink doc="SyntaxError" />). The `^` points to the spot where Python
 noticed the problem. The real mistake can be a little earlier, so look at the end of the previous line too.
 Here the box below the traceback is headed **Invalid syntax**.
 

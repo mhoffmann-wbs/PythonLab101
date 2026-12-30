@@ -128,18 +128,48 @@ Welche Zeilen werden ausgegeben? Überlege, was `type(error).__name__` liefert, 
 
 </TryThis>
 
+## Ein Fehler aus einem anderen: `raise … from`
+
+Fehlt in einem Laden ein Preis, ist das ein `KeyError` aus dem Dictionary. Ein Aufrufer soll aber
+nicht wissen müssen, dass die Preise in einem Dictionary liegen; er soll einen `ShopError` bekommen,
+den er abfangen kann. Also fängst du den `KeyError` ab und löst stattdessen deinen eigenen Fehler aus.
+Schreib `from error` dahinter: So bleibt der ursprüngliche Fehler als **Ursache** (cause) des neuen
+erhalten.
+
+<PythonPanel code={examples.priceOf} />
+
+Das Programm gibt `2.5` aus und bricht dann mit **zwei** Tracebacks ab. Der erste endet mit
+`KeyError: 'cake'`, dem Fehler, der wirklich passiert ist, in Zeile 10. Dann kommt die Zeile
+`The above exception was the direct cause of the following exception:` (die obige Exception war die
+direkte Ursache der folgenden), und der zweite Traceback endet mit `ShopError: no price for cake`. Der
+Aufrufer sieht deinen Fehler, und wer den Traceback liest, sieht trotzdem, woher er kommt. Das ist
+in <DocLink doc="tutorial:exception-chaining" /> und <DocLink doc="reference:raise" /> beschrieben.
+
+Ohne `from error` zeigt Python ebenfalls beide Tracebacks, verbindet sie aber mit
+`During handling of the above exception, another exception occurred:` (während der Behandlung trat
+eine weitere Exception auf). Das liest sich wie ein zweites Missgeschick im `except`-Block; `from`
+sagt, dass der neue Fehler Absicht ist. Mit `from None` wird nur dein Fehler gezeigt, und der
+`KeyError` bleibt verborgen.
+
 ## Häufige Fehler
 
 - **Code in `try`, der in `else` gehört.** Die Zeile, die das Ergebnis benutzt, gehört in `else`, damit ihre eigenen
   Fehler nicht mit dem erwarteten verwechselt werden.
 - **Code in `finally`, der nur bei Erfolg laufen soll.** `finally` läuft auch nach einem Fehler. Eine Zeile wie
   "saved" gehört in `else`.
+- **`return` in `finally`.** Es ersetzt, was der `try`-Block getan hat: sein Ergebnis und sogar einen
+  Fehler. Im Feld nach dieser Liste löst `save` einen `ValueError` aus und gibt trotzdem `'saved'` zurück; der Fehler
+  ist spurlos verschwunden. Python 3.14 warnt, bevor das Programm läuft:
+  `SyntaxWarning: 'return' in a 'finally' block`. Halte `return` (und `break`) aus `finally` heraus.
 - **Die Basisklasse vergessen.** `class OutOfStockError:` ohne `Exception` lässt sich anlegen, aber
   `raise OutOfStockError("cake")` scheitert mit `TypeError: OutOfStockError() takes no arguments`, ein bloßes `raise OutOfStockError` mit `TypeError: exceptions must derive from BaseException`.
 - **Von `BaseException` erben oder überall `Exception` abfangen.** Erbe von `Exception`, und fange die engste Klasse ab,
   die passt.
 
+<PythonPanel code={examples.finallyReturn} />
+
 **Merke:** `try` läuft zuerst, `except` läuft, wenn der genannte Fehler ausgelöst wurde, `else` läuft nur, wenn nichts
 ausgelöst wurde, und `finally` läuft immer, auch bei einem Fehler, den niemand abfängt, und auch wenn der `try`-Block
 zurückkehrt. Eine eigene Exception ist eine Klasse, die von `Exception` (oder von deiner eigenen Basisklasse) erbt, und
-Aufrufer fangen sie über den Namen ab.
+Aufrufer fangen sie über den Namen ab. `raise MyError(...) from error` macht aus einem Fehler einen anderen und
+behält den ersten als Ursache.

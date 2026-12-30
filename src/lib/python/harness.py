@@ -148,41 +148,78 @@ def lab_figures():
     return json.dumps(images)
 
 
+_CAUSE = (
+    "\nThe above exception was the direct cause of the following "
+    "exception:\n\n"
+)
+_CONTEXT = (
+    "\nDuring handling of the above exception, another exception "
+    "occurred:\n\n"
+)
+
+
+def _reader_frames(e):
+    """The frames of e's traceback in the reader's files."""
+    return [
+        f
+        for f in traceback.extract_tb(e.__traceback__)
+        if f.filename == FILENAME or _is_learner_file(f.filename)
+    ]
+
+
+def _traceback_text(e, seen):
+    """e's traceback as CPython prints it, trimmed to the reader's.
+
+    The exceptions e came from go first, joined by CPython's lines:
+    the cause of `raise ... from error` always, an exception it was
+    raised while handling only if it passed through the reader's
+    code.
+    """
+    seen.add(id(e))
+    text = ""
+    cause, context = e.__cause__, e.__context__
+    if cause is not None and id(cause) not in seen:
+        text = _traceback_text(cause, seen) + _CAUSE
+    elif (
+        context is not None
+        and not e.__suppress_context__
+        and id(context) not in seen
+        and _reader_frames(context)
+    ):
+        text = _traceback_text(context, seen) + _CONTEXT
+    if isinstance(e, SyntaxError) and _is_learner_file(e.filename):
+        e.filename = os.path.relpath(e.filename, WORK)
+    frames = _reader_frames(e)
+    if frames:
+        # A module from the working directory appears under its
+        # relative path ("helper.py").
+        listing = "".join(traceback.format_list(frames))
+        listing = listing.replace(f'File "{WORK}/', 'File "')
+        text += "Traceback (most recent call last):\n" + listing
+    # With its traceback, so the message gets Python's hints ("Did you
+    # mean: 'price'?"). Paths in messages ("consider renaming
+    # '/home/pyodide/lab/a.py'") are shown relative too.
+    exception = traceback.TracebackException.from_exception(e)
+    last = "".join(exception.format_exception_only())
+    return text + last.replace(WORK + "/", "")
+
+
 def _error(e):
     """An exception as a dict, the traceback trimmed to the reader's.
 
     Only main.py and the modules in the working directory stay in the
     traceback. `line` is in main.py.
     """
-    frames = [
-        f
-        for f in traceback.extract_tb(e.__traceback__)
-        if f.filename == FILENAME or _is_learner_file(f.filename)
-    ]
+    frames = _reader_frames(e)
     main_lines = [f.lineno for f in frames if f.filename == FILENAME]
     line = main_lines[-1] if main_lines else None
     if isinstance(e, SyntaxError) and e.filename == FILENAME:
         line = e.lineno
-    if isinstance(e, SyntaxError) and _is_learner_file(e.filename):
-        e.filename = os.path.relpath(e.filename, WORK)
-    text = ""
-    if frames:
-        # A module from the working directory appears under its
-        # relative path ("helper.py").
-        listing = "".join(traceback.format_list(frames))
-        listing = listing.replace(f'File "{WORK}/', 'File "')
-        text = "Traceback (most recent call last):\n" + listing
-    # With its traceback, so the message gets Python's hints ("Did you
-    # mean: 'price'?"). Paths in messages ("consider renaming
-    # '/home/pyodide/lab/a.py'") are shown relative too.
-    exception = traceback.TracebackException.from_exception(e)
-    last = "".join(exception.format_exception_only())
-    text += last.replace(WORK + "/", "")
     return {
         "type": type(e).__name__,
         "message": str(e).replace(WORK + "/", ""),
         "line": line,
-        "traceback": text,
+        "traceback": _traceback_text(e, set()),
     }
 
 

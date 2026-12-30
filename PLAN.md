@@ -256,9 +256,15 @@ appears. Missions use only what their chapter teaches.
       reason); a `+=` / `+` step-through (`plan is week` True, then False), `items += "jam"` adds characters;
       the list-mutation takeaway's broken backticks fixed; doc name `reference:is`; glossary: `is` (identity),
       augmented assignment on lists
-- [ ] Error pages: a doc link per exception type (`library/exceptions.html#NameError` etc. in `python.ts`) in
+- [x] Error pages: a doc link per exception type (`library/exceptions.html#NameError` etc. in `python.ts`) in
       `start/reading-error-messages` and chapter 8; `raise … from error` and `return` inside `finally` as a
-      pitfall (`craft/else-finally-custom`)
+      pitfall (`craft/else-finally-custom`) (2026-12-30): most names existed already; new `SyntaxError`,
+      `IndentationError`, `KeyboardInterrupt`; `reading-error-messages` (which linked none) links its four
+      types, `try-except` and `exception-hierarchy` the last two. `harness.py` now shows chained exceptions
+      as CPython does (the cause of `from`; the exception being handled only if it passed through the
+      reader's files; nothing after `from None`), pinned in `harness.test.ts`. A `raise … from` section
+      (two tracebacks, vs. "During handling…" and `from None`) and `return` in `finally` as a mistake
+      (the error vanishes; 3.14's `SyntaxWarning`); doc names `tutorial:exception-chaining`
 - [ ] Bridge to pandas: sorting a list of records by a field with `key=` (`collections/nested-data`, with a named
       function, as `lambda` comes in chapter 12); `csv.DictWriter` (`files-data/csv`); `json.dumps` with
       `ensure_ascii=False` for umlauts (`files-data/json`)

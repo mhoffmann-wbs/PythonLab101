@@ -155,6 +155,9 @@ export const pythonDocs = {
 	AttributeError: ['library/exceptions.html#AttributeError', 'AttributeError', 'api'],
 	ZeroDivisionError: ['library/exceptions.html#ZeroDivisionError', 'ZeroDivisionError', 'api'],
 	NameError: ['library/exceptions.html#NameError', 'NameError', 'api'],
+	SyntaxError: ['library/exceptions.html#SyntaxError', 'SyntaxError', 'api'],
+	IndentationError: ['library/exceptions.html#IndentationError', 'IndentationError', 'api'],
+	KeyboardInterrupt: ['library/exceptions.html#KeyboardInterrupt', 'KeyboardInterrupt', 'api'],
 	AssertionError: ['library/exceptions.html#AssertionError', 'AssertionError', 'api'],
 	LookupError: ['library/exceptions.html#LookupError', 'LookupError', 'api'],
 	ArithmeticError: ['library/exceptions.html#ArithmeticError', 'ArithmeticError', 'api'],
@@ -413,6 +416,11 @@ export const pythonDocs = {
 	'tutorial:handling-exceptions': [
 		'tutorial/errors.html#handling-exceptions',
 		'Handling exceptions',
+		'guide'
+	],
+	'tutorial:exception-chaining': [
+		'tutorial/errors.html#exception-chaining',
+		'Exception chaining',
 		'guide'
 	],
 	'tutorial:cleanup': [

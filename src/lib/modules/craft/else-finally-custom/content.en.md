@@ -127,17 +127,45 @@ Which lines are printed? Think about what `type(error).__name__` gives, and abou
 
 </TryThis>
 
+## One error from another: `raise … from`
+
+Inside a shop, a missing price is a `KeyError` from the dictionary. A caller shouldn't need to know
+that the prices live in a dictionary; it should get a `ShopError`, which it can catch. So you catch
+the `KeyError` and raise your own error instead. Write `from error` after it: that keeps the original
+error as the **cause** of the new one.
+
+<PythonPanel code={examples.priceOf} />
+
+The program prints `2.5`, then stops with **two** tracebacks. The first ends with `KeyError: 'cake'`,
+the error that really happened, in line 10. Then comes the line
+`The above exception was the direct cause of the following exception:`, and the second traceback
+ends with `ShopError: no price for cake`. The caller sees your error, and whoever reads the traceback
+still sees where it came from. This is described in <DocLink doc="tutorial:exception-chaining" />
+and <DocLink doc="reference:raise" />.
+
+Without `from error`, Python shows both tracebacks as well, but joins them with
+`During handling of the above exception, another exception occurred:`. That reads like a second
+accident inside the `except` block; `from` says that the new error is on purpose. With `from None`
+only your error is shown, and the `KeyError` is hidden.
+
 ## Common mistakes
 
 - **Putting code into `try` that belongs in `else`.** The line that uses the result goes into `else`, so that its own
   errors are not mistaken for the one you expected.
 - **Putting code into `finally` that should only run on success.** `finally` runs after a failure too. A line such as
   "saved" belongs in `else`.
+- **`return` inside `finally`.** It replaces whatever the `try` block did: its result, and even an
+  error. In the panel after this list, `save` raises a `ValueError` and still returns `'saved'`; the error is gone
+  without a trace. Python 3.14 warns before the program runs:
+  `SyntaxWarning: 'return' in a 'finally' block`. Keep `return` (and `break`) out of `finally`.
 - **Forgetting the base class.** `class OutOfStockError:` without `Exception` can be created, but
   `raise OutOfStockError("cake")` fails with `TypeError: OutOfStockError() takes no arguments`, and a bare `raise OutOfStockError` with `TypeError: exceptions must derive from BaseException`.
 - **Inheriting from `BaseException` or catching `Exception` everywhere.** Inherit from `Exception`, and catch the
   narrowest class that fits.
 
+<PythonPanel code={examples.finallyReturn} />
+
 **Takeaway:** `try` runs first, `except` runs if the named error was raised, `else` runs only if nothing was
 raised, and `finally` runs always, even for an error nobody catches and even when the `try` block returns. Your own
 exception is a class that inherits from `Exception` (or from your own base class), and callers catch it by name.
+`raise MyError(...) from error` turns one error into another and keeps the first as its cause.

@@ -134,8 +134,8 @@ die Summe am Ende?
 - **Die falsche Art von Fehler nennen.** `except ValueError:` fängt keinen `ZeroDivisionError` ab. Das
   Programm bricht ab, als gäbe es die try-Anweisung nicht.
 - **Doppelpunkt oder Einrückung vergessen.** `except ValueError` ohne Doppelpunkt ist ein
-  Syntaxfehler, und eine except-Zeile, die nicht so weit eingerückt ist wie ihr `try:`, ist ein
-  `IndentationError`.
+  Syntaxfehler, und eine except-Zeile, die nicht so weit eingerückt ist wie ihr `try:`, ist
+  ein <DocLink doc="IndentationError" />.
 
 Das Behandeln ist nur die halbe Geschichte. Kapitel 13 zeigt, wie du selbst eine Exception auslöst und
 wie eine try-Anweisung auch `else`- und `finally`-Teile haben kann. Für den Moment brauchst du nur

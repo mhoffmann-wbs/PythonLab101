@@ -18,7 +18,8 @@ export default {
 		'ZeroDivisionError',
 		'NameError',
 		'isinstance',
-		'tutorial:handling-exceptions'
+		'tutorial:handling-exceptions',
+		'KeyboardInterrupt'
 	],
 	related: [
 		'errors/exceptions-intro',

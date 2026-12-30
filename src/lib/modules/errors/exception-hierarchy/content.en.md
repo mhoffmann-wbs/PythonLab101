@@ -33,7 +33,7 @@ Each line is a kind of the line above it that is indented one step less:
     - `AssertionError`
 
 The documentation describes the top at <DocLink doc="BaseException" /> and the ordinary errors at <DocLink doc="Exception" />.
-Note that `KeyboardInterrupt` is **not** under `Exception`: it is not a mistake in your program, it is you asking it to stop. The two families have pages too:
+Note that <DocLink doc="KeyboardInterrupt" /> is **not** under `Exception`: it is not a mistake in your program, it is you asking it to stop. The two families have pages too:
 see <DocLink doc="ArithmeticError" /> and <DocLink doc="LookupError" />.
 
 ## One clause for a whole family

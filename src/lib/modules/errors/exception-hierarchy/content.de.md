@@ -32,7 +32,7 @@ Jede Zeile ist eine Art der Zeile darüber, die eine Stufe weniger eingerückt i
     - `ValueError`
     - `AssertionError`
 
-Die Dokumentation beschreibt die Spitze unter <DocLink doc="BaseException" /> und die gewöhnlichen Fehler unter <DocLink doc="Exception" />. Beachte, dass `KeyboardInterrupt` **nicht** unter `Exception` steht: Es ist kein Fehler in deinem Programm, sondern du bittest es, aufzuhören. Auch die beiden Familien haben Seiten, siehe <DocLink doc="ArithmeticError" /> und <DocLink doc="LookupError" />.
+Die Dokumentation beschreibt die Spitze unter <DocLink doc="BaseException" /> und die gewöhnlichen Fehler unter <DocLink doc="Exception" />. Beachte, dass <DocLink doc="KeyboardInterrupt" /> **nicht** unter `Exception` steht: Es ist kein Fehler in deinem Programm, sondern du bittest es, aufzuhören. Auch die beiden Familien haben Seiten, siehe <DocLink doc="ArithmeticError" /> und <DocLink doc="LookupError" />.
 
 ## Eine Klausel für eine ganze Familie
 
