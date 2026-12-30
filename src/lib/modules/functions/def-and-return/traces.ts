@@ -11,5 +11,17 @@ export default {
 
 room = area(4, 5)
 print(room)`
+	},
+	// `return low, high` hands back one tuple object; the call line unpacks it into two names.
+	spread: {
+		code: String.raw`def spread(numbers):
+    low = min(numbers)
+    high = max(numbers)
+    return low, high
+
+
+temps = [12, 17, 9, 14]
+coldest, warmest = spread(temps)
+print(coldest, warmest)`
 	}
 } satisfies Record<string, TraceSpec>;

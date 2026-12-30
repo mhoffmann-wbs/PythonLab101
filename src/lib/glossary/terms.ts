@@ -882,12 +882,12 @@ export const terms: GlossaryTerm[] = [
 		id: 'return-value',
 		term: { en: 'return value', de: 'Rückgabewert' },
 		definition: {
-			en: 'The value a function hands back to the place of the call with return. return also ends the function. Without return a function gives None.',
-			de: 'Der Wert, den eine Funktion mit return an die Stelle des Aufrufs zurückgibt. return beendet die Funktion auch. Ohne return gibt eine Funktion None zurück.'
+			en: 'The value a function hands back to the place of the call with return. return also ends the function. Without return a function gives None. return low, high hands back one tuple, which low, high = f() unpacks.',
+			de: 'Der Wert, den eine Funktion mit return an die Stelle des Aufrufs zurückgibt. return beendet die Funktion auch. Ohne return gibt eine Funktion None zurück. return low, high gibt ein Tupel zurück, das low, high = f() entpackt.'
 		},
 		modules: ['functions/def-and-return'],
 		docs: ['reference:return'],
-		see: ['function', 'none']
+		see: ['function', 'none', 'unpacking']
 	},
 	{
 		id: 'default-value',

@@ -288,7 +288,7 @@ names and glossary terms, missions only with what their chapter teaches.
       of introducing `round` in passing. A mission (a bill split with rounding)
 - [x] `while True:` with `break` (`loops/break-continue-pass`): read until `done` without repeating the
       `input()` line; compared with the condition-first loop of `loops/while-loop`. A mission (a small menu)
-- [ ] Several return values (`functions/def-and-return`): `return low, high` and `low, high = spread(...)` as a
+- [x] Several return values (`functions/def-and-return`): `return low, high` and `low, high = spread(...)` as a
       step-through (one tuple object comes back and is unpacked); `divmod` as the built-in example
 - [ ] Documenting and reading functions (`functions/parameters-and-arguments`): a docstring, `help()` on your
       own function and on `sorted` (check the output in Pyodide: `help` uses pydoc), and keyword-only

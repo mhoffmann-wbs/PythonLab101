@@ -104,6 +104,9 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 				'def add(item, items=[]):\n    items.append(item)\n    return items\n\n\nadd(1)\nprint(add(2))'
 			)
 		).toBe('[1, 2]');
+		expect(py('def f():\n    return 1, 2\n\n\nlow, high = f()\nprint(f(), low, high)')).toBe(
+			'(1, 2) 1 2'
+		);
 		expect(py('def f(*args, **kwargs):\n    return args, kwargs\n\n\nprint(f(1, 2, a=3))')).toBe(
 			"((1, 2), {'a': 3})"
 		);

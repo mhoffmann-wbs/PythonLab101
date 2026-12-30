@@ -37,6 +37,47 @@ describe('functions/def-and-return step-through', () => {
 	});
 });
 
+describe('functions/def-and-return: several return values', () => {
+	const steps = traces.traces.spread.steps as TraceStep[];
+	const ret = steps.findIndex((s) => s.event === 'return');
+	const globals = (i: number) =>
+		Object.fromEntries(
+			steps[i]!.frames[0]!.vars.map((b) => [b.name, 'repr' in b.value ? b.value.repr : '#'])
+		);
+
+	it('in the frame of spread, low is 9 and high is 17', () => {
+		const vars = steps[ret]!.frames[1]!.vars.map((b) => [
+			b.name,
+			'repr' in b.value ? b.value.repr : '#'
+		]);
+		expect(vars).toEqual(
+			expect.arrayContaining([
+				['low', '9'],
+				['high', '17']
+			])
+		);
+	});
+
+	it('the return value is one tuple object (9, 17)', () => {
+		const rv = steps[ret]!.retval!;
+		if (!('ref' in rv)) throw new Error('retval is inline');
+		const o = steps[ret]!.heap.find((x) => x.id === rv.ref) as {
+			kind: string;
+			items: { repr: string }[];
+		};
+		expect(o.kind).toBe('tuple');
+		expect(o.items.map((i) => i.repr)).toEqual(['9', '17']);
+	});
+
+	it('the next step: frame and tuple gone, coldest 9, warmest 17; output 9 17', () => {
+		const next = steps[ret + 1]!;
+		expect(next.frames.map((f) => f.name)).toEqual(['Global']);
+		expect(next.heap.some((o) => o.kind === 'tuple')).toBe(false);
+		expect(globals(ret + 1)).toMatchObject({ coldest: '9', warmest: '17' });
+		expect(steps.map((s) => s.out).join('')).toBe('9 17\n');
+	});
+});
+
 describe.skipIf(!hasVenvPython())('functions/def-and-return (Python in .venv)', () => {
 	it('Predict: HI, then None', () => {
 		expect(runProgram(examples.predict).stdout).toBe('HI\nNone\n');
@@ -63,6 +104,23 @@ describe.skipIf(!hasVenvPython())('functions/def-and-return (Python in .venv)', 
 
 	it('early: negative, then not negative', () => {
 		expect(runProgram(examples.early).stdout).toBe('negative\nnot negative\n');
+	});
+
+	it('divmod: 2 h 15 min, the tuple prints as (2, 15)', () => {
+		expect(runProgram(examples.divmod).stdout).toBe('2 h 15 min\n(2, 15)\n');
+	});
+
+	it('mistake: the whole tuple plus 1 is a TypeError', () => {
+		expect(
+			lastLine(
+				'def spread(numbers):\n    return min(numbers), max(numbers)\n\n\nresult = spread([12, 17, 9, 14])\nprint(result)\nprint(result + 1)'
+			)
+		).toBe('TypeError: can only concatenate tuple (not "int") to tuple');
+		expect(
+			runProgram(
+				'def spread(numbers):\n    return min(numbers), max(numbers)\n\n\nprint(spread([12, 17, 9, 14]))'
+			).stdout
+		).toBe('(9, 17)\n');
 	});
 
 	it('mistakes: None + 1; result is not defined outside', () => {

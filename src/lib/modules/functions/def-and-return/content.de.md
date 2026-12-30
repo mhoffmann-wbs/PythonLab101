@@ -83,11 +83,36 @@ Bei `-4` beendet das erste `return` den Aufruf, und die letzte Zeile der Funktio
 trifft das `if` nicht zu, und das letzte `return` liefert die Antwort. Die Ausgabe ist `negative`,
 dann `not negative`.
 
+## Mehrere Rückgabewerte
+
+Manchmal hat eine Funktion zwei Ergebnisse: die tiefste und die höchste Temperatur, oder die Stunden
+und die Minuten. Schreib beide hinter `return`, getrennt durch ein Komma: `return low, high`. Das
+Komma macht ein **Tupel**, wie im Modul über Tupel, die Funktion gibt also weiterhin **ein** Objekt
+zurück, ein Tupel mit zwei Elementen. Die Zeile mit dem Aufruf packt es in zwei Namen aus:
+
+<StepPlayer spec={specs.spread} trace={traces.traces.spread} />
+
+- Im Frame von `spread` zeigt `low` auf `9` und `high` auf `17`.
+- Der Rückgabe-Schritt zeigt den Rückgabewert: ein einziges Tupel-Objekt, `(9, 17)`.
+- Im nächsten Schritt sind der Frame und das Tupel weg. `coldest, warmest = spread(temps)` hat es
+  ausgepackt: `coldest` ist `9`, `warmest` ist `17`. Die Ausgabe ist `9 17`.
+
+Die eingebaute Funktion <DocLink doc="divmod" /> arbeitet genauso. Sie gibt den ganzen Teil und den
+Rest einer Division als Tupel zurück, und du packst es gleich aus:
+
+<PythonPanel code={examples.divmod} />
+
+`135` Minuten sind `2 h 15 min`; ohne Auspacken ausgegeben, erscheint das Tupel als `(2, 15)`.
+
 ## Typische Fehler
 
 - **Ausgeben statt zurückgeben.** Eine Funktion, die nur `print` aufruft, kann ihr Ergebnis nicht
   weitergeben: `total = shout("hi") + 1` scheitert, weil `shout` `None` zurückgab. Nimm `return` und
   lass den Aufrufer entscheiden, was ausgegeben wird.
+- **Das Tupel als eine Zahl benutzen.** Mit `result = spread(temps)` ist `result` das ganze Tupel
+  `(9, 17)`, und `result + 1` bricht mit
+  `TypeError: can only concatenate tuple (not "int") to tuple` ab. Pack es in so viele Namen aus,
+  wie es Werte gibt.
 - **Vergessen, dass `return` die Funktion beendet.** Zeilen danach laufen nie.
 - **Lokale Namen einer Funktion außerhalb benutzen.** `result` in `area` gibt es nur während des
   Aufrufs; `print(result)` nach dem Aufruf ist ein `NameError`. Nimm den Wert aus dem Rückgabewert.
@@ -95,4 +120,5 @@ dann `not negative`.
 
 **Merke:** Parameter sind die Namen, die eine Funktion bekommt; Argumente sind die Werte im Aufruf.
 Jeder Aufruf bekommt einen eigenen Frame, der verschwindet, wenn der Aufruf vorbei ist. `return`
-beendet die Funktion und gibt einen Wert zurück; ohne `return` gibt eine Funktion `None` zurück.
+beendet die Funktion und gibt einen Wert zurück; ohne `return` gibt eine Funktion `None` zurück. `return a, b` gibt ein Tupel
+zurück, das `x, y = f()` auspackt.

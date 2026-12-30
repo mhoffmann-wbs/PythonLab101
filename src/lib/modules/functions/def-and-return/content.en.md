@@ -81,11 +81,36 @@ For `-4`, the first `return` ends the call and the last line of the function nev
 the `if` doesn't apply and the last `return` gives the answer. The output is `negative`, then
 `not negative`.
 
+## Several return values
+
+A function sometimes has two results: the lowest and the highest temperature, or the hours and the
+minutes. Write both after `return`, separated by a comma: `return low, high`. The comma makes a
+**tuple**, as in the module on tuples, so the function still returns **one** object, a tuple with
+two items. The call line unpacks it into two names:
+
+<StepPlayer spec={specs.spread} trace={traces.traces.spread} />
+
+- In the frame of `spread`, `low` points to `9` and `high` to `17`.
+- The return step shows the return value: one tuple object, `(9, 17)`.
+- The next step, the frame is gone and so is the tuple. `coldest, warmest = spread(temps)` unpacked
+  it: `coldest` is `9`, `warmest` is `17`. The output is `9 17`.
+
+The built-in function <DocLink doc="divmod" /> works the same way. It returns the whole part and the
+remainder of a division as a tuple, and you unpack it right away:
+
+<PythonPanel code={examples.divmod} />
+
+`135` minutes are `2 h 15 min`; printed without unpacking, the tuple shows as `(2, 15)`.
+
 ## Common mistakes
 
 - **Printing instead of returning.** A function that only `print`s can't pass its result on:
   `total = shout("hi") + 1` fails because `shout` returned `None`. Use `return` and let the caller
   decide what to print.
+- **Using the tuple as one number.** With `result = spread(temps)`, `result` is the whole tuple
+  `(9, 17)`, and `result + 1` stops with
+  `TypeError: can only concatenate tuple (not "int") to tuple`. Unpack it into as many names as
+  there are values.
 - **Forgetting that `return` ends the function.** Lines after it never run.
 - **Using a function's local names outside.** `result` in `area` exists only during the call;
   `print(result)` after the call is a `NameError`. Take the value from the return instead. More
@@ -93,4 +118,5 @@ the `if` doesn't apply and the last `return` gives the answer. The output is `ne
 
 **Takeaway:** Parameters are the names a function receives; arguments are the values in the call.
 Each call gets its own frame, which disappears when the call is over. `return` ends the function and
-hands a value back; without it, a function returns `None`.
+hands a value back; without it, a function returns `None`. `return a, b` returns one tuple, which
+`x, y = f()` unpacks.

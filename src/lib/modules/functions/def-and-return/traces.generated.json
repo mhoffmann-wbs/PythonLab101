@@ -321,6 +321,644 @@
 			],
 			"truncated": false,
 			"error": null
+		},
+		"spread": {
+			"spec": "b509e1e9b2f1e602",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "spread",
+							"line": 2,
+							"vars": [
+								{
+									"name": "numbers",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "spread",
+							"line": 3,
+							"vars": [
+								{
+									"name": "numbers",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "low",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "spread",
+							"line": 4,
+							"vars": [
+								{
+									"name": "numbers",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "low",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "high",
+									"value": {
+										"repr": "17",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "return",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						},
+						{
+							"id": 2,
+							"name": "spread",
+							"line": 4,
+							"vars": [
+								{
+									"name": "numbers",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "low",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "high",
+									"value": {
+										"repr": "17",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "tuple",
+							"kind": "tuple",
+							"items": [
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": {
+						"ref": 3
+					}
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "coldest",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "warmest",
+									"value": {
+										"repr": "17",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "spread",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "temps",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "coldest",
+									"value": {
+										"repr": "9",
+										"type": "int"
+									}
+								},
+								{
+									"name": "warmest",
+									"value": {
+										"repr": "17",
+										"type": "int"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "function",
+							"kind": "function",
+							"name": "spread",
+							"params": "(numbers)",
+							"builtin": false,
+							"defaults": [],
+							"closure": []
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "12",
+									"type": "int"
+								},
+								{
+									"repr": "17",
+									"type": "int"
+								},
+								{
+									"repr": "9",
+									"type": "int"
+								},
+								{
+									"repr": "14",
+									"type": "int"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "9 17\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
 		}
 	}
 }

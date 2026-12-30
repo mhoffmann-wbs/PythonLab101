@@ -22,5 +22,8 @@ print(result)`,
 
 
 print(sign(-4))
-print(sign(7))`
+print(sign(7))`,
+	divmod: String.raw`hours, minutes = divmod(135, 60)
+print(hours, "h", minutes, "min")
+print(divmod(135, 60))`
 };
