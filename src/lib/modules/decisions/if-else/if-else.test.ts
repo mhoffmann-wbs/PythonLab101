@@ -53,4 +53,20 @@ describe.skipIf(!hasVenvPython())('decisions/if-else (Python in .venv)', () => {
 		);
 		expect(runProgram(examples.noIndent).stdout).toBe('');
 	});
+
+	it('one-line choice: Sold out with 0, In stock with 5, also inside print', () => {
+		expect(runProgram(examples.oneLine).stdout).toBe('Sold out\n');
+		expect(runProgram(examples.oneLine.replace('stock = 0', 'stock = 5')).stdout).toBe(
+			'In stock\n'
+		);
+		expect(runProgram('stock = 0\nprint("In stock" if stock > 0 else "Sold out")').stdout).toBe(
+			'Sold out\n'
+		);
+	});
+
+	it('mistake: a conditional expression without else', () => {
+		expect(lastLine('stock = 0\nlabel = "In stock" if stock > 0')).toBe(
+			"SyntaxError: expected 'else' after 'if' expression"
+		);
+	});
 });

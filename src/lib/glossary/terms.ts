@@ -380,6 +380,17 @@ export const terms: GlossaryTerm[] = [
 		see: ['block', 'comparison']
 	},
 	{
+		id: 'conditional-expression',
+		term: { en: 'conditional expression', de: 'bedingter Ausdruck' },
+		definition: {
+			en: 'A choice between two values in one line: a if condition else b is a when the condition is True, otherwise b. Unlike an if statement it has no blocks, and the else is required.',
+			de: 'Eine Wahl zwischen zwei Werten in einer Zeile: a if condition else b ist a, wenn die Bedingung True ist, sonst b. Anders als eine if-Anweisung hat er keine Blöcke, und das else ist Pflicht.'
+		},
+		modules: ['decisions/if-else', 'functional/comprehensions-deep'],
+		docs: ['reference:conditional'],
+		see: ['condition']
+	},
+	{
 		id: 'block',
 		term: { en: 'block and indentation', de: 'Block und Einrückung' },
 		definition: {
@@ -615,6 +626,28 @@ export const terms: GlossaryTerm[] = [
 		see: ['index']
 	},
 	{
+		id: 'enumerate',
+		term: { en: 'enumerate()', de: 'enumerate()' },
+		definition: {
+			en: 'A built-in function that numbers the items of a list for a for loop: for number, item in enumerate(items, start=1). Without start the numbers begin at 0, so they are the indexes.',
+			de: 'Eine eingebaute Funktion, die die Elemente einer Liste für eine for-Schleife nummeriert: for number, item in enumerate(items, start=1). Ohne start beginnen die Zahlen bei 0, sind also die Indizes.'
+		},
+		modules: ['lists/list-basics'],
+		docs: ['enumerate'],
+		see: ['index', 'for-loop']
+	},
+	{
+		id: 'split-and-join',
+		term: { en: 'split() and join()', de: 'split() und join()' },
+		definition: {
+			en: 'Two string methods that turn text into a list and back: "a b".split() is [\'a\', \'b\'], and ", ".join(words) glues a list of strings with ", " between the items.',
+			de: 'Zwei String-Methoden, die Text in eine Liste verwandeln und zurück: "a b".split() ist [\'a\', \'b\'], und ", ".join(words) klebt eine Liste von Strings mit ", " zwischen den Elementen zusammen.'
+		},
+		modules: ['lists/list-basics'],
+		docs: ['str.split', 'str.join'],
+		see: ['list', 'method']
+	},
+	{
 		id: 'method',
 		term: { en: 'method', de: 'Methode' },
 		definition: {
@@ -747,6 +780,17 @@ export const terms: GlossaryTerm[] = [
 		see: ['dictionary']
 	},
 	{
+		id: 'zip',
+		term: { en: 'zip()', de: 'zip()' },
+		definition: {
+			en: 'A built-in function that walks through several lists at once and hands out tuples: the first items, then the second ones. It stops at the shortest list; dict(zip(keys, values)) builds a dictionary.',
+			de: 'Eine eingebaute Funktion, die mehrere Listen gleichzeitig durchgeht und Tupel herausgibt: die ersten Elemente, dann die zweiten. Sie hört bei der kürzesten Liste auf; dict(zip(keys, values)) baut ein Dictionary.'
+		},
+		modules: ['collections/dict-basics'],
+		docs: ['zip', 'dict'],
+		see: ['tuple', 'dictionary']
+	},
+	{
 		id: 'hashable',
 		term: { en: 'hashable', de: 'hashbar (hashable)' },
 		definition: {
@@ -800,6 +844,17 @@ export const terms: GlossaryTerm[] = [
 		modules: ['functions/def-and-return', 'functions/parameters-and-arguments'],
 		docs: ['glossary:argument', 'tutorial:keyword-args'],
 		see: ['parameter']
+	},
+	{
+		id: 'keyword-argument',
+		term: { en: 'keyword argument', de: 'Schlüsselwortargument' },
+		definition: {
+			en: 'An argument passed with its name, as name=value: print("a", "b", sep="-") prints a-b. Keyword arguments come after the positional ones.',
+			de: 'Ein Argument, das mit seinem Namen übergeben wird, als name=wert: print("a", "b", sep="-") gibt a-b aus. Schlüsselwortargumente stehen nach den Positionsargumenten.'
+		},
+		modules: ['start/first-script', 'functions/parameters-and-arguments'],
+		docs: ['tutorial:keyword-args', 'print'],
+		see: ['argument']
 	},
 	{
 		id: 'return-value',

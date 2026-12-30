@@ -1,6 +1,7 @@
 <script>
 	import PythonPanel from '#lib/python/PythonPanel.svelte';
 	import DocLink from '#lib/ui/DocLink.svelte';
+	import Predict from '#lib/ui/Predict.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
 	import examples from './examples.ts';
 </script>
@@ -51,5 +52,36 @@ space between them. A `print()` with nothing inside prints an empty line.
 
 </TryThis>
 
+## What goes between and after
+
+`print` puts a space between the values and starts a new line at the end. Both are settings you can
+change. Write them inside the parentheses, after the values, as a name, `=` and a text: `sep="-"`
+(**sep**arator) says what goes between the values, and `end="..."` says what comes after the last
+one. A value passed with a name like this is a **keyword argument**; chapter 7 has more of them.
+
+<PythonPanel code={examples.sepEnd} />
+
+The output has three lines:
+
+- `2026-12-30`: the dash replaced the spaces between the three values.
+- `Loading...done`: the first `print` ended with `...` instead of a new line, so the next `print`
+  went on in the same line.
+- `abc`: `sep=""` is the empty text, so the values stick together.
+
+<Predict code={examples.predict} output={'x+y=z\n'}>
+
+Both settings at once, then a second `print`. What appears?
+
+</Predict>
+
+<TryThis>
+
+- Use `sep="\n"` in the first line. `\n` stands for a line break, so each value gets a line of its own.
+- Give `print("hello", sep="-")` a try. With one value there is nothing in between, so `sep`
+  changes nothing.
+
+</TryThis>
+
 **Takeaway:** a program runs its lines from top to bottom. `print(...)` shows values; text goes in
-quotes, calculations don't. Comments start with `#` and are only for people.
+quotes, calculations don't. `sep=` sets what goes between the values, `end=` what comes after them.
+Comments start with `#` and are only for people.

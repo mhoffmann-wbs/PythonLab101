@@ -57,6 +57,30 @@ Remember that case matters when strings are compared. What do the lines print?
 
 </TryThis>
 
+## A choice in one line
+
+Often both blocks do the same thing with a different value: they print one text or the other, or give
+a name one value or the other. For that, Python has a short form that fits in one line, the
+**conditional expression** `a if condition else b`. It is not a statement with blocks but **one
+value**: `a` when the condition is `True`, otherwise `b`.
+
+<PythonPanel code={examples.oneLine} />
+
+Line 2 reads almost like English: `label` is `"In stock"` if `stock > 0`, else `"Sold out"`. With
+`stock = 0` it prints `Sold out`, just like the first panel. The details are
+in <DocLink doc="reference:conditional" />.
+
+Use the short form to choose a **value**. When a branch has to do several things, the `if` statement
+with its blocks is easier to read.
+
+<TryThis>
+
+- Change `stock = 0` to `stock = 5`. Now the program prints `In stock`.
+- Leave out the name `label` and choose inside the `print`:
+  `print("In stock" if stock > 0 else "Sold out")`. The output is the same.
+
+</TryThis>
+
 ## Common mistakes
 
 Each of these stops the program before any line runs, with an error that says what is missing. Run
@@ -69,9 +93,12 @@ the panel to see the first one, and edit it to see the others.
 - **`=` instead of `==`.** `if stock = 0:` stops with
   `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?`. The condition must be
   a question, so it needs `==`.
+- **A one-line choice without `else`.** `label = "In stock" if stock > 0` stops with
+  `SyntaxError: expected 'else' after 'if' expression`: the expression must have a value in both
+  cases.
 
 <PythonPanel code={examples.noIndent} />
 
 **Takeaway:** `if condition:` runs its indented block only when the condition is `True`; `else:` runs
 its block otherwise. Both lines end with a colon, and the indentation (four spaces) decides which lines
-belong to the block.
+belong to the block. To choose between two values, `a if condition else b` does it in one line.

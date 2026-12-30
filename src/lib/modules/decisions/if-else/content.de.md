@@ -61,6 +61,30 @@ Denk daran, dass beim Vergleichen von Strings die Schreibweise zählt. Was geben
 
 </TryThis>
 
+## Eine Wahl in einer Zeile
+
+Oft machen beide Blöcke dasselbe mit einem anderen Wert: Sie geben den einen oder den anderen Text
+aus, oder sie geben einem Namen den einen oder den anderen Wert. Dafür hat Python eine Kurzform, die
+in eine Zeile passt, den **bedingten Ausdruck** (conditional expression) `a if condition else b`. Er
+ist keine Anweisung mit Blöcken, sondern **ein Wert**: `a`, wenn die Bedingung `True` ist, sonst `b`.
+
+<PythonPanel code={examples.oneLine} />
+
+Zeile 2 liest sich fast wie Englisch: `label` ist `"In stock"`, wenn (`if`) `stock > 0`, sonst
+(`else`) `"Sold out"`. Mit `stock = 0` gibt sie `Sold out` aus, genau wie das erste Feld. Die
+Einzelheiten stehen in <DocLink doc="reference:conditional" />.
+
+Nimm die Kurzform, um einen **Wert** zu wählen. Wenn ein Zweig mehrere Dinge tun muss, ist die
+`if`-Anweisung mit ihren Blöcken leichter zu lesen.
+
+<TryThis>
+
+- Ändere `stock = 0` in `stock = 5`. Jetzt gibt das Programm `In stock` aus.
+- Lass den Namen `label` weg und wähle direkt im `print`:
+  `print("In stock" if stock > 0 else "Sold out")`. Die Ausgabe ist dieselbe.
+
+</TryThis>
+
 ## Typische Fehler
 
 Jeder dieser Fehler stoppt das Programm, bevor irgendeine Zeile läuft, mit einer Meldung, die sagt,
@@ -74,9 +98,13 @@ was fehlt. Führ das Feld aus für den ersten und ändere den Code für die ande
 - **`=` statt `==`.** `if stock = 0:` bricht mit
   `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?` ab. Die Bedingung muss
   eine Frage sein, also braucht sie `==`.
+- **Eine Wahl in einer Zeile ohne `else`.** `label = "In stock" if stock > 0` bricht mit
+  `SyntaxError: expected 'else' after 'if' expression` ab: Der Ausdruck braucht in beiden Fällen einen
+  Wert.
 
 <PythonPanel code={examples.noIndent} />
 
 **Merke:** `if Bedingung:` führt seinen eingerückten Block nur aus, wenn die Bedingung `True` ist;
 `else:` führt seinen Block sonst aus. Beide Zeilen enden mit einem Doppelpunkt, und die Einrückung
-(vier Leerzeichen) entscheidet, welche Zeilen zum Block gehören.
+(vier Leerzeichen) entscheidet, welche Zeilen zum Block gehören. Um zwischen zwei Werten zu wählen,
+schafft `a if condition else b` das in einer Zeile.

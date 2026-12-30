@@ -18,5 +18,14 @@ for item in shopping:
 print(letters[1:4])
 print(letters[-2])`,
 	outOfRange: String.raw`shopping = ["milk", "eggs", "bread", "tea"]
-print(shopping[4])`
+print(shopping[4])`,
+	numbered: String.raw`shopping = ["milk", "eggs", "bread", "tea"]
+for number, item in enumerate(shopping, start=1):
+    print(number, item)`,
+	words: String.raw`line = "milk eggs  bread tea"
+words = line.split()
+print(words)
+print(len(words))
+print(", ".join(words))
+print("milk,eggs,,tea".split(","))`
 };

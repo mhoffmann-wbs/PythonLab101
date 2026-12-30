@@ -106,4 +106,20 @@ describe.skipIf(!hasVenvPython())('collections/dict-basics (Python in .venv)', (
 			runProgram('a = {"x": 1}\nb = a\nc = a.copy()\nprint(b is a, c is a, c == a)').stdout
 		).toBe('True False True\n');
 	});
+
+	it('zip: pairs in the loop, dict() from the same pairs', () => {
+		expect(runProgram(examples.zipped).stdout).toBe(
+			"soup 6\nsalad 6\npasta 8\n{'soup': 6, 'salad': 6, 'pasta': 8}\n"
+		);
+	});
+
+	it('TryThis: zip stops at the shorter list; strict=True raises ValueError', () => {
+		const longer = examples.zipped.replace('"pasta"]', '"pasta", "cake"]');
+		expect(runProgram(longer).stdout).toBe(
+			"soup 6\nsalad 6\npasta 8\n{'soup': 6, 'salad': 6, 'pasta': 8}\n"
+		);
+		expect(
+			lastLine(longer.replace('zip(dishes, prices):', 'zip(dishes, prices, strict=True):'))
+		).toBe('ValueError: zip() argument 2 is shorter than argument 1');
+	});
 });

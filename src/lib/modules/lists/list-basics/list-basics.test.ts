@@ -105,6 +105,32 @@ describe.skipIf(!hasVenvPython())('lists/list-basics (Python in .venv)', () => {
 		expect(runSnippet(s + 'print(s + ["jam"])')).toBe("['milk', 'eggs', 'bread', 'tea', 'jam']\n");
 	});
 
+	it('enumerate: numbered from 1, or from 0 without start', () => {
+		expect(runProgram(examples.numbered).stdout).toBe('1 milk\n2 eggs\n3 bread\n4 tea\n');
+		expect(runProgram(examples.numbered.replace(', start=1', '')).stdout).toBe(
+			'0 milk\n1 eggs\n2 bread\n3 tea\n'
+		);
+	});
+
+	it('split and join: words, length, glued text, an empty piece between two commas', () => {
+		expect(runProgram(examples.words).stdout).toBe(
+			"['milk', 'eggs', 'bread', 'tea']\n4\nmilk, eggs, bread, tea\n['milk', 'eggs', '', 'tea']\n"
+		);
+		const w = 'words = ["milk", "eggs", "bread", "tea"]\n';
+		expect(runSnippet(w + 'print(" - ".join(words))\nprint("".join(words))')).toBe(
+			'milk - eggs - bread - tea\nmilkeggsbreadtea\n'
+		);
+	});
+
+	it('mistakes: join on the list, join with numbers', () => {
+		expect(lastLine('words = ["milk", "eggs"]\nprint(words.join(", "))')).toBe(
+			"AttributeError: 'list' object has no attribute 'join'"
+		);
+		expect(lastLine('print(", ".join([1, 2, 3]))')).toBe(
+			'TypeError: sequence item 0: expected str instance, int found'
+		);
+	});
+
 	it('the step-through trace matches a fresh CPython trace', () => {
 		const [trace] = traceSnippets([specs.slice]);
 		expect(trace!.steps.length).toBe(traces.traces.slice.steps.length);

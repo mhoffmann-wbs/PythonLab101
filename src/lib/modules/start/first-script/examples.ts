@@ -9,5 +9,11 @@ print(7 * 6)`,
 	several: String.raw`print("Tea", "with", "milk")
 print("Price:", 3 + 0.5, "euros")
 print()
-print("The line above is empty.")`
+print("The line above is empty.")`,
+	sepEnd: String.raw`print("2026", "12", "30", sep="-")
+print("Loading", end="...")
+print("done")
+print("a", "b", "c", sep="")`,
+	predict: String.raw`print("x", "y", sep="+", end="=")
+print("z")`
 };

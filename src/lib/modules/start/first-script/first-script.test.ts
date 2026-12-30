@@ -25,4 +25,17 @@ describe.skipIf(!hasVenvPython())('start/first-script', () => {
 			'Tea with milk\nPrice: 3.5 euros\n\nThe line above is empty.\n'
 		);
 	});
+
+	it('sep and end: a dash between, ... instead of a new line, the empty separator', () => {
+		expect(runSnippet(examples.sepEnd)).toBe('2026-12-30\nLoading...done\nabc\n');
+	});
+
+	it('Predict: x+y=z', () => {
+		expect(runSnippet(examples.predict)).toBe('x+y=z\n');
+	});
+
+	it('TryThis: sep="\\n" puts each value on its own line; one value ignores sep', () => {
+		expect(runSnippet(examples.sepEnd.replace('sep="-"', 'sep="\\n"'))).toMatch(/^2026\n12\n30\n/);
+		expect(runSnippet('print("hello", sep="-")')).toBe('hello\n');
+	});
 });

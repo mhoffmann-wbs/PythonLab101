@@ -99,6 +99,29 @@ Eine Speisekarte beginnt mit zwei Einträgen. Drei Zeilen verändern sie dann. W
 
 </TryThis>
 
+## Zwei Listen zu einem Dictionary
+
+Daten kommen oft als zwei Listen, die zusammengehören: die Namen in der einen, die Preise in der
+anderen, in derselben Reihenfolge. Die eingebaute Funktion <DocLink doc="zip" /> geht beide
+gleichzeitig durch, wie ein Reißverschluss (zip), und gibt **Paare** heraus: das erste Element jeder
+Liste, dann das zweite und so weiter. Die Paare sind Tupel, also nimmt eine `for`-Schleife sie mit
+zwei Namen auseinander.
+
+<PythonPanel code={examples.zipped} />
+
+Die Schleife gibt `soup 6`, `salad 6` und `pasta 8` aus. Dann baut <DocLink doc="dict" /> aus
+denselben Paaren ein Dictionary: Der erste Teil jedes Paars wird der Schlüssel, der zweite sein Wert.
+Die letzte Zeile ist `{'soup': 6, 'salad': 6, 'pasta': 8}`.
+
+<TryThis>
+
+- Füg `dishes` ein viertes Gericht hinzu, `"cake"`, aber keinen vierten Preis. `zip` hört am Ende der
+  kürzeren Liste auf, also fällt der Kuchen ohne jede Meldung weg.
+- Schreib jetzt `zip(dishes, prices, strict=True)` in die Schleife. Bei unterschiedlich langen Listen
+  bricht sie mit `ValueError: zip() argument 2 is shorter than argument 1` ab.
+
+</TryThis>
+
 ## Häufige Fehler
 
 - **Einen fehlenden Schlüssel mit eckigen Klammern nachschlagen.** `prices["coffee"]` gibt
@@ -121,3 +144,4 @@ Eine Speisekarte beginnt mit zwei Einträgen. Drei Zeilen verändern sie dann. W
 liest, `d[key] = value` ersetzt oder fügt hinzu, `del` und `pop` entfernen, `get(key, default)`
 liest ohne Abbruch, und `in` und `len` arbeiten mit den Schlüsseln. Ein fehlender Schlüssel in
 `d[key]` ist ein `KeyError`, und ein Dictionary mit zwei Namen ändert sich für beide.
+`dict(zip(keys, values))` baut eines aus zwei Listen.

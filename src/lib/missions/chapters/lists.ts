@@ -201,4 +201,51 @@ print([t for t in temps if t > average])
 	]
 };
 
-export default [topThree, undoList, aboveAverage];
+const tidyList: Mission = {
+	id: 'lists-tidy-list',
+	chapter: 'lists',
+	kind: 'io',
+	title: { en: 'A tidy list', de: 'Eine aufgeräumte Liste' },
+	task: {
+		en: `Read one line of items, separated by spaces (sometimes several). Print how many items there are, then the items separated by a comma and a space. For \`  milk   eggs tea \`:
+
+\`\`\`
+Items: 3
+milk, eggs, tea
+\`\`\``,
+		de: `Lies eine Zeile mit Dingen ein, getrennt durch Leerzeichen (manchmal mehrere). Gib aus, wie viele Dinge es sind, und dann die Dinge, getrennt durch ein Komma und ein Leerzeichen. Für \`  milk   eggs tea \`:
+
+\`\`\`
+Items: 3
+milk, eggs, tea
+\`\`\``
+	},
+	starter: String.raw`line = input("Items: ")
+`,
+	solution: String.raw`line = input("Items: ")
+items = line.split()
+print("Items:", len(items))
+print(", ".join(items))
+`,
+	hints: [
+		{
+			en: '`split()` with nothing in the parentheses cuts the line into a list of words and ignores extra spaces.',
+			de: '`split()` ohne etwas in den Klammern zerschneidet die Zeile in eine Liste von Wörtern und ignoriert überzählige Leerzeichen.'
+		},
+		{
+			en: '`len()` counts the list. `join` is called on the glue: `", ".join(items)`.',
+			de: '`len()` zählt die Liste. `join` wird auf dem Kleber aufgerufen: `", ".join(items)`.'
+		}
+	],
+	success: {
+		en: 'Text in, list in the middle, text out: split and join are the two doors between them.',
+		de: 'Text hinein, eine Liste dazwischen, Text heraus: split und join sind die beiden Türen dazwischen.'
+	},
+	cases: [
+		{ stdin: '  milk   eggs tea \n', stdout: 'Items: 3\nmilk, eggs, tea\n' },
+		{ stdin: 'bread\n', stdout: 'Items: 1\nbread\n' },
+		{ stdin: 'a b c d\n', stdout: 'Items: 4\na, b, c, d\n' }
+	]
+};
+
+export default [topThree, undoList, aboveAverage, tidyList];

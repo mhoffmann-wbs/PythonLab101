@@ -194,4 +194,58 @@ else:
 	]
 };
 
-export default [voteTally, phoneBook, bothParties];
+const menuCard: Mission = {
+	id: 'collections-menu-card',
+	chapter: 'collections',
+	kind: 'io',
+	title: { en: 'A numbered menu', de: 'Eine nummerierte Karte' },
+	task: {
+		en: `Read two lines: the dishes, separated by spaces, and then their prices, in the same order. Print a numbered menu, one dish per line, starting at 1. For \`soup salad pasta\` and \`6 6 8\`:
+
+\`\`\`
+1. soup 6
+2. salad 6
+3. pasta 8
+\`\`\``,
+		de: `Lies zwei Zeilen ein: die Gerichte, getrennt durch Leerzeichen, und dann ihre Preise, in derselben Reihenfolge. Gib eine nummerierte Karte aus, ein Gericht pro Zeile, beginnend bei 1. Für \`soup salad pasta\` und \`6 6 8\`:
+
+\`\`\`
+1. soup 6
+2. salad 6
+3. pasta 8
+\`\`\``
+	},
+	starter: String.raw`dishes = input("Dishes: ").split()
+prices = input("Prices: ").split()
+`,
+	solution: String.raw`dishes = input("Dishes: ").split()
+prices = input("Prices: ").split()
+for number, (dish, price) in enumerate(zip(dishes, prices), start=1):
+    print(f"{number}. {dish} {price}")
+`,
+	hints: [
+		{
+			en: '`zip(dishes, prices)` gives pairs of a dish and its price; `enumerate(..., start=1)` numbers anything you loop over, pairs too.',
+			de: '`zip(dishes, prices)` gibt Paare aus einem Gericht und seinem Preis; `enumerate(..., start=1)` nummeriert alles, worüber du eine Schleife legst, auch Paare.'
+		},
+		{
+			en: 'Each round of `enumerate(zip(...))` hands you a number and a pair. Take the pair apart with parentheses: `for number, (dish, price) in ...`. A counter that you add 1 to in every round works too.',
+			de: 'Jede Runde von `enumerate(zip(...))` gibt dir eine Zahl und ein Paar. Nimm das Paar mit Klammern auseinander: `for number, (dish, price) in ...`. Ein Zähler, zu dem du in jeder Runde 1 addierst, geht auch.'
+		},
+		{
+			en: '`for number, (dish, price) in enumerate(zip(dishes, prices), start=1):`, then `print(f"{number}. {dish} {price}")`.',
+			de: '`for number, (dish, price) in enumerate(zip(dishes, prices), start=1):`, dann `print(f"{number}. {dish} {price}")`.'
+		}
+	],
+	success: {
+		en: 'zip pairs up what belongs together, enumerate counts along. Neither needs an index.',
+		de: 'zip bringt zusammen, was zusammengehört, enumerate zählt mit. Keine der beiden braucht einen Index.'
+	},
+	cases: [
+		{ stdin: 'soup salad pasta\n6 6 8\n', stdout: '1. soup 6\n2. salad 6\n3. pasta 8\n' },
+		{ stdin: 'tea\n2.5\n', stdout: '1. tea 2.5\n' },
+		{ stdin: 'a b c d\n1 2 3 4\n', stdout: '1. a 1\n2. b 2\n3. c 3\n4. d 4\n' }
+	]
+};
+
+export default [voteTally, phoneBook, bothParties, menuCard];

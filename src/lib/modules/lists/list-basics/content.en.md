@@ -72,6 +72,40 @@ lines print?
 
 </TryThis>
 
+## Numbered items, and lists from text
+
+Sometimes you need the position of each item as well. The built-in function <DocLink doc="enumerate" />
+hands the loop **pairs**: a number and an item. Two names before `in`, separated by a comma, take each
+pair apart. Chapter 6 explains these pairs (they are tuples).
+
+<PythonPanel code={examples.numbered} />
+
+It prints `1 milk`, `2 eggs`, `3 bread` and `4 tea`. Without `start=1` the counting starts at 0, so the
+numbers are the indexes. People count from 1, which is why a numbered list usually wants `start=1`.
+
+Text often arrives as one line, and a list is easier to work with. The string
+method <DocLink doc="str.split" /> cuts a text into a list of words; <DocLink doc="str.join" /> does the
+opposite and glues the items of a list into one text.
+
+<PythonPanel code={examples.words} />
+
+The output, line by line:
+
+- `['milk', 'eggs', 'bread', 'tea']`: `split()` without anything in the parentheses cuts at spaces,
+  and several spaces in a row count as one.
+- `4`: the result is an ordinary list, so `len()` and everything else above work on it.
+- `milk, eggs, bread, tea`: `join` is called **on the glue**, here `", "`, and the list goes in the
+  parentheses. The glue only goes between the items, not after the last one.
+- `['milk', 'eggs', '', 'tea']`: with a text in the parentheses, `split(",")` cuts at each comma.
+  Two commas in a row leave an empty text between them.
+
+<TryThis>
+
+- Remove `start=1` from the loop and run it. The numbers now go from 0 to 3.
+- Glue the words with `" - ".join(words)`, then with `"".join(words)`.
+
+</TryThis>
+
 ## Common mistakes
 
 - **An index that doesn't exist.** The last index of a list with four items is 3, not 4. Run the
@@ -84,10 +118,15 @@ lines print?
 - **Joining a list and a single value.** `shopping + "jam"` stops with
   `TypeError: can only concatenate list (not "str") to list`. Put the value in a list of its own:
   `shopping + ["jam"]`.
+- **`join` on the list, or with numbers.** `words.join(", ")` stops with
+  `AttributeError: 'list' object has no attribute 'join'`: the method belongs to the glue text. And
+  `", ".join([1, 2, 3])` stops with `TypeError: sequence item 0: expected str instance, int found`:
+  `join` glues texts only.
 
 <PythonPanel code={examples.outOfRange} />
 
 **Takeaway:** A list holds values in order, written `[a, b, c]`. Indexes start at 0, negative ones
 count from the end, and a bad index is an `IndexError`. `[start:stop:step]` makes a new list and
 excludes the stop. `len()` counts, `in` tests, `+` and `*` build new lists, and `for` visits the
-items.
+items; with `enumerate()` it numbers them too. `text.split()` makes a list of words, and
+`", ".join(words)` glues texts back together.

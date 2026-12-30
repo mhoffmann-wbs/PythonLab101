@@ -95,6 +95,28 @@ end, in which order, and what does `len(menu)` give?
 
 </TryThis>
 
+## Two lists into one dictionary
+
+Data often comes as two lists that belong together: the names in one, the prices in the other, in
+the same order. The built-in function <DocLink doc="zip" /> walks through both at once, like a zip
+fastener, and hands out **pairs**: the first item of each list, then the second, and so on. The
+pairs are tuples, so a `for` loop takes them apart with two names.
+
+<PythonPanel code={examples.zipped} />
+
+The loop prints `soup 6`, `salad 6` and `pasta 8`. Then <DocLink doc="dict" /> builds a dictionary
+from the same pairs: the first part of each pair becomes the key, the second its value. The last line
+is `{'soup': 6, 'salad': 6, 'pasta': 8}`.
+
+<TryThis>
+
+- Add a fourth dish, `"cake"`, to `dishes` but no fourth price. `zip` stops at the end of the
+  shorter list, so the cake is left out without any message.
+- Now write `zip(dishes, prices, strict=True)` in the loop. With lists of different lengths it stops
+  with `ValueError: zip() argument 2 is shorter than argument 1`.
+
+</TryThis>
+
 ## Common mistakes
 
 - **Looking up a missing key with square brackets.** `prices["coffee"]` gives
@@ -116,4 +138,4 @@ end, in which order, and what does `len(menu)` give?
 **Takeaway:** A dictionary stores values under unique, unchangeable keys: `d[key]` reads,
 `d[key] = value` replaces or adds, `del` and `pop` remove, `get(key, default)` reads without
 failing, and `in` and `len` work on the keys. A missing key in `d[key]` is a `KeyError`, and a
-dictionary shared by two names changes for both.
+dictionary shared by two names changes for both. `dict(zip(keys, values))` builds one from two lists.

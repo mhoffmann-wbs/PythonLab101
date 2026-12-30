@@ -1,6 +1,7 @@
 <script>
 	import PythonPanel from '#lib/python/PythonPanel.svelte';
 	import DocLink from '#lib/ui/DocLink.svelte';
+	import Predict from '#lib/ui/Predict.svelte';
 	import TryThis from '#lib/ui/TryThis.svelte';
 	import examples from './examples.ts';
 </script>
@@ -55,6 +56,38 @@ schreibt Dezimalzahlen mit Punkt, auch im deutschen Text dieser App.
 
 </TryThis>
 
+## Was dazwischen und danach kommt
+
+`print` setzt ein Leerzeichen zwischen die Werte und beginnt am Ende eine neue Zeile. Beides sind
+Einstellungen, die du ändern kannst. Schreib sie in die Klammern, nach den Werten, als Namen, `=` und
+einen Text: `sep="-"` (von **sep**arator, Trennzeichen) sagt, was zwischen die Werte kommt, und
+`end="..."` sagt, was nach dem letzten kommt. Ein Wert, der so mit einem Namen übergeben wird, ist ein
+**Schlüsselwortargument** (keyword argument); Kapitel 7 zeigt mehr davon.
+
+<PythonPanel code={examples.sepEnd} />
+
+Die Ausgabe hat drei Zeilen:
+
+- `2026-12-30`: Der Strich ersetzt die Leerzeichen zwischen den drei Werten.
+- `Loading...done`: Das erste `print` endet mit `...` statt mit einer neuen Zeile, also schreibt das
+  nächste `print` in derselben Zeile weiter.
+- `abc`: `sep=""` ist der leere Text, also kleben die Werte aneinander.
+
+<Predict code={examples.predict} output={'x+y=z\n'}>
+
+Beide Einstellungen auf einmal, dann ein zweites `print`. Was erscheint?
+
+</Predict>
+
+<TryThis>
+
+- Nimm `sep="\n"` in der ersten Zeile. `\n` steht für einen Zeilenumbruch, also bekommt jeder Wert
+  eine eigene Zeile.
+- Probier `print("hello", sep="-")` aus. Bei einem einzigen Wert gibt es kein Dazwischen, also ändert
+  `sep` nichts.
+
+</TryThis>
+
 **Merke:** Ein Programm führt seine Zeilen von oben nach unten aus. `print(...)` zeigt Werte an;
-Text steht in Anführungszeichen, Rechnungen nicht. Kommentare beginnen mit `#` und sind nur für
-Menschen.
+Text steht in Anführungszeichen, Rechnungen nicht. `sep=` legt fest, was zwischen die Werte kommt,
+`end=`, was danach kommt. Kommentare beginnen mit `#` und sind nur für Menschen.

@@ -19,5 +19,11 @@ menu["soup"] = 6
 menu["salad"] = menu["salad"] + 1
 menu["pasta"] = 8
 print(menu)
-print(len(menu))`
+print(len(menu))`,
+	zipped: String.raw`dishes = ["soup", "salad", "pasta"]
+prices = [6, 6, 8]
+for dish, price in zip(dishes, prices):
+    print(dish, price)
+menu = dict(zip(dishes, prices))
+print(menu)`
 };

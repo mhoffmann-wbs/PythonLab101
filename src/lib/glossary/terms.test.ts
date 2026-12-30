@@ -400,4 +400,19 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 			runProgram('x = 2\nx * 3', { scope: 'glossary', fresh: true, display: true }).stdout
 		).toBe('6\n');
 	});
+
+	it('keyword argument, conditional expression, enumerate, split and join, zip', () => {
+		expect(py('print("a", "b", sep="-")')).toBe('a-b');
+		expect(runFailing('print(sep="-", "a")').stderr).toContain('SyntaxError');
+		expect(py('n = 0\nprint("a" if n > 0 else "b", "a" if n == 0 else "b")')).toBe('b a');
+		expect(runFailing('x = 1 if True').stderr).toContain('SyntaxError');
+		expect(py('for number, item in enumerate(["x", "y"]):\n    print(number, item)')).toBe(
+			'0 x\n1 y'
+		);
+		expect(py('print([n for n, _ in enumerate("ab", start=1)])')).toBe('[1, 2]');
+		expect(py('print("a b".split(), ", ".join(["a", "b"]))')).toBe("['a', 'b'] a, b");
+		expect(py('print(list(zip([1, 2, 3], "ab")), dict(zip("ab", [1, 2])))')).toBe(
+			"[(1, 'a'), (2, 'b')] {'a': 1, 'b': 2}"
+		);
+	});
 });

@@ -235,12 +235,16 @@ then memory pitfalls that suit the step-through, then the bridge to pandas. Each
 (no new chapters), with EN/DE text, claims pinned, doc names in `python.ts` and glossary terms where a new term
 appears. Missions use only what their chapter teaches.
 
-- [ ] Missing everyday tools: `print(..., sep=, end=)` (`start/first-script`); the conditional expression
+- [x] Missing everyday tools: `print(..., sep=, end=)` (`start/first-script`); the conditional expression
       `a if c else b` (`decisions/if-else`); `enumerate` and `" ".join(words)` with `split()` (`lists/list-basics`);
       `zip` and `dict(zip(keys, values))` (`collections/dict-basics`). A mission for `enumerate`/`zip` and one
-      for `join`
+      for `join` (2026-12-30): a new section each, EN/DE, claims pinned; `split()` was not taught anywhere
+      either, so it comes with `join`; `sep=` introduces the term keyword argument; missions `lists-tidy-list`
+      (`split`, `len`, `join`) and `collections-menu-card` (`enumerate(zip(...), start=1)`); glossary +5
+      (keyword argument, conditional expression, `enumerate()`, `split()` and `join()`, `zip()`)
 - [ ] Assignment forms (`values/variables-and-names`): `count += 1` as rebinding and `a, b = b, a` as a
-      step-through (both names point at the other object, no temporary name)
+      step-through (both names point at the other object, no temporary name); `collections/tuples` already shows the swap
+      (and the glossary's unpacking term names it), so chapter 1 only needs it as a step-through
 - [ ] Memory pitfalls: `is` vs. `==` (`decisions/booleans-comparisons`, with `is None` as the one common use);
       `0.1 + 0.2 == 0.3` is `False`; `items += [...]` changes the list in place while `items = items + [...]`
       builds a new one, as a step-through with an alias (`lists/list-mutation`)

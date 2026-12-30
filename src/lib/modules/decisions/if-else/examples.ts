@@ -22,5 +22,8 @@ if stock > 0
     print("In stock")`,
 	assign: String.raw`stock = 3
 if stock = 0:
-    print("Sold out")`
+    print("Sold out")`,
+	oneLine: String.raw`stock = 0
+label = "In stock" if stock > 0 else "Sold out"
+print(label)`
 };

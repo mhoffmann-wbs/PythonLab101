@@ -76,6 +76,40 @@ die beiden Zeilen aus?
 
 </TryThis>
 
+## Nummerierte Elemente und Listen aus Text
+
+Manchmal brauchst du auch die Position jedes Elements. Die eingebaute Funktion <DocLink doc="enumerate" />
+gibt der Schleife **Paare**: eine Zahl und ein Element. Zwei Namen vor `in`, durch ein Komma getrennt,
+nehmen jedes Paar auseinander. Kapitel 6 erklärt diese Paare (es sind Tupel).
+
+<PythonPanel code={examples.numbered} />
+
+Sie gibt `1 milk`, `2 eggs`, `3 bread` und `4 tea` aus. Ohne `start=1` beginnt das Zählen bei 0, dann
+sind die Zahlen die Indizes. Menschen zählen ab 1, deshalb will eine nummerierte Liste meist `start=1`.
+
+Text kommt oft als eine Zeile an, und mit einer Liste lässt sich leichter arbeiten. Die
+String-Methode <DocLink doc="str.split" /> zerschneidet einen Text in eine Liste von Wörtern; <DocLink doc="str.join" />
+macht das Gegenteil und klebt die Elemente einer Liste zu einem Text zusammen.
+
+<PythonPanel code={examples.words} />
+
+Die Ausgabe, Zeile für Zeile:
+
+- `['milk', 'eggs', 'bread', 'tea']`: `split()` ohne etwas in den Klammern schneidet an Leerzeichen,
+  und mehrere Leerzeichen hintereinander zählen wie eines.
+- `4`: Das Ergebnis ist eine gewöhnliche Liste, also funktionieren `len()` und alles andere von oben.
+- `milk, eggs, bread, tea`: `join` wird **auf dem Kleber** aufgerufen, hier `", "`, und die Liste
+  kommt in die Klammern. Der Kleber kommt nur zwischen die Elemente, nicht hinter das letzte.
+- `['milk', 'eggs', '', 'tea']`: Mit einem Text in den Klammern schneidet `split(",")` an jedem Komma.
+  Zwei Kommas hintereinander lassen einen leeren Text dazwischen.
+
+<TryThis>
+
+- Entferne `start=1` aus der Schleife und führ sie aus. Die Zahlen gehen jetzt von 0 bis 3.
+- Kleb die Wörter mit `" - ".join(words)` zusammen, dann mit `"".join(words)`.
+
+</TryThis>
+
 ## Typische Fehler
 
 - **Ein Index, den es nicht gibt.** Der letzte Index einer Liste mit vier Elementen ist 3, nicht 4.
@@ -88,10 +122,15 @@ die beiden Zeilen aus?
 - **Eine Liste und einen einzelnen Wert verbinden.** `shopping + "jam"` bricht ab mit
   `TypeError: can only concatenate list (not "str") to list`. Pack den Wert in eine eigene Liste:
   `shopping + ["jam"]`.
+- **`join` auf der Liste oder mit Zahlen.** `words.join(", ")` bricht mit
+  `AttributeError: 'list' object has no attribute 'join'` ab: Die Methode gehört zum Kleber-Text. Und
+  `", ".join([1, 2, 3])` bricht mit `TypeError: sequence item 0: expected str instance, int found` ab:
+  `join` klebt nur Texte.
 
 <PythonPanel code={examples.outOfRange} />
 
 **Merke:** Eine Liste hält Werte in einer Reihenfolge, geschrieben `[a, b, c]`. Indizes beginnen bei
 0, negative zählen vom Ende, und ein falscher Index ist ein `IndexError`. `[start:stop:step]` erzeugt
 eine neue Liste und schließt den Stop aus. `len()` zählt, `in` prüft, `+` und `*` bauen neue Listen,
-und `for` besucht die Elemente.
+und `for` besucht die Elemente, mit `enumerate()` auch nummeriert. `text.split()` macht eine Liste von
+Wörtern, und `", ".join(words)` klebt Texte wieder zusammen.
