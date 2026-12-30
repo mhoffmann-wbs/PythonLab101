@@ -88,8 +88,8 @@ then runs check, lint, test and build; on `main` it deploys `build/` to Pages.
   `terms.test.ts`); the root `/` redirects by browser language. `modules/registry.ts` discovers modules via
   `import.meta.glob`, so adding a module never touches routes. Chapters (0–15) are fixed in `chapters.ts`. Shared UI
   strings go in `src/lib/i18n/{en,de}.ts`, which must have the same keys (`satisfies` enforces it).
-  `ui/ChapterArt.svelte` is a placeholder (the same picture for every chapter) until Phase 6 gives each chapter its
-  own phased story (vocabulary in `ui/art.css`, phases in `ui/artPhases.svelte.ts`).
+  `ui/ChapterArt.svelte` tells each chapter's idea as a short phased story on its tile (vocabulary in `ui/art.css`,
+  phases in `ui/artPhases.svelte.ts`; at rest the last phase, the finished picture).
 - **Modules**: a folder `src/lib/modules/<chapter>/<slug>/` with `meta.ts` (`order`, `title`, `summary`, `docs`,
   `related`), `content.{en,de}.md`, `examples.ts` (every Python snippet the content shows, as
   `export default { name: String.raw'…' }` with backticks), optional `traces.ts` (step-through snippets:

@@ -369,7 +369,7 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 		expect(tests.stderr).toMatch(/^Ran 1 test in /m);
 	});
 
-	it('ecosystem: arrays, masks, DataFrame and Series, a model fits and predicts', () => {
+	it('ecosystem: arrays, masks, DataFrame and Series, a chart, a model fits and predicts', () => {
 		expect(
 			runProgram(
 				'import numpy as np\n\nprint(np.array([1, 2, 3]) * 2, [1, 2, 3] * 2)\ntemps = np.array([18.5, 21.0, 23.5])\nprint(temps[temps > 20])'
@@ -385,6 +385,11 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 				'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nmodel.fit([[1], [2], [3]], [2, 4, 6])\nprint(round(float(model.predict([[4]])[0]), 2))'
 			).stdout
 		).toBe('8.0\n');
+		const chart = runProgram(
+			'import matplotlib.pyplot as plt\n\nline, = plt.plot([12, 7, 15])\nprint([int(x) for x in line.get_xdata()])\nplt.bar(["coffee", "tea"], [36, 18])\nplt.show()'
+		);
+		expect(chart.stdout).toBe('[0, 1, 2]\n');
+		expect(chart.images.length).toBe(1);
 	});
 
 	it('on your computer: sys.argv holds strings, script first; a cell shows its last expression', () => {

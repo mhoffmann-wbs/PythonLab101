@@ -1370,6 +1370,16 @@ export const terms: GlossaryTerm[] = [
 		see: ['mask']
 	},
 	{
+		id: 'chart',
+		term: { en: 'chart (matplotlib)', de: 'Diagramm (matplotlib)' },
+		definition: {
+			en: 'A picture of numbers, drawn with matplotlib’s pyplot (import matplotlib.pyplot as plt): plt.plot(x, y) prepares a line through the points, plt.bar(names, heights) a bar chart, and plt.show() shows the picture. With a single list, plt.plot puts the values at the positions 0, 1, 2, ...',
+			de: 'Ein Bild aus Zahlen, gezeichnet mit pyplot aus matplotlib (import matplotlib.pyplot as plt): plt.plot(x, y) bereitet eine Linie durch die Punkte vor, plt.bar(names, heights) ein Balkendiagramm, und plt.show() zeigt das Bild. Mit nur einer Liste setzt plt.plot die Werte an die Positionen 0, 1, 2, ...'
+		},
+		modules: ['ecosystem/matplotlib'],
+		see: ['array']
+	},
+	{
 		id: 'http-request',
 		term: { en: 'HTTP request and API', de: 'HTTP-Anfrage und API' },
 		definition: {

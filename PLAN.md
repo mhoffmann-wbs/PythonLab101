@@ -220,7 +220,11 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
       commands are static `bash` blocks, `requests.get` is a static block (pinned only as valid Python); jupyter's
       panels share one `scope`, so they behave like notebook cells; venv-and-pip claims nothing about
       `sys.prefix` (Pyodide and `.venv` differ); 21 doc names (`sys`, `venv`, `using/…`); 13 glossary terms
-- [ ] Per-chapter `ChapterArt` stories (replacing the placeholder); glossary complete
+- [x] Per-chapter `ChapterArt` stories (replacing the placeholder); glossary complete (2026-12-30): 16 phased
+      stories (a script prints line by line, a name moves to a new object, a True branch, loop rounds, a slice,
+      two names on one list, a dict lookup, the call stack, an exception jumps to `except`, an import, read → change
+      → write, instances of a class, filter → map, a fixed failing test, packages on Python, venv + pip); every
+      module now has a glossary term (+ `chart`, the last one missing: `ecosystem/matplotlib`)
 - [ ] Final pass: both languages, both themes, `W=500`; a11y audit; Pages deploy
 
 ## Risks to watch
