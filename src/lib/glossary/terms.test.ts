@@ -64,6 +64,7 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 	it('operators: precedence, floor division, remainder, augmented assignment', () => {
 		expect(py('print(2 + 3 * 2 ** 2, (2 + 3) * 2, 17 // 5, 17 % 5)')).toBe('14 10 3 2');
 		expect(py('count = 4\ncount += 1\nprint(count)')).toBe('5');
+		expect(py('print(round(3.14159, 2), round(3.7), round(2.5), round(3.5))')).toBe('3.14 4 2 4');
 	});
 
 	it('binary, hex, bitwise, scientific notation', () => {

@@ -93,6 +93,41 @@ old objects aren't changed; nothing points to them any more, so they vanish from
 
 </TryThis>
 
+## Ready-made helpers for numbers
+
+Some calculations come up so often that Python has a **built-in function** for them: a function
+that is there from the start, like `print`. You call each one with the numbers in parentheses, and
+the call works out to a value, just like an expression.
+
+| Call                | Result   | What it does                            |
+| ------------------- | -------- | --------------------------------------- |
+| `round(3.14159, 2)` | `3.14`   | rounds to 2 digits after the point      |
+| `round(3.7)`        | `4`      | rounds to the nearest whole number      |
+| `abs(-7)`           | `7`      | gives the distance from zero (no minus) |
+| `min(4, 9, 2)`      | `2`      | picks the smallest of several numbers   |
+| `max(4, 9, 2)`      | `9`      | picks the largest of several numbers    |
+| `divmod(17, 5)`     | `(3, 2)` | gives `17 // 5` and `17 % 5` at once    |
+
+The docs describe them under <DocLink doc="round" />, <DocLink doc="abs" />, <DocLink doc="min" />, <DocLink doc="max" />
+and <DocLink doc="divmod" />. Run them:
+
+<PythonPanel code={examples.helpers} />
+
+`round(price, 2)` gives `23.46`, a `float`; without the second number, `round(price)` gives the
+whole number `23`, an `int`. `abs(3 - 10)` is `7`: how far apart two numbers are, whichever is
+larger. `divmod(17, 5)` hands back both results of the cookie division as a pair, `(3, 2)`; the
+chapter on collections calls such a pair a tuple.
+
+One rule of `round` surprises: a number exactly halfway between two whole numbers goes to the
+**even** one. `round(2.5)` is `2`, `round(3.5)` is `4`. That way, rounding up and rounding down
+balance out over many numbers.
+
+<Predict code={examples.predictRound} output={'8 8\n2.5 -3\n'}>
+
+Two lines, four results. What do they print?
+
+</Predict>
+
 ## Text can calculate, too
 
 `+` and `*` also work on strings. `+` joins two strings, and `*` with a whole number repeats one:
@@ -104,13 +139,17 @@ old objects aren't changed; nothing points to them any more, so they vanish from
 - **Expecting `0.1 + 0.2` to be `0.3`.** It prints `0.30000000000000004`. A computer stores floats in
   binary, and `0.1` has no exact binary form, just like one third has no exact decimal form. The tiny
   error is normal in every programming language. Don't expect a calculation with floats to hit a
-  decimal number exactly.
+  decimal number exactly. To show such a result, round it: `round(0.1 + 0.2, 2)` is `0.3`.
 - **Expecting `/` to give a whole number.** `10 / 5` is `2.0`. Use `//` when you want a whole number
   of times.
 - **Dividing by zero.** `1 / 0` stops with `ZeroDivisionError: division by zero`; so do `//` and `%`.
+- **Expecting `round` to show trailing zeros.** `round(5.0, 2)` is `5.0`, not `5.00`: a number
+  keeps no zeros at the end. To print a price with two digits, format it as text, as the chapter
+  on text shows.
 - **Mixing text and numbers.** `"ab" * 3` repeats, but `"3" + 4` stops with
   `TypeError: can only concatenate str (not "int") to str`. Convert the text first: `int("3") + 4`.
 
 **Takeaway:** an expression is worked out into a value. `/` always gives a float; `//` and `%` give
 the whole part and the remainder. `**` comes first, then `*`, `/`, `//`, `%`, then `+`, `-`;
-parentheses override this. `x += 1` is `x = x + 1`: the name moves to a new value.
+parentheses override this. `x += 1` is `x = x + 1`: the name moves to a new value. `round`, `abs`,
+`min`, `max` and `divmod` are built-in functions for everyday calculations.

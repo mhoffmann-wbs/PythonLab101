@@ -283,7 +283,7 @@ Taken from the backlog, again only what no module teaches yet: the small built-i
 code (and pandas code) relies on. Same rules as Phase 7: extend existing modules, EN/DE, claims pinned, doc
 names and glossary terms, missions only with what their chapter teaches.
 
-- [ ] Numbers in chapter 1 (`values/operators-and-expressions`): `round(x, 2)` (and that `round(2.5)` is `2`),
+- [x] Numbers in chapter 1 (`values/operators-and-expressions`): `round(x, 2)` (and that `round(2.5)` is `2`),
       `abs`, `min`/`max` of several numbers, `divmod`; `decisions/booleans-comparisons` then points back instead
       of introducing `round` in passing. A mission (a bill split with rounding)
 - [ ] `while True:` with `break` (`loops/break-continue-pass`): read until `done` without repeating the

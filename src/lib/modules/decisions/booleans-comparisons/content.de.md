@@ -105,8 +105,8 @@ Es gibt `True` aus, dann `False`.
   `TypeError: '<' not supported between instances of 'str' and 'int'` ab. Stammt der Text aus
   `input()`, wandle ihn zuerst um: `int("5") < 5`.
 - **Dezimalzahlen mit `==` vergleichen.** `0.1 + 0.2 == 0.3` ist `False`, denn `0.1 + 0.2` ist
-  `0.30000000000000004` (das Modul über Operatoren erklärt, warum). Runde vorher: `round(x, 2)` rundet
-  `x` auf zwei Nachkommastellen, und `round(0.1 + 0.2, 2) == 0.3` ist `True`.
+  `0.30000000000000004` (das Modul über Operatoren erklärt, warum). Runde vorher, mit `round` aus
+  demselben Modul: `round(0.1 + 0.2, 2) == 0.3` ist `True`.
 - **`is` für Zahlen oder Text benutzen.** `a is b` kann für zwei gleiche Werte `False` sein, wie in der
   Schritt-für-Schritt-Ansicht. Vergleiche Werte mit `==`, und heb dir `is` für `None` auf.
 - **Die Grenze vergessen.** Ob `>` oder `>=` richtig ist, hängt vom Fall ab: „älter als 18“ und

@@ -94,6 +94,41 @@ Bild.
 
 </TryThis>
 
+## Fertige Helfer für Zahlen
+
+Manche Rechnungen kommen so oft vor, dass Python eine **eingebaute Funktion** dafür hat: eine
+Funktion, die von Anfang an da ist, wie `print`. Du rufst jede mit den Zahlen in Klammern auf, und
+der Aufruf wird zu einem Wert ausgerechnet, genau wie ein Ausdruck.
+
+| Aufruf              | Ergebnis | Was er tut                             |
+| ------------------- | -------- | -------------------------------------- |
+| `round(3.14159, 2)` | `3.14`   | rundet auf 2 Nachkommastellen          |
+| `round(3.7)`        | `4`      | rundet auf die nächste ganze Zahl      |
+| `abs(-7)`           | `7`      | gibt den Abstand zur Null (ohne Minus) |
+| `min(4, 9, 2)`      | `2`      | wählt die kleinste von mehreren Zahlen |
+| `max(4, 9, 2)`      | `9`      | wählt die größte von mehreren Zahlen   |
+| `divmod(17, 5)`     | `(3, 2)` | gibt `17 // 5` und `17 % 5` auf einmal |
+
+Die Doku beschreibt sie unter <DocLink doc="round" />, <DocLink doc="abs" />, <DocLink doc="min" />, <DocLink doc="max" />
+und <DocLink doc="divmod" />. Probier sie aus:
+
+<PythonPanel code={examples.helpers} />
+
+`round(price, 2)` gibt `23.46`, einen `float`; ohne die zweite Zahl gibt `round(price)` die ganze
+Zahl `23`, einen `int`. `abs(3 - 10)` ist `7`: wie weit zwei Zahlen auseinanderliegen, egal welche
+größer ist. `divmod(17, 5)` liefert beide Ergebnisse der Keks-Division als Paar, `(3, 2)`; das
+Kapitel über Sammlungen nennt so ein Paar Tupel.
+
+Eine Regel von `round` überrascht: Eine Zahl genau in der Mitte zwischen zwei ganzen Zahlen geht
+zur **geraden**. `round(2.5)` ist `2`, `round(3.5)` ist `4`. So gleichen sich Auf- und Abrunden über
+viele Zahlen aus.
+
+<Predict code={examples.predictRound} output={'8 8\n2.5 -3\n'}>
+
+Zwei Zeilen, vier Ergebnisse. Was geben sie aus?
+
+</Predict>
+
 ## Auch Text kann rechnen
 
 `+` und `*` funktionieren auch mit Strings. `+` hängt zwei Strings aneinander, `*` mit einer ganzen
@@ -105,14 +140,19 @@ ergeben für Text keinen Sinn: `"ab" - "a"` ist ein Fehler.
 - **`0.1 + 0.2` gleich `0.3` erwarten.** Es gibt `0.30000000000000004` aus. Ein Computer speichert
   Floats binär, und `0.1` hat keine exakte Binärdarstellung, so wie ein Drittel keine exakte
   Dezimaldarstellung hat. Der winzige Fehler ist in jeder Programmiersprache normal. Rechne nicht
-  damit, dass eine Rechnung mit Floats eine Dezimalzahl genau trifft.
+  damit, dass eine Rechnung mit Floats eine Dezimalzahl genau trifft. Um so ein Ergebnis zu zeigen,
+  runde es: `round(0.1 + 0.2, 2)` ist `0.3`.
 - **Von `/` eine ganze Zahl erwarten.** `10 / 5` ist `2.0`. Nimm `//`, wenn du ganze Male willst.
 - **Durch null teilen.** `1 / 0` bricht mit `ZeroDivisionError: division by zero` ab; `//` und `%`
   ebenso.
+- **Von `round` Nullen am Ende erwarten.** `round(5.0, 2)` ist `5.0`, nicht `5.00`: Eine Zahl
+  behält keine Nullen am Ende. Um einen Preis mit zwei Stellen auszugeben, formatierst du ihn als
+  Text, wie das Kapitel über Text zeigt.
 - **Text und Zahlen mischen.** `"ab" * 3` wiederholt, aber `"3" + 4` bricht mit
   `TypeError: can only concatenate str (not "int") to str` ab. Wandle den Text zuerst um:
   `int("3") + 4`.
 
 **Merke:** Ein Ausdruck wird zu einem Wert ausgerechnet. `/` gibt immer einen Float; `//` und `%`
 geben den ganzen Teil und den Rest. Zuerst kommt `**`, dann `*`, `/`, `//`, `%`, dann `+`, `-`;
-Klammern gehen vor. `x += 1` ist `x = x + 1`: Der Name wandert zu einem neuen Wert.
+Klammern gehen vor. `x += 1` ist `x = x + 1`: Der Name wandert zu einem neuen Wert. `round`, `abs`,
+`min`, `max` und `divmod` sind eingebaute Funktionen für alltägliche Rechnungen.

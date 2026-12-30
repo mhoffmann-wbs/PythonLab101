@@ -107,4 +107,59 @@ print(minutes, "minutes =", hours, "h", rest, "min")
 	]
 };
 
-export default [nextBirthday, hoursAndMinutes];
+const splitTheBill: Mission = {
+	id: 'values-split-the-bill',
+	chapter: 'values',
+	kind: 'io',
+	title: { en: 'Split the bill', de: 'Rechnung teilen' },
+	task: {
+		en: `A group shares a restaurant bill equally. Ask for the bill (a number with decimals) and the number of people (a whole number). Print each person's share, rounded to two digits after the point, like this for \`100\` and \`3\`:
+
+\`\`\`
+Each of 3 pays 33.33
+\`\`\`
+
+A share such as \`12.5\` is printed as it is, without a trailing zero.`,
+		de: `Eine Gruppe teilt eine Restaurantrechnung gleichmäßig. Frag nach dem Betrag (eine Zahl mit Nachkommastellen) und nach der Zahl der Personen (eine ganze Zahl). Gib den Anteil jeder Person aus, gerundet auf zwei Nachkommastellen, etwa so für \`100\` und \`3\`:
+
+\`\`\`
+Each of 3 pays 33.33
+\`\`\`
+
+Ein Anteil wie \`12.5\` wird so ausgegeben, wie er ist, ohne Null am Ende.`
+	},
+	starter: String.raw`bill = float(input("Bill: "))
+people = int(input("People: "))
+`,
+	solution: String.raw`bill = float(input("Bill: "))
+people = int(input("People: "))
+share = round(bill / people, 2)
+print("Each of", people, "pays", share)
+`,
+	hints: [
+		{
+			en: 'Each share is the bill divided by the number of people: `bill / people`. For `100` and `3` that is `33.333333333333336`.',
+			de: 'Jeder Anteil ist der Betrag geteilt durch die Zahl der Personen: `bill / people`. Für `100` und `3` ist das `33.333333333333336`.'
+		},
+		{
+			en: '`round(x, 2)` rounds `x` to two digits after the point: `round(33.333333333333336, 2)` is `33.33`.',
+			de: '`round(x, 2)` rundet `x` auf zwei Nachkommastellen: `round(33.333333333333336, 2)` ist `33.33`.'
+		},
+		{
+			en: '`share = round(bill / people, 2)`, then `print("Each of", people, "pays", share)`.',
+			de: '`share = round(bill / people, 2)`, dann `print("Each of", people, "pays", share)`.'
+		}
+	],
+	success: {
+		en: '`round(x, 2)` keeps two digits after the point. The rounded shares need not add up to the bill exactly: three times `33.33` is a cent short of `100`.',
+		de: '`round(x, 2)` behält zwei Nachkommastellen. Die gerundeten Anteile ergeben nicht unbedingt genau den Betrag: Dreimal `33.33` ist einen Cent weniger als `100`.'
+	},
+	cases: [
+		{ stdin: '100\n3\n', stdout: 'Each of 3 pays 33.33\n' },
+		{ stdin: '50\n4\n', stdout: 'Each of 4 pays 12.5\n' },
+		{ stdin: '95.5\n3\n', stdout: 'Each of 3 pays 31.83\n' },
+		{ stdin: '20\n3\n', stdout: 'Each of 3 pays 6.67\n' }
+	]
+};
+
+export default [nextBirthday, hoursAndMinutes, splitTheBill];

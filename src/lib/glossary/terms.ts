@@ -326,6 +326,17 @@ export const terms: GlossaryTerm[] = [
 		see: ['assignment']
 	},
 	{
+		id: 'rounding',
+		term: { en: 'rounding (round)', de: 'Runden (round)' },
+		definition: {
+			en: 'round(x, 2) rounds x to two digits after the point and gives a float; round(x) gives the nearest whole number as an int. Exactly halfway goes to the even number: round(2.5) is 2, round(3.5) is 4.',
+			de: 'round(x, 2) rundet x auf zwei Nachkommastellen und gibt einen float; round(x) gibt die nächste ganze Zahl als int. Genau in der Mitte geht es zur geraden Zahl: round(2.5) ist 2, round(3.5) ist 4.'
+		},
+		modules: ['values/operators-and-expressions', 'stdlib/math'],
+		docs: ['round'],
+		see: ['floor-division']
+	},
+	{
 		id: 'binary-hex',
 		term: { en: 'binary, octal, hexadecimal', de: 'binär, oktal, hexadezimal' },
 		definition: {

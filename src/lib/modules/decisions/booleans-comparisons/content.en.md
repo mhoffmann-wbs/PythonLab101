@@ -102,8 +102,8 @@ It prints `True`, then `False`.
   `TypeError: '<' not supported between instances of 'str' and 'int'`. If the text came from
   `input()`, convert it first: `int("5") < 5`.
 - **Comparing decimal numbers with `==`.** `0.1 + 0.2 == 0.3` is `False`, because `0.1 + 0.2` is
-  `0.30000000000000004` (the module on operators explains why). Round first: `round(x, 2)` rounds
-  `x` to two decimal places, and `round(0.1 + 0.2, 2) == 0.3` is `True`.
+  `0.30000000000000004` (the module on operators explains why). Round first, with `round` from the
+  same module: `round(0.1 + 0.2, 2) == 0.3` is `True`.
 - **Using `is` for numbers or text.** `a is b` can be `False` for two equal values, as in the
   step-through. Compare values with `==`, and keep `is` for `None`.
 - **Forgetting the boundary.** Whether `>` or `>=` is right depends on the case: "older than 18"

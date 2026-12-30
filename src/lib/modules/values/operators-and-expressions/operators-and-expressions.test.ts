@@ -87,6 +87,27 @@ describe.skipIf(!hasVenvPython())('values/operators-and-expressions (Python in .
 		expect(trace!.steps.map((s) => s.out).join('')).toBe('64\n');
 	});
 
+	it('helpers: round, abs, min, max, divmod; round(x) is an int, round(x, 2) a float', () => {
+		expect(runProgram(examples.helpers).stdout).toBe('23.46\n23\n7\n2 9\n(3, 2)\n');
+		expect(
+			runSnippet('print(round(3.14159, 2), round(3.7), abs(-7), min(4, 9, 2), max(4, 9, 2))')
+		).toBe('3.14 4 7 2 9\n');
+		expect(runSnippet('print(type(round(23.456)).__name__, type(round(23.456, 2)).__name__)')).toBe(
+			'int float\n'
+		);
+		expect(runSnippet('print(divmod(17, 5) == (17 // 5, 17 % 5))')).toBe('True\n');
+	});
+
+	it('round: halfway goes to the even number; Predict 8 8 / 2.5 -3', () => {
+		expect(runSnippet('print(round(2.5), round(3.5))')).toBe('2 4\n');
+		expect(runProgram(examples.predictRound).stdout).toBe('8 8\n2.5 -3\n');
+	});
+
+	it('mistakes: round(0.1 + 0.2, 2) is 0.3; round keeps no trailing zeros', () => {
+		expect(runSnippet('print(round(0.1 + 0.2, 2))')).toBe('0.3\n');
+		expect(runSnippet('print(round(5.0, 2))')).toBe('5.0\n');
+	});
+
 	it('strings: + joins, * repeats, - is an error', () => {
 		expect(runSnippet('print("ab" + "cd", "ab" * 3)')).toBe('abcd ababab\n');
 		const last = (code: string) => runProgram(code).error!.traceback.trimEnd().split('\n').at(-1);
