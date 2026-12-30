@@ -95,6 +95,16 @@ To write, open the file with `"w"`, `newline=""` and `encoding="utf-8"`, and mak
 It prints the file back: `name,place`, then `Ada,"Berlin, Germany"` and `Bo,Paris`. Only the
 value with the comma got quotes.
 
+Data often is a list of dicts already, the shape `DictReader` gives you. `csv.DictWriter`
+(<DocLink doc="csv.DictWriter" />) writes that shape. You tell it the columns and their order with
+`fieldnames=[...]`; `writeheader()` writes them as the first line, and `writerows(rows)` writes one
+line per dict, each value in the column of its key.
+
+<PythonPanel code={examples.dictWrite} />
+
+The file reads `name,place`, `Ada,Berlin` and `Bo,Paris`. A dict that lacks a key gets an empty
+value in that column.
+
 <Predict code={examples.predict} files={files.people} output={'2 place\n2 Berlin, Germany\n2 Paris\n'}>
 
 The file `people.csv` has a header and two rows, and one place has a comma in it. For every row,
@@ -121,10 +131,13 @@ print?
 - **Splitting by hand.** A comma inside quotes breaks `split(",")`. Let `csv` do it.
 - **Forgetting `newline=""`.** The `csv` documentation asks you to open CSV files with
   `newline=""`, for reading and for writing. Make it a habit.
+- **A key that is not a column.** If a dict has a key that is missing from `fieldnames`,
+  `DictWriter` stops with `ValueError: dict contains fields not in fieldnames: 'age'`. Add the
+  column to `fieldnames`, or leave the key out.
 - **Forgetting that `DictReader` takes the header from the file.** A key that is not a column name
   stops with a `KeyError`, for example `row["Kilos"]` with a capital letter.
 
 **Takeaway:** A CSV file is a table as text. `csv.reader` gives each row as a list of strings,
 `csv.DictReader` as a dict keyed by the header, and `csv.writer` writes rows and adds quotes
-where needed. Open CSV files with `newline=""` and `encoding="utf-8"`. Every value is a string:
+where needed; `csv.DictWriter` writes a list of dicts under a header. Open CSV files with `newline=""` and `encoding="utf-8"`. Every value is a string:
 convert with `int()` or `float()` before you calculate.

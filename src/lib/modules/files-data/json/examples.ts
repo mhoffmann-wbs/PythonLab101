@@ -49,5 +49,10 @@ items = json.loads(text)
 print(items[2][1])
 print(items[3]["ok"])
 print(len(items))
-print(json.dumps(items[2]))`
+print(json.dumps(items[2]))`,
+	umlauts: String.raw`import json
+
+city = {"name": "München", "price": "5 €"}
+print(json.dumps(city))
+print(json.dumps(city, ensure_ascii=False))`
 };

@@ -33,5 +33,18 @@ with open("people.csv", encoding="utf-8") as f:
 
 with open("people.csv", newline="", encoding="utf-8") as f:
     for row in csv.reader(f):
-        print(len(row), row[1])`
+        print(len(row), row[1])`,
+	dictWrite: String.raw`import csv
+
+people = [
+    {"name": "Ada", "place": "Berlin"},
+    {"name": "Bo", "place": "Paris"},
+]
+with open("people.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["name", "place"])
+    writer.writeheader()
+    writer.writerows(people)
+
+with open("people.csv", encoding="utf-8") as f:
+    print(f.read(), end="")`
 };

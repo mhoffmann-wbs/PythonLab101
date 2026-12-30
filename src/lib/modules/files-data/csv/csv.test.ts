@@ -121,4 +121,19 @@ with open("sales.csv", newline="", encoding="utf-8") as f:
         print(row["Kilos"])`;
 		expect(lastLine(key, f)).toBe("KeyError: 'Kilos'");
 	});
+
+	it('DictWriter: a header from fieldnames, one line per dict; a missing key is an empty value', () => {
+		const r = runProgram(examples.dictWrite);
+		expect(r.stdout).toBe('name,place\nAda,Berlin\nBo,Paris\n');
+		const missing = examples.dictWrite.replace(
+			'{"name": "Bo", "place": "Paris"}',
+			'{"name": "Bo"}'
+		);
+		expect(runProgram(missing).stdout).toBe('name,place\nAda,Berlin\nBo,\n');
+	});
+
+	it('mistake: a key that is not in fieldnames', () => {
+		const extra = examples.dictWrite.replace('"place": "Paris"}', '"place": "Paris", "age": 36}');
+		expect(lastLine(extra)).toBe("ValueError: dict contains fields not in fieldnames: 'age'");
+	});
 });

@@ -74,6 +74,16 @@ readable, indented text over several lines.
 The first output is one line, `{"city": "Oslo", "snow": true, "wind": null, "days": [1, 2]}`. The second
 is the same data over several lines, each level indented by two spaces.
 
+By default, `dumps` writes only plain English letters, digits and signs. Any other character, such as
+an umlaut or the euro sign, becomes an **escape**: `\u` and the character's number in hexadecimal.
+`ensure_ascii=False` keeps the characters as they are, which is easier to read:
+
+<PythonPanel code={examples.umlauts} />
+
+The first line is `{"name": "M\u00fcnchen", "price": "5 \u20ac"}`, the second
+`{"name": "München", "price": "5 €"}`. Both are valid JSON, and `json.loads` turns either back into
+the same dict. When you write such text to a file, open it with `encoding="utf-8"`.
+
 ## A round trip changes some things
 
 Not every Python value has a JSON counterpart, so a trip to text and back can return something a
@@ -140,4 +150,4 @@ lines print? Look closely at what `null` becomes and how `dumps` writes it back.
 **Takeaway:** JSON is nested data written as text, with objects, arrays, strings, numbers, `true`, `false` and `null`
 that match `dict`, `list`, `str`, numbers, `True`, `False` and `None`. `json.loads(text)` and `json.dumps(obj)` convert
 strings, `json.load(f)` and `json.dump(obj, f)` do the same with files. Tuples come back as lists and keys as strings,
-and invalid text raises `JSONDecodeError`, a `ValueError`.
+and invalid text raises `JSONDecodeError`, a `ValueError`. `ensure_ascii=False` keeps umlauts readable.

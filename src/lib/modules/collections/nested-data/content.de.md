@@ -86,6 +86,11 @@ diese Liste an Ort und Stelle etwas an. Das Programm gibt `{'a': ['Ann', 'Bo', '
 aus, dann `3`, dann `Cy`. `groups["b"][0]` ist das erste Element der Liste unter `b`. Jede Tiefe
 geht: Lies jede Ebene von links nach rechts, ein `[...]` pro Schritt.
 
+Eine Liste von Datensätzen nach einem ihrer Schlüssel zu sortieren, etwa die Bücher nach Jahr,
+braucht noch ein Werkzeug: `sorted` muss erfahren, welchen Wert jedes Dicts es vergleichen soll. Das
+ist eine Funktion, die du `sorted` als `key=` übergibst, und Kapitel 12 zeigt, wie:
+`sorted(books, key=lambda book: book["year"])`.
+
 ## Häufige Fehler
 
 - **Ein Schlüssel, den es nicht gibt.** `books[1]["titel"]` bricht mit `KeyError: 'titel'` ab, und

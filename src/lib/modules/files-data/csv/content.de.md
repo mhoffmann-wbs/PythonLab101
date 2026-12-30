@@ -99,6 +99,16 @@ Wert bleibt.
 Es gibt die Datei wieder aus: `name,place`, dann `Ada,"Berlin, Germany"` und `Bo,Paris`. Nur der
 Wert mit dem Komma bekam Anführungszeichen.
 
+Oft sind Daten schon eine Liste von Dicts, die Form, die dir `DictReader` liefert. `csv.DictWriter`
+(<DocLink doc="csv.DictWriter" />) schreibt diese Form. Du nennst ihm die Spalten und ihre
+Reihenfolge mit `fieldnames=[...]`; `writeheader()` schreibt sie als erste Zeile, und
+`writerows(rows)` schreibt eine Zeile pro Dict, jeden Wert in die Spalte seines Schlüssels.
+
+<PythonPanel code={examples.dictWrite} />
+
+Die Datei lautet `name,place`, `Ada,Berlin` und `Bo,Paris`. Fehlt einem Dict ein Schlüssel, bleibt
+der Wert in dieser Spalte leer.
+
 <Predict code={examples.predict} files={files.people} output={'2 place\n2 Berlin, Germany\n2 Paris\n'}>
 
 Die Datei `people.csv` hat eine Kopfzeile und zwei Zeilen, und ein Ort enthält ein Komma. Für jede
@@ -127,11 +137,15 @@ Zeilen aus?
   `csv` das machen.
 - **`newline=""` vergessen.** Die `csv`-Dokumentation verlangt, CSV-Dateien mit `newline=""` zu
   öffnen, zum Lesen und zum Schreiben. Mach es dir zur Gewohnheit.
+- **Ein Schlüssel, der keine Spalte ist.** Hat ein Dict einen Schlüssel, der in `fieldnames` fehlt,
+  bricht `DictWriter` mit `ValueError: dict contains fields not in fieldnames: 'age'` ab. Nimm die
+  Spalte in `fieldnames` auf oder lass den Schlüssel weg.
 - **Vergessen, dass `DictReader` die Schlüssel aus der Datei nimmt.** Ein Schlüssel, der kein
   Spaltenname ist, bricht mit einem `KeyError` ab, zum Beispiel `row["Kilos"]` mit großem K.
 
 **Merke:** Eine CSV-Datei ist eine Tabelle als Text. `csv.reader` liefert jede Zeile als Liste von
 Strings, `csv.DictReader` als Dict mit der Kopfzeile als Schlüsseln, und `csv.writer` schreibt
-Zeilen und setzt Anführungszeichen, wo nötig. Öffne CSV-Dateien mit `newline=""` und
+Zeilen und setzt Anführungszeichen, wo nötig; `csv.DictWriter` schreibt eine Liste von Dicts unter
+eine Kopfzeile. Öffne CSV-Dateien mit `newline=""` und
 `encoding="utf-8"`. Jeder Wert ist ein String: Wandle mit `int()` oder `float()` um, bevor du
 rechnest.

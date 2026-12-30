@@ -75,6 +75,17 @@ lesbarer, eingerückter Text über mehrere Zeilen.
 Die erste Ausgabe ist eine Zeile, `{"city": "Oslo", "snow": true, "wind": null, "days": [1, 2]}`. Die zweite
 sind dieselben Daten über mehrere Zeilen, jede Ebene um zwei Leerzeichen eingerückt.
 
+Standardmäßig schreibt `dumps` nur einfache englische Buchstaben, Ziffern und Zeichen. Jedes andere
+Zeichen, etwa ein Umlaut oder das Euro-Zeichen, wird zu einer **Escape-Sequenz**: `\u` und die Nummer
+des Zeichens in Hexadezimal. `ensure_ascii=False` lässt die Zeichen, wie sie sind, und das liest sich
+leichter:
+
+<PythonPanel code={examples.umlauts} />
+
+Die erste Zeile ist `{"name": "M\u00fcnchen", "price": "5 \u20ac"}`, die zweite
+`{"name": "München", "price": "5 €"}`. Beides ist gültiges JSON, und `json.loads` macht aus beidem
+wieder dasselbe Dict. Schreibst du solchen Text in eine Datei, öffne sie mit `encoding="utf-8"`.
+
 ## Ein Hin und Zurück verändert manches
 
 Nicht jeder Python-Wert hat in JSON eine Entsprechung, deshalb kann ein Weg zu Text und zurück etwas anderes
@@ -147,4 +158,4 @@ Ein JSON-Array mit einer Zahl, einem String, einem verschachtelten Array und ein
 **Merke:** JSON sind verschachtelte Daten als Text, mit Objekten, Arrays, Strings, Zahlen, `true`, `false` und
 `null`, die zu `dict`, `list`, `str`, Zahlen, `True`, `False` und `None` passen. `json.loads(text)` und
 `json.dumps(obj)` wandeln Strings, `json.load(f)` und `json.dump(obj, f)` tun dasselbe mit Dateien. Tupel kommen
-als Listen zurück und Schlüssel als Strings, und ungültiger Text löst `JSONDecodeError` aus, einen `ValueError`.
+als Listen zurück und Schlüssel als Strings, und ungültiger Text löst `JSONDecodeError` aus, einen `ValueError`. `ensure_ascii=False` hält Umlaute lesbar.

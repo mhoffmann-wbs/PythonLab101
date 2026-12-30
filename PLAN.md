@@ -265,10 +265,13 @@ appears. Missions use only what their chapter teaches.
       reader's files; nothing after `from None`), pinned in `harness.test.ts`. A `raise … from` section
       (two tracebacks, vs. "During handling…" and `from None`) and `return` in `finally` as a mistake
       (the error vanishes; 3.14's `SyntaxWarning`); doc names `tutorial:exception-chaining`
-- [ ] Bridge to pandas: sorting a list of records by a field with `key=` (`collections/nested-data`, with a named
+- [x] Bridge to pandas: sorting a list of records by a field with `key=` (`collections/nested-data`, with a named
       function, as `lambda` comes in chapter 12); `csv.DictWriter` (`files-data/csv`); `json.dumps` with
-      `ensure_ascii=False` for umlauts (`files-data/json`)
-- [ ] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero
+      `ensure_ascii=False` for umlauts (`files-data/json`) (2026-12-30): `def` comes in chapter 7, after
+      `nested-data`, and `functional/lambda-and-key` already sorts records by a field, so `nested-data` only
+      points ahead (the books by year); `DictWriter` (`fieldnames`, `writeheader`, `writerows`; a missing key
+      is an empty value, an extra key a `ValueError`); `ensure_ascii=False` (`\u00fc` vs. `ü`, both load
+      back the same, files with `encoding="utf-8"`)
 
 ## Risks to watch
 

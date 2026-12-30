@@ -112,4 +112,9 @@ describe.skipIf(!hasVenvPython())('collections/nested-data (Python in .venv)', (
 			"KeyError: 'rating'"
 		);
 	});
+
+	it('sorting the books by year (chapter 12): Emma, Ulysses, Dune', () => {
+		const code = `${examples.books}\nfor book in sorted(books, key=lambda book: book["year"]):\n    print(book["title"])`;
+		expect(runProgram(code).stdout).toMatch(/Emma\nUlysses\nDune\n$/);
+	});
 });

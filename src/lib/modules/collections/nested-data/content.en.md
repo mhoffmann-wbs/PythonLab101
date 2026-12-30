@@ -82,6 +82,10 @@ in place. The program prints `{'a': ['Ann', 'Bo', 'Di'], 'b': ['Cy']}`, then `3`
 `groups["b"][0]` is the first item of the list under `b`. Any depth works: read each level
 left to right, one `[...]` per step.
 
+Sorting a list of records by one of their keys, say the books by year, needs one more tool:
+`sorted` has to be told which value of each dict to compare. That is a function you hand to
+`sorted` as `key=`, and chapter 12 shows how: `sorted(books, key=lambda book: book["year"])`.
+
 ## Common mistakes
 
 - **A key that is not there.** `books[1]["titel"]` stops with `KeyError: 'titel'`, and so does

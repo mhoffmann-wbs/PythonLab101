@@ -125,4 +125,15 @@ describe.skipIf(!hasVenvPython())('files-data/json (Python in .venv)', () => {
 		expect(err('{"wind": None}')).toContain('Expecting value');
 		expect(err('{"a": 1,}')).toContain('Illegal trailing comma before end of object');
 	});
+
+	it('ensure_ascii: escapes by default, the characters with False; both load back the same', () => {
+		expect(runProgram(examples.umlauts).stdout).toBe(
+			'{"name": "M\\u00fcnchen", "price": "5 \\u20ac"}\n{"name": "München", "price": "5 €"}\n'
+		);
+		const back = examples.umlauts.replace(
+			/print\(json\.dumps\(city\)\)\n.*$/s,
+			'a = json.loads(json.dumps(city))\nb = json.loads(json.dumps(city, ensure_ascii=False))\nprint(a == b == city)'
+		);
+		expect(runProgram(back).stdout).toBe('True\n');
+	});
 });

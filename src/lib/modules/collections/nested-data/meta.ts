@@ -22,6 +22,7 @@ export default {
 		'collections/dict-iteration',
 		'lists/nested-lists',
 		'lists/list-mutation',
-		'lists/list-comprehensions'
+		'lists/list-comprehensions',
+		'functional/lambda-and-key'
 	]
 } satisfies ModuleMetaInput;
