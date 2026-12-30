@@ -228,7 +228,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - [x] Final pass: both languages, both themes, `W=500`; a11y audit; Pages deploy (2026-12-30): axe `{}` on all 280
       pages in light and dark; `a11y-audit.mjs` reports a page where axe did not run instead of crashing
 
-### Phase 7 – Everyday tools and gaps
+### Phase 7 – Everyday tools and gaps ✅ (2026-12-30)
 
 Taken from the backlog: the tools everyday Python (and pandas code) uses constantly but no module teaches yet,
 then memory pitfalls that suit the step-through, then the bridge to pandas. Each item extends existing modules
