@@ -10,5 +10,12 @@ year, month, day = date
 print(f"{day}.{month}.{year}")`,
 	predict: String.raw`a, b, c = 1, 2, 3
 a, b, c = c, a, b
-print(a, b, c)`
+print(a, b, c)`,
+	starred: String.raw`row = ("Ann", 9, 7, 8)
+name, *scores = row
+print(name, scores)
+*others, last = row
+print(last)
+first, *rest = (5,)
+print(first, rest)`
 };

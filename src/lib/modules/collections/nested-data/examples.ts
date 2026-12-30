@@ -25,5 +25,19 @@ print(groups["b"][0])`,
 	predict: String.raw`rows = [{"n": 1}, {"n": 2}]
 for row in rows:
     row["n"] = row["n"] * 10
-print(rows)`
+print(rows)`,
+	grouping: String.raw`people = [
+    {"name": "Ann", "city": "Oslo"},
+    {"name": "Bo", "city": "Rome"},
+    {"name": "Cy", "city": "Oslo"},
+]
+by_city = {}
+for person in people:
+    city = person["city"]
+    if city not in by_city:
+        by_city[city] = []
+    by_city[city].append(person["name"])
+print(by_city)
+for city, names in by_city.items():
+    print(city, len(names), names)`
 };

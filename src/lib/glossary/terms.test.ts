@@ -152,6 +152,12 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 	});
 
 	it('tuples, sets, dicts: comma, unpacking, set operations, keys, hashable, records', () => {
+		expect(py('first, *rest = (1, 2, 3)\nprint(first, rest)')).toBe('1 [2, 3]');
+		expect(
+			py(
+				'by_city = {}\nfor name, city in [("Ann", "Oslo"), ("Bo", "Rome"), ("Cy", "Oslo")]:\n    if city not in by_city:\n        by_city[city] = []\n    by_city[city].append(name)\nprint(by_city["Oslo"])'
+			)
+		).toBe("['Ann', 'Cy']");
 		expect(py('print(type((5)).__name__, type((5,)).__name__)')).toBe('int tuple');
 		expect(py('a, b = 1, 2\na, b = b, a\nprint(a, b)')).toBe('2 1');
 		expect(py('a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a | b, a & b, a - b, type({}).__name__)')).toBe(

@@ -78,6 +78,19 @@ you separate values with commas, and you can turn one into the other with `list(
 `tuple(items)`. The type is documented as <DocLink doc="tuple" />, with the operations it shares
 with lists in <DocLink doc="types:tuple" />.
 
+## The first item and the rest
+
+Unpacking needs as many names as there are items, unless one name has a star. `name, *scores = row`
+gives the first item to `name`, and the starred name collects **all the rest**, however many there
+are. The star can stand at any place, but only once: `*others, last = row` takes the last item.
+See <DocLink doc="reference:assignment" />.
+
+<PythonPanel code={examples.starred} />
+
+The output is `Ann [9, 7, 8]`, then `8`, then `5 []`. The starred name always gets a **list**,
+even when the right side is a tuple, and an empty list when nothing is left over. This is handy for
+a row of data whose first item is a label and whose other items are values.
+
 ## Common mistakes
 
 - **Trying to change a tuple.** `date[0] = 2027` gives the `TypeError` above, and `date.append(1)`
@@ -89,8 +102,11 @@ with lists in <DocLink doc="types:tuple" />.
   `ValueError: too many values to unpack (expected 2, got 3)`, too many give
   `ValueError: not enough values to unpack (expected 3, got 2)`.
   See <DocLink doc="ValueError" />.
+- **Two stars in one unpacking.** `a, *b, *c = 1, 2, 3` is refused before anything runs:
+  `SyntaxError: multiple starred expressions in assignment`. Python could not tell where `b` ends.
 - **An index that is too large.** `date[5]` gives `IndexError: tuple index out of range`.
 
 **Takeaway:** A tuple, written `(a, b, c)`, is an ordered record that cannot be changed: you read it like a
 list but you replace it instead of altering it. The comma makes it, so a one-item tuple is `(5,)`.
 Unpacking, `x, y = point`, gives every item a name, and `a, b = b, a` swaps two names.
+`first, *rest = row` gives the first item a name and the rest as a list.

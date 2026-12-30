@@ -248,4 +248,72 @@ for number, (dish, price) in enumerate(zip(dishes, prices), start=1):
 	]
 };
 
-export default [voteTally, phoneBook, bothParties, menuCard];
+const byCity: Mission = {
+	id: 'collections-by-city',
+	chapter: 'collections',
+	kind: 'io',
+	title: { en: 'Who lives where', de: 'Wer wohnt wo' },
+	task: {
+		en: `People type their name and their city, separated by a space, one person per line, until the line \`done\`. Print each city with the names of the people who live there, in the order the cities and the names first appeared. For \`Ann Oslo\`, \`Bo Rome\`, \`Cy Oslo\`, \`done\`:
+
+\`\`\`
+Oslo: Ann, Cy
+Rome: Bo
+\`\`\``,
+		de: `Leute tippen ihren Namen und ihre Stadt ein, getrennt durch ein Leerzeichen, eine Person pro Zeile, bis zur Zeile \`done\`. Gib jede Stadt mit den Namen der Leute aus, die dort wohnen, in der Reihenfolge, in der Städte und Namen zuerst vorkamen. Für \`Ann Oslo\`, \`Bo Rome\`, \`Cy Oslo\`, \`done\`:
+
+\`\`\`
+Oslo: Ann, Cy
+Rome: Bo
+\`\`\``
+	},
+	starter: String.raw`by_city = {}
+line = input("Name and city: ")
+while line != "done":
+    name, city = line.split()
+    by_city[city] = [name]
+    line = input("Name and city: ")
+for city, names in by_city.items():
+    print(city + ":", ", ".join(names))
+`,
+	solution: String.raw`by_city = {}
+line = input("Name and city: ")
+while line != "done":
+    name, city = line.split()
+    if city not in by_city:
+        by_city[city] = []
+    by_city[city].append(name)
+    line = input("Name and city: ")
+for city, names in by_city.items():
+    print(city + ":", ", ".join(names))
+`,
+	hints: [
+		{
+			en: 'The starter makes a new list with one name for every person, so a second person in the same city replaces the first.',
+			de: 'Das Startprogramm macht für jede Person eine neue Liste mit einem Namen, deshalb ersetzt eine zweite Person in derselben Stadt die erste.'
+		},
+		{
+			en: 'Make the empty list only the first time a city turns up (`if city not in by_city:`), and `append` the name every time.',
+			de: 'Leg die leere Liste nur beim ersten Auftauchen einer Stadt an (`if city not in by_city:`) und häng den Namen jedes Mal mit `append` an.'
+		},
+		{
+			en: '`if city not in by_city:` with `by_city[city] = []` inside, then `by_city[city].append(name)`.',
+			de: '`if city not in by_city:` mit `by_city[city] = []` darin, dann `by_city[city].append(name)`.'
+		}
+	],
+	success: {
+		en: 'A dict of lists groups records: one key per city, one list that grows with each person. Counting, totalling or averaging per group starts from the same shape.',
+		de: 'Ein Dict von Listen gruppiert Datensätze: ein Schlüssel pro Stadt, eine Liste, die mit jeder Person wächst. Zählen, Summieren oder Mitteln pro Gruppe beginnt mit derselben Form.'
+	},
+	cases: [
+		{ stdin: 'Ann Oslo\nBo Rome\nCy Oslo\ndone\n', stdout: 'Oslo: Ann, Cy\nRome: Bo\n' },
+		{ stdin: 'Di Lima\ndone\n', stdout: 'Lima: Di\n' },
+		{
+			stdin: 'Ed Kyiv\nFay Kyiv\nGus Kyiv\nHal Bern\ndone\n',
+			stdout: 'Kyiv: Ed, Fay, Gus\nBern: Hal\n'
+		},
+		{ stdin: 'done\n', stdout: '' }
+	]
+};
+
+export default [voteTally, phoneBook, bothParties, menuCard, byCity];

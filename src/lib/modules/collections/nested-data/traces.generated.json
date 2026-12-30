@@ -1328,6 +1328,3205 @@
 			],
 			"truncated": false,
 			"error": null
+		},
+		"grouping": {
+			"spec": "988bbbcf722ea089",
+			"steps": [
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 10,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 10,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 3
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 8,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 8,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 9,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 9,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 11,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 11,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 7,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 7,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cy'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 12,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 12,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cy'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "people",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "by_city",
+									"value": {
+										"ref": 5
+									}
+								},
+								{
+									"name": "person",
+									"value": {
+										"ref": 4
+									}
+								},
+								{
+									"name": "city",
+									"value": {
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"ref": 2
+								},
+								{
+									"ref": 3
+								},
+								{
+									"ref": 4
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Ann'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 3,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Bo'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 4,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'name'",
+										"type": "str"
+									},
+									{
+										"repr": "'Cy'",
+										"type": "str"
+									}
+								],
+								[
+									{
+										"repr": "'city'",
+										"type": "str"
+									},
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 5,
+							"type": "dict",
+							"kind": "dict",
+							"entries": [
+								[
+									{
+										"repr": "'Oslo'",
+										"type": "str"
+									},
+									{
+										"ref": 6
+									}
+								],
+								[
+									{
+										"repr": "'Rome'",
+										"type": "str"
+									},
+									{
+										"ref": 7
+									}
+								]
+							],
+							"more": 0
+						},
+						{
+							"id": 6,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Ann'",
+									"type": "str"
+								},
+								{
+									"repr": "'Cy'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 7,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'Bo'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "{'Oslo': ['Ann', 'Cy'], 'Rome': ['Bo']}\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
 		}
 	}
 }

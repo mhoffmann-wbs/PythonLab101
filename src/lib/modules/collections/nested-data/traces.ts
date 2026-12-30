@@ -1,4 +1,4 @@
-// The memory step-through of the module. After a change, run `node scripts/gen_traces.mjs collections/nested-data`.
+// The memory step-throughs of the module. After a change, run `node scripts/gen_traces.mjs collections/nested-data`.
 import type { TraceSpec } from '#lib/python/traceTypes.ts';
 
 export default {
@@ -16,5 +16,20 @@ total = 0
 for book in books:
     total += book["rating"]
 print(total)`
+	},
+	// Grouping: a new empty list the first time a city turns up, then append to the list of that city.
+	grouping: {
+		code: String.raw`people = [
+    {"name": "Ann", "city": "Oslo"},
+    {"name": "Bo", "city": "Rome"},
+    {"name": "Cy", "city": "Oslo"},
+]
+by_city = {}
+for person in people:
+    city = person["city"]
+    if city not in by_city:
+        by_city[city] = []
+    by_city[city].append(person["name"])
+print(by_city)`
 	}
 } satisfies Record<string, TraceSpec>;

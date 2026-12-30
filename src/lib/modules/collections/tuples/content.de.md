@@ -81,6 +81,20 @@ entsteht auch, wenn du Werte mit Kommas trennst, und mit `list(date)` und `tuple
 du das eine ins andere um. Der Typ ist als <DocLink doc="tuple" /> dokumentiert, die Operationen,
 die er mit Listen teilt, in <DocLink doc="types:tuple" />.
 
+## Das erste Element und der Rest
+
+Beim Auspacken brauchst du so viele Namen, wie es Elemente gibt, außer ein Name hat einen Stern.
+`name, *scores = row` gibt das erste Element an `name`, und der Name mit Stern sammelt **den ganzen
+Rest**, egal wie viele Elemente es sind. Der Stern darf an jeder Stelle stehen, aber nur einmal:
+`*others, last = row` nimmt das letzte Element. Siehe <DocLink doc="reference:assignment" />.
+
+<PythonPanel code={examples.starred} />
+
+Die Ausgabe ist `Ann [9, 7, 8]`, dann `8`, dann `5 []`. Der Name mit Stern bekommt immer eine
+**Liste**, auch wenn rechts ein Tupel steht, und eine leere Liste, wenn nichts übrig bleibt. Das ist
+praktisch für eine Datenzeile, deren erstes Element eine Beschriftung ist und deren übrige Elemente
+Werte sind.
+
 ## Häufige Fehler
 
 - **Ein Tupel ändern wollen.** `date[0] = 2027` gibt den `TypeError` von oben, und
@@ -92,9 +106,12 @@ die er mit Listen teilt, in <DocLink doc="types:tuple" />.
   `ValueError: too many values to unpack (expected 2, got 3)`, zu viele geben
   `ValueError: not enough values to unpack (expected 3, got 2)`.
   Siehe <DocLink doc="ValueError" />.
+- **Zwei Sterne in einem Auspacken.** `a, *b, *c = 1, 2, 3` wird abgelehnt, bevor etwas läuft:
+  `SyntaxError: multiple starred expressions in assignment`. Python wüsste nicht, wo `b` endet.
 - **Ein zu großer Index.** `date[5]` gibt `IndexError: tuple index out of range`.
 
 **Merke:** Ein Tupel, geschrieben `(a, b, c)`, ist ein geordneter Datensatz, der sich nicht ändern
 lässt: Du liest es wie eine Liste, aber du ersetzt es, statt es zu verändern. Das Komma macht es,
 ein Tupel mit einem Element ist also `(5,)`. Auspacken, `x, y = point`, gibt jedem Element einen
-Namen, und `a, b = b, a` vertauscht zwei Namen.
+Namen, und `a, b = b, a` vertauscht zwei Namen. `first, *rest = row` gibt dem
+ersten Element einen Namen und den Rest als Liste.

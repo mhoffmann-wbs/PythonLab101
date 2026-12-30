@@ -294,7 +294,7 @@ names and glossary terms, missions only with what their chapter teaches.
       own function and on `sorted` (check the output in Pyodide: `help` uses pydoc), and keyword-only
       parameters (`def f(a, *, b)`), so that a signature such as
       `sorted(iterable, /, *, key=None, reverse=False)` becomes readable
-- [ ] Grouping (`collections/nested-data`): records into a dict of lists (`if key not in groups:` …
+- [x] Grouping (`collections/nested-data`): records into a dict of lists (`if key not in groups:` …
       `append`), the step before pandas' `groupby`; `first, *rest` unpacking (`collections/tuples`). A mission
       (group names by city)
 - [ ] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero

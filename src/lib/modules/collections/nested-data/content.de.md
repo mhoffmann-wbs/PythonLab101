@@ -91,11 +91,40 @@ braucht noch ein Werkzeug: `sorted` muss erfahren, welchen Wert jedes Dicts es v
 ist eine Funktion, die du `sorted` als `key=` übergibst, und Kapitel 12 zeigt, wie:
 `sorted(books, key=lambda book: book["year"])`.
 
+## Datensätze gruppieren
+
+Ein Dict von Listen baust du auch, wenn du Datensätze **gruppierst**: alle Namen pro Stadt, alle
+Verkäufe pro Tag. Beginne mit einem leeren Dict. Nimm für jeden Datensatz den Wert, nach dem du
+gruppierst, lege beim ersten Auftauchen dieses Werts eine leere Liste an, und hänge an seine Liste
+an:
+
+<StepPlayer spec={specs.grouping} trace={traces.traces.grouping} />
+
+Achte auf diese Schritte:
+
+- Bei Ann ist `city` gleich `'Oslo'`, noch kein Schlüssel, also legt `by_city["Oslo"] = []` eine
+  neue, leere Liste im Speicher an, und `append` legt `'Ann'` hinein.
+- Bei Bo ist auch `'Rome'` neu, und eine zweite Liste erscheint.
+- Bei Cy ist `'Oslo'` schon ein Schlüssel: Der ▶ überspringt die Zeile mit `[]`, und `'Cy'` kommt
+  in die vorhandene Liste, neben `'Ann'`.
+
+Das Programm gibt `{'Oslo': ['Ann', 'Cy'], 'Rome': ['Bo']}` aus. Sind die Gruppen gebaut, fasst
+eine Schleife über `items()` jede zusammen:
+
+<PythonPanel code={examples.grouping} />
+
+Die letzten beiden Zeilen sind `Oslo 2 ['Ann', 'Cy']` und `Rome 1 ['Bo']`. Die Bibliothek pandas,
+im Kapitel über das Python-Ökosystem, erledigt dieses Aufteilen und Zusammenfassen in einem Schritt namens `groupby`;
+diese Schleife ist, was sie dir abnimmt.
+
 ## Häufige Fehler
 
 - **Ein Schlüssel, den es nicht gibt.** `books[1]["titel"]` bricht mit `KeyError: 'titel'` ab, und
   `groups["c"].append("Di")` ebenso mit `KeyError: 'c'`. Prüf den Schlüssel und seine
   Schreibweise, oder teste vorher mit `in`.
+- **Anhängen, bevor die Liste existiert.** Ohne die Zeilen mit `if city not in by_city:` bricht
+  `by_city[city].append(...)` schon beim ersten Datensatz mit `KeyError: 'Oslo'` ab: Es gibt noch
+  keine Liste, an die man anhängen könnte.
 - **Einen Schlüssel auf die Liste anwenden.** `books["title"]` gibt
   `TypeError: list indices must be integers or slices, not str`. Die Liste will eine Position, das
   Dict darin den Schlüssel: `books[0]["title"]`.
@@ -110,6 +139,6 @@ ist eine Funktion, die du `sorted` als `key=` übergibst, und Kapitel 12 zeigt, 
 
 **Merke:** Container lassen sich verschachteln: Eine Liste von Dicts ist eine Tabelle mit einem
 Dict pro Datensatz und denselben Schlüsseln in jedem, ein Dict von Listen gruppiert Elemente unter
-Namen. Lies von links nach rechts, ein `[...]` pro Ebene (`books[1]["title"]`). Der äußere
+Namen: Leg beim ersten Auftauchen eines Schlüssels eine leere Liste an, dann häng an. Lies von links nach rechts, ein `[...]` pro Ebene (`books[1]["title"]`). Der äußere
 Container hält Pfeile auf die inneren Objekte, also ist ein aus der Liste genommener Datensatz
 dasselbe Dict, und seine Änderung ändert den Inhalt der Liste.

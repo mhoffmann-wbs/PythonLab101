@@ -63,6 +63,35 @@ describe('collections/nested-data step-through', () => {
 	});
 });
 
+describe('collections/nested-data grouping step-through', () => {
+	const steps = traces.traces.grouping.steps as TraceStep[];
+	const g = (s: TraceStep, name: string) => s.frames[0]!.vars.find((v) => v.name === name)?.value;
+	const lists = (s: TraceStep) => {
+		const people = g(s, 'people');
+		const peopleId = people && 'ref' in people ? people.ref : -1;
+		return s.heap.filter((o) => o.kind === 'list' && o.id !== peopleId) as unknown as {
+			id: number;
+			items: { repr: string }[];
+		}[];
+	};
+
+	it('a new list for Oslo, a second for Rome; the second Oslo skips the [] line', () => {
+		const lines = steps.filter((s) => s.event === 'line').map((s) => s.line);
+		expect(lines.slice(4)).toEqual([6, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 11, 7, 12]);
+		const afterOslo = steps.findIndex((s) => s.line === 11);
+		expect(lists(steps[afterOslo]!).map((l) => l.items.length)).toEqual([0]);
+		const end = steps.at(-1)!;
+		expect(lists(end).map((l) => l.items.map((i) => i.repr))).toEqual([
+			["'Ann'", "'Cy'"],
+			["'Bo'"]
+		]);
+	});
+
+	it('prints the dict of lists', () => {
+		expect(steps.map((s) => s.out).join('')).toBe("{'Oslo': ['Ann', 'Cy'], 'Rome': ['Bo']}\n");
+	});
+});
+
 describe.skipIf(!hasVenvPython())('collections/nested-data (Python in .venv)', () => {
 	it('books: the output the text describes', () => {
 		expect(runProgram(examples.books).stdout).toBe(
@@ -96,6 +125,21 @@ describe.skipIf(!hasVenvPython())('collections/nested-data (Python in .venv)', (
 		expect(runProgram(examples.books.replace('>= 4', '>= 3')).stdout).toContain(
 			"['Dune', 'Emma', 'Ulysses']\n"
 		);
+	});
+
+	it('grouping: the dict of lists, then a summary per city', () => {
+		expect(runProgram(examples.grouping).stdout).toBe(
+			"{'Oslo': ['Ann', 'Cy'], 'Rome': ['Bo']}\nOslo 2 ['Ann', 'Cy']\nRome 1 ['Bo']\n"
+		);
+	});
+
+	it('mistake: appending before the list exists is a KeyError', () => {
+		const code = examples.grouping.replace(
+			'    if city not in by_city:\n        by_city[city] = []\n',
+			''
+		);
+		expect(code).not.toContain('not in');
+		expect(lastLine(code)).toBe("KeyError: 'Oslo'");
 	});
 
 	it('mistakes: wrong key, key on the list, repeated dict, different keys', () => {

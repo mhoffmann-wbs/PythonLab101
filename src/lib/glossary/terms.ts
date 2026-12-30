@@ -761,8 +761,8 @@ export const terms: GlossaryTerm[] = [
 		id: 'unpacking',
 		term: { en: 'unpacking', de: 'Entpacken' },
 		definition: {
-			en: 'Giving each item of a tuple or list its own name in one assignment: year, month, day = date. a, b = b, a swaps two names.',
-			de: 'Jedem Element eines Tupels oder einer Liste in einer Zuweisung einen eigenen Namen geben: year, month, day = date. a, b = b, a tauscht zwei Namen.'
+			en: 'Giving each item of a tuple or list its own name in one assignment: year, month, day = date. a, b = b, a swaps two names. With a star, first, *rest = row collects the rest in a list.',
+			de: 'Jedem Element eines Tupels oder einer Liste in einer Zuweisung einen eigenen Namen geben: year, month, day = date. a, b = b, a tauscht zwei Namen. Mit Stern sammelt first, *rest = row den Rest in einer Liste.'
 		},
 		modules: ['values/variables-and-names', 'collections/tuples', 'collections/dict-iteration'],
 		docs: ['tutorial:tuples'],
@@ -822,6 +822,17 @@ export const terms: GlossaryTerm[] = [
 		modules: ['collections/sets', 'collections/dict-basics'],
 		docs: ['glossary:hashable'],
 		see: ['set', 'key', 'mutable']
+	},
+	{
+		id: 'grouping',
+		term: { en: 'grouping (dict of lists)', de: 'Gruppieren (Dict von Listen)' },
+		definition: {
+			en: 'Sorting records into a dict of lists by one field: make an empty list the first time a key turns up, then append. by_city["Oslo"] holds the names of everyone in Oslo.',
+			de: 'Datensätze nach einem Feld in ein Dict von Listen einsortieren: beim ersten Auftauchen eines Schlüssels eine leere Liste anlegen, dann anhängen. by_city["Oslo"] hält die Namen aller in Oslo.'
+		},
+		modules: ['collections/nested-data'],
+		docs: ['tutorial:dictionaries'],
+		see: ['record', 'dictionary']
 	},
 	{
 		id: 'record',

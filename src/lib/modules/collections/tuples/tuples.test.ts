@@ -84,6 +84,16 @@ describe.skipIf(!hasVenvPython())('collections/tuples (Python in .venv)', () => 
 		expect(lastLine(few)).toBe('ValueError: too many values to unpack (expected 2, got 3)');
 	});
 
+	it('starred: the first and the rest as a list; the last; an empty rest; two stars', () => {
+		expect(runProgram(examples.starred).stdout).toBe('Ann [9, 7, 8]\n8\n5 []\n');
+		expect(runProgram('*others, last = ("Ann", 9, 7, 8)\nprint(others)').stdout).toBe(
+			"['Ann', 9, 7]\n"
+		);
+		expect(lastLine('a, *b, *c = 1, 2, 3')).toBe(
+			'SyntaxError: multiple starred expressions in assignment'
+		);
+	});
+
 	it('mistakes: append, too many names, index, new tuple, conversions', () => {
 		const d = 'date = (2026, 12, 28)\n';
 		expect(lastLine(`${d}date.append(1)`)).toBe(

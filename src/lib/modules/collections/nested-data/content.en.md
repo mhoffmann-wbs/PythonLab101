@@ -86,11 +86,39 @@ Sorting a list of records by one of their keys, say the books by year, needs one
 `sorted` has to be told which value of each dict to compare. That is a function you hand to
 `sorted` as `key=`, and chapter 12 shows how: `sorted(books, key=lambda book: book["year"])`.
 
+## Grouping records
+
+A dict of lists is also what you build when you **group** records: all names per city, all sales
+per day. Start with an empty dict. For each record, take the value to group by, make an empty list
+the first time that value turns up, and append to its list:
+
+<StepPlayer spec={specs.grouping} trace={traces.traces.grouping} />
+
+Watch these steps:
+
+- For Ann, `city` is `'Oslo'`, which is not yet a key, so `by_city["Oslo"] = []` creates a new,
+  empty list in memory, and `append` puts `'Ann'` in it.
+- For Bo, `'Rome'` is new too, and a second list appears.
+- For Cy, `'Oslo'` is already a key: the ▶ skips the line with `[]`, and `'Cy'` goes into the
+  existing list, next to `'Ann'`.
+
+The program prints `{'Oslo': ['Ann', 'Cy'], 'Rome': ['Bo']}`. With the groups built, a loop over
+`items()` summarises each one:
+
+<PythonPanel code={examples.grouping} />
+
+The last two lines are `Oslo 2 ['Ann', 'Cy']` and `Rome 1 ['Bo']`. The pandas library, in the
+chapter on the Python ecosystem, does this split-and-summarise in a single step called `groupby`; this loop is what
+it does for you.
+
 ## Common mistakes
 
 - **A key that is not there.** `books[1]["titel"]` stops with `KeyError: 'titel'`, and so does
   `groups["c"].append("Di")` with `KeyError: 'c'`. Check the key and its spelling, or test with
   `in` first.
+- **Appending before the list exists.** Without the `if city not in by_city:` lines,
+  `by_city[city].append(...)` stops with `KeyError: 'Oslo'` for the very first record: there is no
+  list to append to yet.
 - **Using a key on the list.** `books["title"]` gives
   `TypeError: list indices must be integers or slices, not str`. The list wants a position, the
   dict inside wants the key: `books[0]["title"]`.
@@ -102,6 +130,7 @@ Sorting a list of records by one of their keys, say the books by year, needs one
   `book["rating"]` fails on the second. Give every record the same keys.
 
 **Takeaway:** Containers nest: a list of dicts is a table with one dict per record and the same
-keys in each, and a dict of lists groups items under names. Read from left to right, one
+keys in each, and a dict of lists groups items under names:
+make an empty list the first time a key turns up, then append. Read from left to right, one
 `[...]` per level (`books[1]["title"]`). The outer container holds arrows to the inner objects,
 so a record taken out of a list is the same dict, and changing it changes the list's content.
