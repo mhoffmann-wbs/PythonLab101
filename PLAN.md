@@ -225,7 +225,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
       two names on one list, a dict lookup, the call stack, an exception jumps to `except`, an import, read → change
       → write, instances of a class, filter → map, a fixed failing test, packages on Python, venv + pip); every
       module now has a glossary term (+ `chart`, the last one missing: `ecosystem/matplotlib`)
-- [ ] Final pass: both languages, both themes, `W=500`; a11y audit; Pages deploy
+- [x] Final pass: both languages, both themes, `W=500`; a11y audit; Pages deploy (2026-12-30): axe `{}` on all 280
+      pages in light and dark; `a11y-audit.mjs` reports a page where axe did not run instead of crashing
 
 ## Risks to watch
 

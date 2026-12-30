@@ -68,7 +68,14 @@ for (const p of paths) {
 	const v = await evaluate(
 		`axe.run(document, { runOnly: ['wcag2a','wcag2aa','best-practice'] }).then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, target: v.nodes.slice(0,2).map(n => n.target.join(' ')).join(' | '), summary: v.nodes[0]?.failureSummary?.split('\\n')[1] })))`
 	);
-	for (const x of v ?? []) {
+	if (!Array.isArray(v)) {
+		// axe did not run on this page (e.g. it navigated away): report it instead of crashing
+		all['audit-failed'] ??= { impact: 'n/a', pages: 0, nodes: 0, examples: [] };
+		all['audit-failed'].pages++;
+		all['audit-failed'].examples.push(`${p} → ${JSON.stringify(v)?.slice(0, 120)}`);
+		continue;
+	}
+	for (const x of v) {
 		const key = x.id;
 		all[key] ??= { impact: x.impact, pages: 0, nodes: 0, examples: [] };
 		all[key].pages++;
