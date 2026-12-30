@@ -257,6 +257,185 @@
 			],
 			"truncated": false,
 			"error": null
+		},
+		"swap": {
+			"spec": "88be78e65982bc69",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "left",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'tea'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "left",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "right",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'tea'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'coffee'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "left",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "right",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'tea'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'coffee'"
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "left",
+									"value": {
+										"ref": 2
+									}
+								},
+								{
+									"name": "right",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "str",
+							"kind": "value",
+							"repr": "'tea'"
+						},
+						{
+							"id": 2,
+							"type": "str",
+							"kind": "value",
+							"repr": "'coffee'"
+						}
+					],
+					"out": "coffee tea\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
 		}
 	}
 }

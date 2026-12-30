@@ -72,6 +72,31 @@ Die Ausgabe ist `Lisbon is 21 degrees`, dann `Lisbon is now 24 degrees`. Als Mat
 
 </TryThis>
 
+## Mehrere Namen in einer Zeile
+
+Eine Zuweisung kann mehreren Namen auf einmal einen Wert geben. Schreib die Namen links und die Werte
+rechts hin, jeweils durch Kommas getrennt: `width, height = 4, 3` lässt `width` auf `4` und `height`
+auf `3` zeigen. Das ist eine **Mehrfachzuweisung** (multiple assignment). Es muss so viele Werte wie
+Namen geben.
+
+<PythonPanel code={examples.pair} />
+
+Es gibt `12` aus. Python berechnet zuerst **alle** Werte rechts und lässt erst dann die Namen links
+auf sie zeigen. Das ermöglicht einen hübschen Trick: zwei Namen vertauschen. Drück → oder **Play**.
+
+<StepPlayer spec={specs.swap} trace={traces.traces.swap} />
+
+In Zeile 3 wird zuerst die rechte Seite `right, left` berechnet: die Objekte `'coffee'` und `'tea'`.
+Dann zeigt `left` auf `'coffee'` und `right` auf `'tea'`. Python erzeugt keine neuen Objekte; die
+beiden Pfeile tauschen nur die Plätze. Kapitel 6 zeigt, was dahinter passiert (ein Tupel).
+
+Der naheliegende Weg in zwei Zeilen funktioniert nicht:
+
+<PythonPanel code={examples.swapWrong} />
+
+Er gibt `coffee coffee` aus. Nach `left = right` zeigen beide Namen auf `'coffee'`, und auf `'tea'`
+zeigt nichts mehr, also hat `right = left` nichts mehr zum Zurücktauschen.
+
 ## Gute Namen
 
 Ein Name darf Buchstaben, Ziffern und den Unterstrich `_` enthalten. Er darf nicht mit einer Ziffer
@@ -102,6 +127,8 @@ als `t`. Namen im Code sind meist englisch, wie die Wörter von Python selbst.
   Vorschlag. Führ das Feld unten aus: Der Fehler endet mit
   `NameError: name 'prise' is not defined. Did you mean: 'price'?`. Ein falscher Großbuchstabe
   bekommt dieselbe Hilfe: `print(Price)` schlägt `price` vor.
+- **Unterschiedlich viele Namen und Werte.** `width, height = 4, 3, 2` bricht mit
+  `ValueError: too many values to unpack (expected 2, got 3)` ab.
 - **Erwarten, dass sich eine Variable selbst aktualisiert.** Wie bei `total` oben: Eine Variable
   behält den Wert, den sie bekommen hat. Ändert sich `price` später, rechne `total` neu aus.
 
@@ -110,4 +137,5 @@ als `t`. Namen im Code sind meist englisch, wie die Wörter von Python selbst.
 **Merke:** `name = value` lässt einen Namen auf einen Wert zeigen, ein Objekt im Speicher. Eine neue
 Zuweisung an den Namen setzt ihn auf einen neuen Wert um; andere Namen behalten ihren. Namen
 bestehen aus Buchstaben, Ziffern und `_`, beginnen nicht mit einer Ziffer, und Groß- und
-Kleinschreibung zählen.
+Kleinschreibung zählen. `a, b = b, a` vertauscht zwei Namen, weil die rechte Seite zuerst berechnet
+wird.

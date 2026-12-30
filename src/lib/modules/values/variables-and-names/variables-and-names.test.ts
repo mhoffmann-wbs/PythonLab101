@@ -39,6 +39,32 @@ describe('values/variables-and-names step-through', () => {
 	});
 });
 
+describe('values/variables-and-names swap step-through', () => {
+	const steps = traces.traces.swap.steps as TraceStep[];
+	const line = (n: number) => steps.find((s) => s.event === 'line' && s.line === n)!;
+
+	it('line 3 trades the arrows: the same two objects, no new one', () => {
+		const before = names(line(3));
+		const after = names(line(4));
+		expect(before).toMatchObject({ left: { repr: "'tea'" }, right: { repr: "'coffee'" } });
+		expect(after.left).toEqual(before.right);
+		expect(after.right).toEqual(before.left);
+		expect(
+			line(4)
+				.heap.map((o) => o.id)
+				.sort()
+		).toEqual(
+			line(3)
+				.heap.map((o) => o.id)
+				.sort()
+		);
+	});
+
+	it('prints coffee tea', () => {
+		expect(steps.map((s) => s.out).join('')).toBe('coffee tea\n');
+	});
+});
+
 describe.skipIf(!hasVenvPython())('values/variables-and-names (Python in .venv)', () => {
 	it('Predict: a is rebound, b keeps 10', () => {
 		expect(runProgram(examples.predict).stdout).toBe('15 10\n');
@@ -74,6 +100,18 @@ describe.skipIf(!hasVenvPython())('values/variables-and-names (Python in .venv)'
 		const r = runProgram(code);
 		if (error === null) expect(r.error).toBeNull();
 		else expect(r.error!.traceback.trimEnd().split('\n').at(-1)).toBe(error);
+	});
+
+	it('multiple assignment: 4 * 3 is 12; the two-line swap gives coffee coffee', () => {
+		expect(runProgram(examples.pair).stdout).toBe('12\n');
+		expect(runProgram(examples.swapWrong).stdout).toBe('coffee coffee\n');
+		expect(runProgram(specs.swap.code).stdout).toBe('coffee tea\n');
+	});
+
+	it('mistake: more values than names', () => {
+		expect(
+			runProgram('width, height = 4, 3, 2').error!.traceback.trimEnd().split('\n').at(-1)
+		).toBe('ValueError: too many values to unpack (expected 2, got 3)');
 	});
 
 	it('mistakes: a name before its assignment, a typo, a wrong capital', () => {

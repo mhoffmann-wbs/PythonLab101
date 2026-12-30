@@ -242,9 +242,12 @@ appears. Missions use only what their chapter teaches.
       either, so it comes with `join`; `sep=` introduces the term keyword argument; missions `lists-tidy-list`
       (`split`, `len`, `join`) and `collections-menu-card` (`enumerate(zip(...), start=1)`); glossary +5
       (keyword argument, conditional expression, `enumerate()`, `split()` and `join()`, `zip()`)
-- [ ] Assignment forms (`values/variables-and-names`): `count += 1` as rebinding and `a, b = b, a` as a
-      step-through (both names point at the other object, no temporary name); `collections/tuples` already shows the swap
-      (and the glossary's unpacking term names it), so chapter 1 only needs it as a step-through
+- [x] Assignment forms (`values/variables-and-names`): `count += 1` as rebinding and `a, b = b, a` as a
+      step-through (both names point at the other object, no temporary name) (2026-12-30): `count += 1` already
+      had its rebinding step-through in `values/operators-and-expressions`, and `collections/tuples` explains the
+      swap with a tuple; so a section on multiple assignment (`width, height = 4, 3`), the swap step-through (the
+      same two objects, the arrows trade places), the two-line swap that fails (`coffee coffee`) and the
+      `ValueError` for too many values; the glossary's unpacking term links the module
 - [ ] Memory pitfalls: `is` vs. `==` (`decisions/booleans-comparisons`, with `is None` as the one common use);
       `0.1 + 0.2 == 0.3` is `False`; `items += [...]` changes the list in place while `items = items + [...]`
       builds a new one, as a step-through with an alias (`lists/list-mutation`)
@@ -265,7 +268,7 @@ appears. Missions use only what their chapter teaches.
 
 ## Additional examples (backlog)
 
-- `values/variables-and-names`: multiple assignment (`a, b = 1, 2`); `del name`; a step-through with `id()`
+- `values/variables-and-names`: `del name`; a step-through with `id()`
   (careful: small ints are cached).
 - `values/input-and-conversion`: `round()` for a float result; `bool("False")` is `True`; `int("0x1A", 16)`
   (bases, links to `numbers-bits-notation`).

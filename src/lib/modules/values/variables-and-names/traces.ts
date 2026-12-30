@@ -11,5 +11,14 @@ total = price * count
 price = 4
 print(total)`,
 		heap: 'all'
+	},
+	// Multiple assignment: the right side is worked out first, so the swap needs no third name and
+	// makes no new objects; the two arrows just trade places.
+	swap: {
+		code: String.raw`left = "tea"
+right = "coffee"
+left, right = right, left
+print(left, right)`,
+		heap: 'all'
 	}
 } satisfies Record<string, TraceSpec>;

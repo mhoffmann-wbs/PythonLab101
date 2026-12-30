@@ -71,6 +71,30 @@ The output is `Lisbon is 21 degrees`, then `Lisbon is now 24 degrees`. As maths,
 
 </TryThis>
 
+## Several names in one line
+
+One assignment can give several names a value at once. Put the names on the left and the values on
+the right, each separated by commas: `width, height = 4, 3` lets `width` point to `4` and `height`
+to `3`. This is a **multiple assignment**. There must be as many values as names.
+
+<PythonPanel code={examples.pair} />
+
+It prints `12`. Python works out **all** values on the right first, and only then lets the names on
+the left point to them. That makes a neat trick possible: swapping two names. Press → or **Play**.
+
+<StepPlayer spec={specs.swap} trace={traces.traces.swap} />
+
+In line 3, the right side `right, left` is worked out first: the objects `'coffee'` and `'tea'`. Then
+`left` points to `'coffee'` and `right` to `'tea'`. Python makes no new objects; the two arrows just
+trade places. Chapter 6 shows what happens behind the scenes (a tuple).
+
+The obvious way in two lines doesn't work:
+
+<PythonPanel code={examples.swapWrong} />
+
+It prints `coffee coffee`. After `left = right`, both names point to `'coffee'`, and nothing points
+to `'tea'` any more, so `right = left` has nothing to swap back.
+
 ## Good names
 
 A name may contain letters, digits and the underscore `_`. It can't start with a digit and can't
@@ -98,6 +122,8 @@ reader more than `t`.
 - **A typo in a name.** Python can't know what you meant, but it makes a suggestion. Run the panel
   below: the error ends with `NameError: name 'prise' is not defined. Did you mean: 'price'?`. A
   wrong capital letter gets the same help: `print(Price)` suggests `price`.
+- **Different numbers of names and values.** `width, height = 4, 3, 2` stops with
+  `ValueError: too many values to unpack (expected 2, got 3)`.
 - **Expecting a variable to update itself.** As with `total` above: a variable keeps the value it
   got. If `price` changes later, work out `total` again.
 
@@ -105,4 +131,5 @@ reader more than `t`.
 
 **Takeaway:** `name = value` lets a name point to a value, an object in memory. Assigning to the name
 again moves it to a new value; other names keep theirs. Names consist of letters, digits and `_`,
-don't start with a digit, and upper and lower case count.
+don't start with a digit, and upper and lower case count. `a, b = b, a` swaps two names, because the
+right side is worked out first.

@@ -12,5 +12,12 @@ b = a
 a = a + 5
 print(a, b)`,
 	typo: String.raw`price = 3
-print(prise)`
+print(prise)`,
+	pair: String.raw`width, height = 4, 3
+print(width * height)`,
+	swapWrong: String.raw`left = "tea"
+right = "coffee"
+left = right
+right = left
+print(left, right)`
 };

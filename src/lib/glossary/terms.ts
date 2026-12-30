@@ -742,7 +742,7 @@ export const terms: GlossaryTerm[] = [
 			en: 'Giving each item of a tuple or list its own name in one assignment: year, month, day = date. a, b = b, a swaps two names.',
 			de: 'Jedem Element eines Tupels oder einer Liste in einer Zuweisung einen eigenen Namen geben: year, month, day = date. a, b = b, a tauscht zwei Namen.'
 		},
-		modules: ['collections/tuples', 'collections/dict-iteration'],
+		modules: ['values/variables-and-names', 'collections/tuples', 'collections/dict-iteration'],
 		docs: ['tutorial:tuples'],
 		see: ['tuple']
 	},
