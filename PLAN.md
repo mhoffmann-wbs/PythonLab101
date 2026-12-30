@@ -141,7 +141,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
       assignment, object, type, type conversion, input()). PEP 8 for all Python (`pep8.test.ts`, pycodestyle);
       `harness.py` keeps Python's "Did you mean" hints (2026-12-28)
 
-### Phase 2 – Reference chapters, missions, sandbox
+### Phase 2 – Reference chapters, missions, sandbox ✅ (2026-12-28)
 
 - [x] Chapters 0–3 and 7 (frames and the call stack) (2026-12-28): 23 modules, EN/DE, claims pinned;
       glossary +50 terms (`terms.test.ts` pins their claims)
@@ -212,7 +212,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
         names. 3 `function` missions (quantity: `raise ValueError`; logbook: `finally` on every way out; not enough
         money: own exception class) and 7 glossary terms
 
-### Phase 6 – Closing
+### Phase 6 – Closing ✅ (2026-12-30)
 
 - [x] Chapters 14 and 15; `scripts/requirements.txt` gains scikit-learn at the Pyodide version (2026-12-29):
       scikit-learn 1.8.0 and scipy 1.18.0 (the Pyodide build's); 11 modules, EN/DE, claims pinned; no
@@ -228,6 +228,30 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 - [x] Final pass: both languages, both themes, `W=500`; a11y audit; Pages deploy (2026-12-30): axe `{}` on all 280
       pages in light and dark; `a11y-audit.mjs` reports a page where axe did not run instead of crashing
 
+### Phase 7 – Everyday tools and gaps
+
+Taken from the backlog: the tools everyday Python (and pandas code) uses constantly but no module teaches yet,
+then memory pitfalls that suit the step-through, then the bridge to pandas. Each item extends existing modules
+(no new chapters), with EN/DE text, claims pinned, doc names in `python.ts` and glossary terms where a new term
+appears. Missions use only what their chapter teaches.
+
+- [ ] Missing everyday tools: `print(..., sep=, end=)` (`start/first-script`); the conditional expression
+      `a if c else b` (`decisions/if-else`); `enumerate` and `" ".join(words)` with `split()` (`lists/list-basics`);
+      `zip` and `dict(zip(keys, values))` (`collections/dict-basics`). A mission for `enumerate`/`zip` and one
+      for `join`
+- [ ] Assignment forms (`values/variables-and-names`): `count += 1` as rebinding and `a, b = b, a` as a
+      step-through (both names point at the other object, no temporary name)
+- [ ] Memory pitfalls: `is` vs. `==` (`decisions/booleans-comparisons`, with `is None` as the one common use);
+      `0.1 + 0.2 == 0.3` is `False`; `items += [...]` changes the list in place while `items = items + [...]`
+      builds a new one, as a step-through with an alias (`lists/list-mutation`)
+- [ ] Error pages: a doc link per exception type (`library/exceptions.html#NameError` etc. in `python.ts`) in
+      `start/reading-error-messages` and chapter 8; `raise … from error` and `return` inside `finally` as a
+      pitfall (`craft/else-finally-custom`)
+- [ ] Bridge to pandas: sorting a list of records by a field with `key=` (`collections/nested-data`, with a named
+      function, as `lambda` comes in chapter 12); `csv.DictWriter` (`files-data/csv`); `json.dumps` with
+      `ensure_ascii=False` for umlauts (`files-data/json`)
+- [ ] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero
+
 ## Risks to watch
 
 - Long traces: small examples and a step budget per snippet.
@@ -237,31 +261,29 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
 
 ## Additional examples (backlog)
 
-- `start/first-script`: `print` with `sep=` and `end=` (PCEP 1.4.2 asks for both; maybe in `input-and-conversion`).
-- `values/variables-and-names`: multiple assignment (`a, b = 1, 2`) and swapping (`a, b = b, a`) as a step-through;
-  augmented assignment (`count += 1`); `del name`; a step-through with `id()` (careful: small ints are cached).
+- `values/variables-and-names`: multiple assignment (`a, b = 1, 2`); `del name`; a step-through with `id()`
+  (careful: small ints are cached).
 - `values/input-and-conversion`: `round()` for a float result; `bool("False")` is `True`; `int("0x1A", 16)`
-  (bases, links to `numbers-bits-notation`); `print(..., sep="")` to glue the answer to text.
+  (bases, links to `numbers-bits-notation`).
 - `start/what-is-a-program`: a step-through of a three-instruction program with output so far; "instructions for
   a robot" (ambiguous vs. precise steps).
 - `start/interpreter-and-repl`: `_` (the last value) in the REPL; a `help(print)` taste.
 - `start/algorithm-recipe`: cooking time (per kilo plus a fixed time); a hand-traced table of the bill program;
   largest of three in words (for the decisions chapter).
-- `start/reading-error-messages`: an error inside a function (two `File` lines); `IndentationError`; doc links per
-  exception type (`library/exceptions.html#NameError` etc., not in `python.ts` yet).
+- `start/reading-error-messages`: an error inside a function (two `File` lines); `IndentationError`.
 - `values/literals-and-types`: `type()` after assignment as a step-through; `True + True`; `repr` vs. `print` of a
   string.
 - `values/operators-and-expressions`: `divmod`, `round`, `abs`, `min`/`max` on numbers; `math.isclose` for floats
   (stdlib chapter).
 - `values/numbers-bits-notation`: `permissions |= write` / `&= ~write` as rebinding; `format(n, "08b")`; two's
   complement for `~x`.
-- `decisions/booleans-comparisons`: `0.1 + 0.2 == 0.3` is `False`; `is` vs. `==`; `in`.
-- `decisions/if-else`: the conditional expression `a if c else b`; checking `input()` text with `==`.
+- `decisions/booleans-comparisons`: `in`.
+- `decisions/if-else`: checking `input()` text with `==`.
 - `decisions/elif-chains`: a ticket price by age; a menu choice from `input()`.
 - `decisions/nested-and-compound`: the leap-year rule; `in` with a tuple instead of `x == 1 or x == 2`.
 - `decisions/debugging-by-hand`: an off-by-one in an age check; a wrong `and`/`or`; `breakpoint()`.
 - `loops/while-loop`: a guessing game with `input()`; a `while True:` + `break` menu; halving until 1.
-- `loops/for-and-range`: `range(len(text))` with an index (`enumerate` in chapter 5).
+- `loops/for-and-range`: `range(len(text))` with an index (`enumerate` in chapter 5, Phase 7).
 - `loops/loop-patterns`: an average (accumulator / counter); a flag variable (`found = False`); building a text
   character by character.
 - `loops/break-continue-pass`: `continue` to skip invalid input; `pass` as a stub in an `if`.
@@ -274,10 +296,10 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   `global`.
 - `functions/recursion`: a Fibonacci call tree (why it is slow); a recursive sum over a nested list; the same task
   as a loop.
-- `lists/list-basics`: weekly temperatures with `min`/`max`/`sum`; `enumerate`; slicing text (`"milk"[::-1]`);
+- `lists/list-basics`: weekly temperatures with `min`/`max`/`sum`; slicing text (`"milk"[::-1]`);
   `list(range(...))`, `list("abc")`; unpacking `a, b, c = [1, 2, 3]` and `first, *rest`.
-- `lists/list-mutation`: `is` vs. `==` for aliasing; `+=` changes a list in place while `x = x + [...]` builds a
-  new one; slice assignment `items[1:3] = [...]`; `clear()`; a function that changes its argument (after ch. 7).
+- `lists/list-mutation`: slice assignment `items[1:3] = [...]`; `clear()`; a function that changes its argument
+  (after ch. 7).
 - `lists/sort-and-search`: top 3 with `sorted(...)[:3]`; median by sorting; `index(x, start)`; `key=str.lower`;
   binary search on a sorted list; sort stability.
 - `lists/nested-lists`: tic-tac-toe win check; a weekly timetable; column sums; a ragged grid; printing a grid with
@@ -288,10 +310,10 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   `index`; tuples as dict keys.
 - `collections/sets`: `<=`/`issubset`, `^`, `frozenset`, set comprehensions, `update`/`|=`; dedupe keeping order;
   `in` on a list vs. a set.
-- `collections/dict-basics`: `setdefault`; `update` and `|`; a dict as a menu lookup table; `dict(zip(...))`.
+- `collections/dict-basics`: `setdefault`; `update` and `|`; a dict as a menu lookup table.
 - `collections/dict-iteration`: counting words with `split()`; the top scorer over `items()`; inverting a dict.
 - `collections/nested-data`: a dict of dicts (id → record); grouping records into a dict of lists; `json.loads`
-  of a small string; sorting records by a field (after chapter 12, needs `key=`).
+  of a small string.
 - `stdlib/import-and-namespaces`: `from math import sqrt as root`; `help(math.sqrt)`; your own `math.py` hiding the
   real module; submodules (`os.path`).
 - `stdlib/math`: `factorial`, `gcd`, `log`/`e`, `trunc`, `inf`/`isnan`, `prod`/`fsum`; Manhattan distance with `abs`;
@@ -303,8 +325,7 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   `_replace`/`_asdict`.
 - `text/string-basics`: a palindrome check with `[::-1]`; `for i in range(len(word))` with `word[i]`; finding the
   first digit with a counter.
-- `text/string-methods`: `split()`/`join()` (after chapter 5); `replace` with a count; `find` with a start; `zfill`,
-  `center`, `ljust`.
+- `text/string-methods`: `replace` with a count; `find` with a start; `zfill`, `center`, `ljust`.
 - `text/formatting`: `:+d` and `:e`; `!r`; a fill character (`{'Ada':*^9}`); triple-quoted f-strings.
 - `text/text-checks`: a PIN check with `len()` and `isdigit()`; `"²".isdigit()` vs. `isdecimal()`; letter positions
   (a=1); decoding a Caesar shift.
@@ -315,9 +336,9 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   problems; `assert` on a function's result.
 - `files-data/text-files`: `readline()`/`readlines()`; `enumerate` for line numbers; a log with a timestamp from
   `datetime`; mode `"x"`; `print(..., file=f, end="")`; a step-through of `"w"` wiping a file.
-- `files-data/csv`: `DictWriter` (`writeheader`, `writerow`); `delimiter=";"`; filtering and sorting a list of dicts
-  read from CSV; `fieldnames=` for a file without a header; `float` prices with `round`.
-- `files-data/json`: a to-do list of dicts in a file; `ensure_ascii=False` for umlauts; `sort_keys=True`;
+- `files-data/csv`: `delimiter=";"`; filtering and sorting a list of dicts read from CSV; `fieldnames=` for a file
+  without a header; `float` prices with `round`.
+- `files-data/json`: a to-do list of dicts in a file; `sort_keys=True`;
   `TypeError` for sets and dates (and `default=`); `json.loads` of a bare number or string.
 - `files-data/pathlib`: `with_suffix`; `rglob`; `Path.unlink()`; `shutil` copy/move; `os.path` as the older style.
 - `files-data/re`: named groups and `groupdict()`; `re.compile`; `re.split`; `re.IGNORECASE`; `\b`; alternation `|`;
@@ -341,9 +362,8 @@ and debugging (S6.1) → 13. Left out: version control, reviews, AI-assisted cod
   `for` with `if`); `any(...)`/`max(...)` over a generator expression
 - `craft/raise-and-propagate`: validate records in a loop and collect the messages; `raise` in `__init__` (a negative
   balance); `KeyError` vs. `ValueError` in a lookup function; catching at the top of a menu loop to ask again
-- `craft/else-finally-custom`: `return` inside `finally` (overrides the result, swallows the error) as a pitfall; a
-  custom exception with an extra attribute via `super().__init__(message)`; `raise … from error`; a retry loop with
-  `break` in `else`
+- `craft/else-finally-custom`: a custom exception with an extra attribute via `super().__init__(message)`; a retry
+  loop with `break` in `else`
 - `craft/own-modules`: a `config.py` of settings; `import prices as p` and why `from prices import *` is discouraged;
   a circular import; `dir(prices)` and a module docstring
 - `craft/packages-and-pip`: relative imports (`from . import stock`); a subpackage and re-exporting names in
