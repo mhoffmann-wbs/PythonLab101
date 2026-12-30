@@ -277,6 +277,28 @@ appears. Missions use only what their chapter teaches.
       traceback as CPython, and `return` in `finally` shows the `SyntaxWarning`, then `saved`; the `is` and
       `+=` step-throughs checked at their last steps (DE, light, `W=500`; EN, wide)
 
+### Phase 8 – Everyday patterns
+
+Taken from the backlog, again only what no module teaches yet: the small built-ins and patterns that everyday
+code (and pandas code) relies on. Same rules as Phase 7: extend existing modules, EN/DE, claims pinned, doc
+names and glossary terms, missions only with what their chapter teaches.
+
+- [ ] Numbers in chapter 1 (`values/operators-and-expressions`): `round(x, 2)` (and that `round(2.5)` is `2`),
+      `abs`, `min`/`max` of several numbers, `divmod`; `decisions/booleans-comparisons` then points back instead
+      of introducing `round` in passing. A mission (a bill split with rounding)
+- [ ] `while True:` with `break` (`loops/break-continue-pass`): read until `done` without repeating the
+      `input()` line; compared with the condition-first loop of `loops/while-loop`. A mission (a small menu)
+- [ ] Several return values (`functions/def-and-return`): `return low, high` and `low, high = spread(...)` as a
+      step-through (one tuple object comes back and is unpacked); `divmod` as the built-in example
+- [ ] Documenting and reading functions (`functions/parameters-and-arguments`): a docstring, `help()` on your
+      own function and on `sorted` (check the output in Pyodide: `help` uses pydoc), and keyword-only
+      parameters (`def f(a, *, b)`), so that a signature such as
+      `sorted(iterable, /, *, key=None, reverse=False)` becomes readable
+- [ ] Grouping (`collections/nested-data`): records into a dict of lists (`if key not in groups:` …
+      `append`), the step before pandas' `groupby`; `first, *rest` unpacking (`collections/tuples`). A mission
+      (group names by city)
+- [ ] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero
+
 ## Risks to watch
 
 - Long traces: small examples and a step budget per snippet.
@@ -288,7 +310,7 @@ appears. Missions use only what their chapter teaches.
 
 - `values/variables-and-names`: `del name`; a step-through with `id()`
   (careful: small ints are cached).
-- `values/input-and-conversion`: `round()` for a float result; `bool("False")` is `True`; `int("0x1A", 16)`
+- `values/input-and-conversion`: `bool("False")` is `True`; `int("0x1A", 16)`
   (bases, links to `numbers-bits-notation`).
 - `start/what-is-a-program`: a step-through of a three-instruction program with output so far; "instructions for
   a robot" (ambiguous vs. precise steps).
@@ -298,8 +320,7 @@ appears. Missions use only what their chapter teaches.
 - `start/reading-error-messages`: an error inside a function (two `File` lines); `IndentationError`.
 - `values/literals-and-types`: `type()` after assignment as a step-through; `True + True`; `repr` vs. `print` of a
   string.
-- `values/operators-and-expressions`: `divmod`, `round`, `abs`, `min`/`max` on numbers; `math.isclose` for floats
-  (stdlib chapter).
+- `values/operators-and-expressions`: `math.isclose` for floats (stdlib chapter).
 - `values/numbers-bits-notation`: `permissions |= write` / `&= ~write` as rebinding; `format(n, "08b")`; two's
   complement for `~x`.
 - `decisions/booleans-comparisons`: `in`; `is` with a list (after chapter 5).
@@ -307,22 +328,20 @@ appears. Missions use only what their chapter teaches.
 - `decisions/elif-chains`: a ticket price by age; a menu choice from `input()`.
 - `decisions/nested-and-compound`: the leap-year rule; `in` with a tuple instead of `x == 1 or x == 2`.
 - `decisions/debugging-by-hand`: an off-by-one in an age check; a wrong `and`/`or`; `breakpoint()`.
-- `loops/while-loop`: a guessing game with `input()`; a `while True:` + `break` menu; halving until 1.
+- `loops/while-loop`: a guessing game with `input()`; halving until 1.
 - `loops/for-and-range`: `range(len(text))` with an index (`enumerate` in chapter 5, Phase 7).
 - `loops/loop-patterns`: an average (accumulator / counter); a flag variable (`found = False`); building a text
   character by character.
 - `loops/break-continue-pass`: `continue` to skip invalid input; `pass` as a stub in an `if`.
 - `loops/loop-else`: "password contains a digit" once `isdigit()` is known; `while`-`else` with a retry counter.
 - `functions/why-functions`: a trace of `def` creating the function object, then two calls.
-- `functions/def-and-return`: `return a, b` and unpacking the result.
-- `functions/parameters-and-arguments`: keyword-only parameters (`def f(*, a)`); a docstring and `help()`.
 - `functions/args-kwargs`: a step-through of unpacking in a call; a `print`-like function with `*args`.
 - `functions/scope`: a nested function reading an enclosing variable (bridge to closures); a step-through of
   `global`.
 - `functions/recursion`: a Fibonacci call tree (why it is slow); a recursive sum over a nested list; the same task
   as a loop.
 - `lists/list-basics`: weekly temperatures with `min`/`max`/`sum`; slicing text (`"milk"[::-1]`);
-  `list(range(...))`, `list("abc")`; unpacking `a, b, c = [1, 2, 3]` and `first, *rest`.
+  `list(range(...))`, `list("abc")`; unpacking `a, b, c = [1, 2, 3]`.
 - `lists/list-mutation`: slice assignment `items[1:3] = [...]`; `clear()`; a function that changes its argument
   (after ch. 7).
 - `lists/sort-and-search`: top 3 with `sorted(...)[:3]`; median by sorting; `index(x, start)`; `key=str.lower`;
@@ -331,14 +350,13 @@ appears. Missions use only what their chapter teaches.
   `end=""`; the same `row` appended in every round (the trap again).
 - `lists/list-comprehensions`: word lengths; a comprehension over `range`; `int(x) for x in text.split()`; with
   `sum`/`max`.
-- `collections/tuples`: a tuple holding a list; `for x, y in points`; `*rest`; tuple comparison; `+`, `count`,
+- `collections/tuples`: a tuple holding a list; `for x, y in points`; tuple comparison; `+`, `count`,
   `index`; tuples as dict keys.
 - `collections/sets`: `<=`/`issubset`, `^`, `frozenset`, set comprehensions, `update`/`|=`; dedupe keeping order;
   `in` on a list vs. a set.
 - `collections/dict-basics`: `setdefault`; `update` and `|`; a dict as a menu lookup table.
 - `collections/dict-iteration`: counting words with `split()`; the top scorer over `items()`; inverting a dict.
-- `collections/nested-data`: a dict of dicts (id → record); grouping records into a dict of lists; `json.loads`
-  of a small string.
+- `collections/nested-data`: a dict of dicts (id → record); `json.loads` of a small string.
 - `stdlib/import-and-namespaces`: `from math import sqrt as root`; `help(math.sqrt)`; your own `math.py` hiding the
   real module; submodules (`os.path`).
 - `stdlib/math`: `factorial`, `gcd`, `log`/`e`, `trunc`, `inf`/`isnan`, `prod`/`fsum`; Manhattan distance with `abs`;
