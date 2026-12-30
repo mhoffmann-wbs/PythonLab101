@@ -75,6 +75,43 @@ Die Ausgabe ist `['x']` und `['y']`: Jeder Aufruf, der keine Liste bekommt, legt
 
 </TryThis>
 
+## Eine Funktion dokumentieren: der Docstring
+
+Eine Funktion, die du oft benutzt, verdient eine kurze Beschreibung. Ist die erste Zeile des Rumpfs
+ein String, behält Python ihn als **Docstring** der Funktion, ihre Dokumentation. Üblich sind
+dreifache Anführungszeichen `"""` und ein Satz, der sagt, was die Funktion tut. Die eingebaute
+Funktion `help` gibt die Dokumentation einer Funktion aus: ihre **Signatur** (den Namen mit seinen
+Parametern) und den Docstring. Siehe <DocLink doc="tutorial:docstrings" /> und <DocLink doc="help" />.
+
+<PythonPanel code={examples.documented} />
+
+`help(area)` gibt `Help on function area in module __main__:` aus, dann die Signatur
+`area(width, height)` und darunter den Docstring. `__main__` ist der Name, den Python dem laufenden
+Programm gibt. Am Aufruf ändert der Docstring nichts: `area(4, 5)` ist weiterhin `20`.
+
+## Nur-Schlüsselwort-Parameter
+
+Ein einzelner `*` in der Parameterliste bedeutet: Jeder Parameter danach muss **per Schlüsselwort**
+übergeben werden. Bei `def pay(amount, *, tip=0):` funktioniert `pay(20, tip=3)`, aber `pay(20, 3)`
+wird abgelehnt, denn eine nackte `3` könnte ein Versehen sein. Solche Parameter heißen
+**Nur-Schlüsselwort-Parameter** (englisch **keyword-only**); sie machen Aufrufe lesbar, wo eine Zahl
+allein nichts sagen würde.
+
+<PythonPanel code={examples.keywordOnly} />
+
+Die Ausgabe ist `20` und `23`. Jetzt kannst du die Signaturen eingebauter Funktionen lesen.
+`help(sorted)` zeigt `sorted(iterable, /, *, key=None, reverse=False)`:
+
+- Ein `/` bedeutet das Gegenteil: Die Parameter davor sind **nur nach Position** erlaubt. Du
+  schreibst `sorted([3, 1, 2])`, nie `sorted(iterable=[3, 1, 2])`.
+- Nach dem `*` sind `key` und `reverse` Nur-Schlüsselwort-Parameter mit Standardwerten:
+  `reverse=True` muss mit Namen geschrieben werden.
+
+<PythonPanel code={examples.helpSorted} />
+
+Die letzte Zeile gibt `[3, 2, 1]` aus. Das Tutorial beschreibt `/` und `*`
+unter <DocLink doc="tutorial:special-parameters" />.
+
 ## Typische Fehler
 
 - **Ein veränderbarer Standardwert.** `items=[]` wird zwischen Aufrufen geteilt, wie oben. Nimm
@@ -85,6 +122,8 @@ Die Ausgabe ist `['x']` und `['y']`: Jeder Aufruf, der keine Liste bekommt, legt
   ergeben `TypeError: describe() takes from 1 to 3 positional arguments but 4 were given`, und ein
   Schlüsselwort, das kein Parameter ist, ergibt
   `TypeError: describe() got an unexpected keyword argument 'size'`.
+- **Einen Nur-Schlüsselwort-Parameter nach Position übergeben.** `pay(20, 3)` bricht mit
+  `TypeError: pay() takes 1 positional argument but 2 were given` ab. Schreib `pay(20, tip=3)`.
 - **Ein Positionsargument nach einem Schlüsselwortargument.** `describe(unit="kg", "flour")` wird
   abgelehnt, bevor etwas läuft: `SyntaxError: positional argument follows keyword argument`. Setz
   die Positionsargumente zuerst.
@@ -92,4 +131,5 @@ Die Ausgabe ist `['x']` und `['y']`: Jeder Aufruf, der keine Liste bekommt, legt
 **Merke:** Argumente werden Parametern nach Position oder, mit `name=value`, nach Namen zugeordnet.
 Ein Standardwert in der `def`-Zeile gilt, wenn der Aufruf kein Argument angibt. Standardwerte werden
 einmal angelegt, also nimm nie einen veränderbaren Standardwert wie `[]`, sondern `None` und baue
-die Liste in der Funktion.
+die Liste in der Funktion. Ein Docstring dokumentiert eine Funktion für `help`; Parameter nach einem `*` werden
+per Schlüsselwort übergeben, Parameter vor einem `/` nach Position.

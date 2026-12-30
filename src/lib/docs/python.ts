@@ -477,6 +477,11 @@ export const pythonDocs = {
 		'Unpacking argument lists',
 		'guide'
 	],
+	'tutorial:special-parameters': [
+		'tutorial/controlflow.html#special-parameters',
+		'Special parameters',
+		'guide'
+	],
 	'tutorial:docstrings': [
 		'tutorial/controlflow.html#documentation-strings',
 		'Documentation strings',

@@ -879,6 +879,28 @@ export const terms: GlossaryTerm[] = [
 		see: ['argument']
 	},
 	{
+		id: 'keyword-only',
+		term: { en: 'keyword-only parameter', de: 'Nur-Schlüsselwort-Parameter' },
+		definition: {
+			en: 'A parameter after a bare * in the def line: it must be passed by name. In def pay(amount, *, tip=0), pay(20, tip=3) works and pay(20, 3) is a TypeError. Parameters before a / are positional-only.',
+			de: 'Ein Parameter nach einem einzelnen * in der def-Zeile: Er muss mit Namen übergeben werden. Bei def pay(amount, *, tip=0) funktioniert pay(20, tip=3), und pay(20, 3) ist ein TypeError. Parameter vor einem / sind nur nach Position erlaubt.'
+		},
+		modules: ['functions/parameters-and-arguments'],
+		docs: ['tutorial:special-parameters'],
+		see: ['keyword-argument', 'parameter']
+	},
+	{
+		id: 'docstring',
+		term: { en: 'docstring', de: 'Docstring' },
+		definition: {
+			en: "A string as the first line of a function body, usually in triple quotes: the function's documentation. help(name) prints the signature and the docstring.",
+			de: 'Ein String als erste Zeile eines Funktionsrumpfs, meist in dreifachen Anführungszeichen: die Dokumentation der Funktion. help(name) gibt die Signatur und den Docstring aus.'
+		},
+		modules: ['functions/parameters-and-arguments'],
+		docs: ['tutorial:docstrings', 'help'],
+		see: ['function']
+	},
+	{
 		id: 'return-value',
 		term: { en: 'return value', de: 'Rückgabewert' },
 		definition: {

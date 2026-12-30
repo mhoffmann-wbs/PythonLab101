@@ -70,6 +70,42 @@ The output is `['x']` and `['y']`: each call that gets no list makes its own.
 
 </TryThis>
 
+## Documenting a function: the docstring
+
+A function you use often deserves a short description. If the first line of the body is a string,
+Python keeps it as the function's **docstring**, its documentation. By convention it uses triple
+quotes `"""` and says in one sentence what the function does. The built-in function `help` prints
+the documentation of a function: its **signature** (the name with its parameters) and the
+docstring. See <DocLink doc="tutorial:docstrings" /> and <DocLink doc="help" />.
+
+<PythonPanel code={examples.documented} />
+
+`help(area)` prints `Help on function area in module __main__:`, then the signature
+`area(width, height)` and the docstring below it. `__main__` is the name Python gives to the program
+that is running. The docstring changes nothing about the call: `area(4, 5)` is still `20`.
+
+## Keyword-only parameters
+
+A `*` on its own in the parameter list means: every parameter after it must be passed **by
+keyword**. In `def pay(amount, *, tip=0):`, `pay(20, tip=3)` works, but `pay(20, 3)` is refused,
+because a bare `3` could be a mistake. Such parameters are **keyword-only**; they make calls
+readable where a number alone would say nothing.
+
+<PythonPanel code={examples.keywordOnly} />
+
+The output is `20` and `23`. Now you can read the signatures of built-in functions. `help(sorted)`
+shows `sorted(iterable, /, *, key=None, reverse=False)`:
+
+- A `/` means the reverse: the parameters before it are **positional-only**. You write
+  `sorted([3, 1, 2])`, never `sorted(iterable=[3, 1, 2])`.
+- After the `*`, `key` and `reverse` are keyword-only and have defaults: `reverse=True` must be
+  written with its name.
+
+<PythonPanel code={examples.helpSorted} />
+
+The last line prints `[3, 2, 1]`. The tutorial describes `/` and `*`
+under <DocLink doc="tutorial:special-parameters" />.
+
 ## Common mistakes
 
 - **A changeable default.** `items=[]` is shared between calls, as above. Use `None` and make the
@@ -78,6 +114,8 @@ The output is `['x']` and `['y']`: each call that gets no list makes its own.
   `TypeError: describe() missing 1 required positional argument: 'item'`. Too many arguments get
   `TypeError: describe() takes from 1 to 3 positional arguments but 4 were given`, and a keyword
   that is no parameter gets `TypeError: describe() got an unexpected keyword argument 'size'`.
+- **A keyword-only parameter passed by position.** `pay(20, 3)` stops with
+  `TypeError: pay() takes 1 positional argument but 2 were given`. Write `pay(20, tip=3)`.
 - **A positional argument after a keyword argument.** `describe(unit="kg", "flour")` is refused
   before anything runs: `SyntaxError: positional argument follows keyword argument`. Put the
   positional ones first.
@@ -85,3 +123,5 @@ The output is `['x']` and `['y']`: each call that gets no list makes its own.
 **Takeaway:** Arguments match parameters by position or, with `name=value`, by name. A default value
 in the `def` line is used when the call gives no argument. Defaults are made once, so never use a
 changeable default such as `[]`; take `None` and build the list inside.
+A docstring documents a function for `help`; parameters after a `*` must be passed by keyword, those
+before a `/` by position.

@@ -24,5 +24,20 @@ print(add("y"))`,
 
 
 print(add("x"))
-print(add("y"))`
+print(add("y"))`,
+	documented: String.raw`def area(width, height):
+    """Return the area of a rectangle."""
+    return width * height
+
+
+help(area)
+print(area(4, 5))`,
+	keywordOnly: String.raw`def pay(amount, *, tip=0):
+    return amount + tip
+
+
+print(pay(20))
+print(pay(20, tip=3))`,
+	helpSorted: String.raw`help(sorted)
+print(sorted([3, 1, 2], reverse=True))`
 };

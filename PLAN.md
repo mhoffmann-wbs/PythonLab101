@@ -290,7 +290,7 @@ names and glossary terms, missions only with what their chapter teaches.
       `input()` line; compared with the condition-first loop of `loops/while-loop`. A mission (a small menu)
 - [x] Several return values (`functions/def-and-return`): `return low, high` and `low, high = spread(...)` as a
       step-through (one tuple object comes back and is unpacked); `divmod` as the built-in example
-- [ ] Documenting and reading functions (`functions/parameters-and-arguments`): a docstring, `help()` on your
+- [x] Documenting and reading functions (`functions/parameters-and-arguments`): a docstring, `help()` on your
       own function and on `sorted` (check the output in Pyodide: `help` uses pydoc), and keyword-only
       parameters (`def f(a, *, b)`), so that a signature such as
       `sorted(iterable, /, *, key=None, reverse=False)` becomes readable

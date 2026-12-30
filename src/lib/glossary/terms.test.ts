@@ -104,6 +104,18 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 				'def add(item, items=[]):\n    items.append(item)\n    return items\n\n\nadd(1)\nprint(add(2))'
 			)
 		).toBe('[1, 2]');
+		expect(
+			py('def pay(amount, *, tip=0):\n    return amount + tip\n\n\nprint(pay(20, tip=3))')
+		).toBe('23');
+		expect(
+			runFailing('def pay(amount, *, tip=0):\n    return amount + tip\n\n\npay(20, 3)')
+				.stderr.trimEnd()
+				.split('\n')
+				.at(-1)
+		).toBe('TypeError: pay() takes 1 positional argument but 2 were given');
+		expect(py('def f():\n    """Say hi."""\n\n\nhelp(f)')).toBe(
+			'Help on function f in module __main__:\n\nf()\n    Say hi.'
+		);
 		expect(py('def f():\n    return 1, 2\n\n\nlow, high = f()\nprint(f(), low, high)')).toBe(
 			'(1, 2) 1 2'
 		);

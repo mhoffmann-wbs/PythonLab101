@@ -75,6 +75,32 @@ describe.skipIf(!hasVenvPython())('functions/parameters-and-arguments (Python in
 		expect(last.heap.map((o) => o.id).length).toBeGreaterThan(2);
 	});
 
+	it('docstring: help(area) shows the signature and the docstring; the call is unchanged', () => {
+		expect(runProgram(examples.documented).stdout).toBe(
+			'Help on function area in module __main__:\n\narea(width, height)\n' +
+				'    Return the area of a rectangle.\n\n20\n'
+		);
+	});
+
+	it('keyword-only: 20 and 23; by position it is a TypeError', () => {
+		expect(runProgram(examples.keywordOnly).stdout).toBe('20\n23\n');
+		expect(lastLine(examples.keywordOnly + '\nprint(pay(20, 3))')).toBe(
+			'TypeError: pay() takes 1 positional argument but 2 were given'
+		);
+	});
+
+	it('help(sorted) shows the signature with / and *; reverse=True gives [3, 2, 1]', () => {
+		const out = runProgram(examples.helpSorted).stdout;
+		expect(out).toContain('sorted(iterable, /, *, key=None, reverse=False)\n');
+		expect(out.endsWith('[3, 2, 1]\n')).toBe(true);
+		expect(lastLine('sorted(iterable=[3, 1, 2])')).toBe(
+			'TypeError: sorted expected 1 argument, got 0'
+		);
+		expect(lastLine('sorted([3, 1, 2], None, True)')).toBe(
+			'TypeError: sorted expected 1 argument, got 3'
+		);
+	});
+
 	it('mistakes: missing, too many, unknown keyword, positional after keyword', () => {
 		const d = 'def describe(item, quantity=1, unit="cup"):\n    return item\n\n';
 		expect(lastLine(d + 'describe()')).toBe(
