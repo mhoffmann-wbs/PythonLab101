@@ -277,7 +277,7 @@ appears. Missions use only what their chapter teaches.
       traceback as CPython, and `return` in `finally` shows the `SyntaxWarning`, then `saved`; the `is` and
       `+=` step-throughs checked at their last steps (DE, light, `W=500`; EN, wide)
 
-### Phase 8 – Everyday patterns
+### Phase 8 – Everyday patterns ✅ (2026-12-30)
 
 Taken from the backlog, again only what no module teaches yet: the small built-ins and patterns that everyday
 code (and pandas code) relies on. Same rules as Phase 7: extend existing modules, EN/DE, claims pinned, doc
