@@ -297,7 +297,9 @@ names and glossary terms, missions only with what their chapter teaches.
 - [x] Grouping (`collections/nested-data`): records into a dict of lists (`if key not in groups:` …
       `append`), the step before pandas' `groupby`; `first, *rest` unpacking (`collections/tuples`). A mission
       (group names by city)
-- [ ] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero
+- [x] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero
+      (a page with two `<Predict>`s gave two landmarks with one name: `Predict` is now labelled by its
+      title and its question)
 
 ## Risks to watch
 

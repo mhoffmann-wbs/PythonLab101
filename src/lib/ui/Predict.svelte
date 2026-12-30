@@ -36,9 +36,9 @@
 	const verdict = $derived(guess.trim() ? tidy(guess) === tidy(output) : null);
 </script>
 
-<section class="predict" aria-labelledby="{id}-title">
+<section class="predict" aria-labelledby="{id}-title {id}-question">
 	<h2 id="{id}-title">{t(lang, 'predict.title')}</h2>
-	<div class="question">{@render children()}</div>
+	<div class="question" id="{id}-question">{@render children()}</div>
 	{#if files && Object.keys(files).length}
 		<FileView heading={t(lang, 'python.files')} files={Object.entries(files)} />
 	{/if}
