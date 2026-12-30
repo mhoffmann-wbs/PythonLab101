@@ -415,4 +415,13 @@ describe.skipIf(!hasVenvPython())('glossary claims (Python in .venv)', () => {
 			"[(1, 'a'), (2, 'b')] {'a': 1, 'b': 2}"
 		);
 	});
+
+	it('is vs ==: two equal objects, None, += on a list in place', () => {
+		expect(py('a = 1000\nb = int("1000")\nprint(a == b, a is b, None is None)')).toBe(
+			'True False True'
+		);
+		expect(py('a = [1]\nb = a\nb += [2]\nprint(a, b is a)\nb = b + [3]\nprint(a, b is a)')).toBe(
+			'[1, 2] True\n[1, 2] False'
+		);
+	});
 });

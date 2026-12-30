@@ -80,6 +80,22 @@ Funktionen teilen in einem späteren Kapitel eine Liste auf dieselbe Weise.
 
 </TryThis>
 
+## `+=` ändert die Liste, `+` macht eine neue
+
+Bei einer Zahl ist `x += 1` die Kurzform von `x = x + 1`: Eine Zahl kann sich nicht ändern, also
+erzeugt Python eine neue und setzt den Namen um. Eine Liste kann sich ändern, und das macht einen
+Unterschied. `+=` ändert eine Liste **an Ort und Stelle**, wie `extend`. `plan = plan + ["thu"]` baut
+eine **neue** Liste und setzt nur den Namen `plan` um. Mit einem zweiten Namen auf der Liste kannst du
+es sehen. Drück → oder **Play**.
+
+<StepPlayer spec={specs.plusEquals} trace={traces.traces.plusEquals} />
+
+- `plan += ["wed"]` hängt `wed` an die eine Liste, die beide Namen teilen. Es entsteht keine neue
+  Liste, also zeigt auch `week` `wed`, und `plan is week` ist weiterhin `True`.
+- `plan = plan + ["thu"]` baut eine zweite Liste mit vier Elementen und setzt `plan` auf sie um.
+  `week` behält die alte Liste: Es gibt `['mon', 'tue', 'wed']` aus, und `plan is week` ist jetzt
+  `False`.
+
 ## Typische Fehler
 
 - **Glauben, `b = a` kopiere.** Es gibt einer Liste einen zweiten Namen, wie oben. Nimm `a.copy()`.
@@ -93,11 +109,15 @@ Funktionen teilen in einem späteren Kapitel eine Liste auf dieselbe Weise.
 - **Zuweisen an einen Index, den es nicht gibt.** `items[3] = 0` bei einer Liste mit einem Element
   ergibt `IndexError: list assignment index out of range`, ebenso `del items[2]`. Nimm `append`, um
   die Liste länger zu machen.
+- **`+=` mit einem Text.** `items += "jam"` fügt die Zeichen einzeln hinzu: `['milk', 'j', 'a', 'm']`,
+  denn `+=` nimmt die Elemente dessen, was es bekommt, und die Elemente eines Texts sind seine
+  Zeichen. Schreib `items.append("jam")` oder `items += ["jam"]`. (`items + "jam"` ist dagegen ein
+  `TypeError`.)
 - **Eine Liste ändern, während du sie durchläufst.** Elemente in `for item in items` zu entfernen
   überspringt Elemente: Wer `[1, 2, 3, 4]` durchläuft und jedes Element entfernt, behält
   `[2, 4]`. Durchlaufe eine Kopie (`for item in items[:]`) oder baue eine neue Liste.
 
 **Merke:** Eine Liste ist veränderbar: `items[i] = x`, `append`, `insert`, `extend`, `remove`, `pop`
 und `del` ändern sie an Ort und Stelle. `b = a` gibt einer Liste zwei Namen, eine Änderung über
-einen zeigt sich also bei beiden. `copy(),
-`list(a)`und`a[:]` machen eine neue Liste.
+einen zeigt sich also bei beiden. `a.copy()`, `list(a)` und `a[:]` machen eine neue Liste.
+`a += [x]` ändert die Liste an Ort und Stelle, `a = a + [x]` macht eine neue.

@@ -61,6 +61,38 @@ describe('lists/list-mutation step-through', () => {
 	});
 });
 
+describe('lists/list-mutation += step-through', () => {
+	const steps = traces.traces.plusEquals.steps as TraceStep[];
+	const line = (n: number) => steps.find((s) => s.event === 'line' && s.line === n)!;
+	const ref = (step: TraceStep, name: string) =>
+		(step.frames[0]!.vars.find((b) => b.name === name)!.value as { ref: number }).ref;
+	const items = (step: TraceStep, name: string) =>
+		(
+			step.heap.find((o) => o.id === ref(step, name)) as HeapObject & { items: { repr: string }[] }
+		).items.map((x) => x.repr);
+
+	it('+= changes the one shared list: no new list, week shows wed', () => {
+		expect(line(4).heap).toHaveLength(1);
+		expect(ref(line(4), 'plan')).toBe(ref(line(4), 'week'));
+		expect(items(line(4), 'week')).toEqual(["'mon'", "'tue'", "'wed'"]);
+	});
+
+	it('plan = plan + [...] builds a second list and moves only plan', () => {
+		const end = steps.at(-1)!;
+		expect(end.heap).toHaveLength(2);
+		expect(ref(end, 'week')).toBe(ref(line(4), 'week'));
+		expect(ref(end, 'plan')).not.toBe(ref(end, 'week'));
+		expect(items(end, 'week')).toEqual(["'mon'", "'tue'", "'wed'"]);
+		expect(items(end, 'plan')).toEqual(["'mon'", "'tue'", "'wed'", "'thu'"]);
+	});
+
+	it('prints True, then False', () => {
+		expect(steps.map((s) => s.out).join('')).toBe(
+			"['mon', 'tue', 'wed'] True\n['mon', 'tue', 'wed'] False\n"
+		);
+	});
+});
+
 describe.skipIf(!hasVenvPython())('lists/list-mutation (Python in .venv)', () => {
 	it('methods: the list and the popped items', () => {
 		expect(runProgram(examples.methods).stdout).toBe("['wash', 'sleep', 'walk']\nnap stretch\n");
@@ -138,5 +170,27 @@ describe.skipIf(!hasVenvPython())('lists/list-mutation (Python in .venv)', () =>
 		expect(lastLine('items = [1]\ndel items[2]')).toBe(
 			'IndexError: list assignment index out of range'
 		);
+	});
+
+	it('+=: a fresh CPython trace prints the same; += with a text adds characters; + with a text fails', () => {
+		const [trace] = traceSnippets([specs.plusEquals]);
+		expect(trace!.steps.map((s) => s.out).join('')).toBe(
+			"['mon', 'tue', 'wed'] True\n['mon', 'tue', 'wed'] False\n"
+		);
+		expect(runProgram('items = ["milk"]\nitems += "jam"\nprint(items)').stdout).toBe(
+			"['milk', 'j', 'a', 'm']\n"
+		);
+		expect(runProgram('items = ["milk"]\nitems += ["jam"]\nprint(items)').stdout).toBe(
+			"['milk', 'jam']\n"
+		);
+		expect(lastLine('items = ["milk"]\nitems = items + "jam"')).toBe(
+			'TypeError: can only concatenate list (not "str") to list'
+		);
+	});
+
+	it('takeaway: copy(), list(a) and a[:] make new lists', () => {
+		expect(
+			runProgram('a = [1]\nprint(a.copy() is a, list(a) is a, a[:] is a, a.copy() == a)').stdout
+		).toBe('False False False True\n');
 	});
 });

@@ -589,6 +589,363 @@
 			],
 			"truncated": false,
 			"error": null
+		},
+		"plusEquals": {
+			"spec": "a1a8628cddfd2fd7",
+			"steps": [
+				{
+					"event": "line",
+					"line": 1,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 1,
+							"vars": []
+						}
+					],
+					"heap": [],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 2,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 2,
+							"vars": [
+								{
+									"name": "week",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 3,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 3,
+							"vars": [
+								{
+									"name": "week",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "plan",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 4,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 4,
+							"vars": [
+								{
+									"name": "week",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "plan",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								},
+								{
+									"repr": "'wed'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 5,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 5,
+							"vars": [
+								{
+									"name": "week",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "plan",
+									"value": {
+										"ref": 1
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								},
+								{
+									"repr": "'wed'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['mon', 'tue', 'wed'] True\n",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "line",
+					"line": 6,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 6,
+							"vars": [
+								{
+									"name": "week",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "plan",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								},
+								{
+									"repr": "'wed'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								},
+								{
+									"repr": "'wed'",
+									"type": "str"
+								},
+								{
+									"repr": "'thu'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "",
+					"detail": null,
+					"retval": null
+				},
+				{
+					"event": "end",
+					"line": null,
+					"frames": [
+						{
+							"id": 1,
+							"name": "Global",
+							"line": 0,
+							"vars": [
+								{
+									"name": "week",
+									"value": {
+										"ref": 1
+									}
+								},
+								{
+									"name": "plan",
+									"value": {
+										"ref": 2
+									}
+								}
+							]
+						}
+					],
+					"heap": [
+						{
+							"id": 1,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								},
+								{
+									"repr": "'wed'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						},
+						{
+							"id": 2,
+							"type": "list",
+							"kind": "list",
+							"items": [
+								{
+									"repr": "'mon'",
+									"type": "str"
+								},
+								{
+									"repr": "'tue'",
+									"type": "str"
+								},
+								{
+									"repr": "'wed'",
+									"type": "str"
+								},
+								{
+									"repr": "'thu'",
+									"type": "str"
+								}
+							],
+							"more": 0
+						}
+					],
+					"out": "['mon', 'tue', 'wed'] False\n",
+					"detail": null,
+					"retval": null
+				}
+			],
+			"truncated": false,
+			"error": null
 		}
 	}
 }

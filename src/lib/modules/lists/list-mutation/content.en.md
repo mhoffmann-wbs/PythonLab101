@@ -78,6 +78,20 @@ share a list in the same way.
 
 </TryThis>
 
+## `+=` changes the list, `+` makes a new one
+
+For a number, `x += 1` is short for `x = x + 1`: a number can't change, so Python makes a new one and
+moves the name. A list can change, and that makes a difference. `+=` on a list changes the list
+**in place**, like `extend`. `plan = plan + ["thu"]` builds a **new** list and moves only the name
+`plan`. With a second name on the list, you can see it. Press → or **Play**.
+
+<StepPlayer spec={specs.plusEquals} trace={traces.traces.plusEquals} />
+
+- `plan += ["wed"]` adds `wed` to the one list both names share. No new list appears, so `week`
+  shows `wed` too, and `plan is week` is still `True`.
+- `plan = plan + ["thu"]` builds a second list with four items and moves `plan` to it. `week` keeps
+  the old list: it prints `['mon', 'tue', 'wed']`, and `plan is week` is now `False`.
+
 ## Common mistakes
 
 - **Thinking `b = a` copies.** It makes a second name for one list, as above. Use `a.copy()`.
@@ -91,10 +105,14 @@ share a list in the same way.
 - **Assigning to an index that does not exist.** `items[3] = 0` on a one-item list gives
   `IndexError: list assignment index out of range`, and so does `del items[2]`. Use `append` to
   make the list longer.
+- **`+=` with a text.** `items += "jam"` adds the characters one by one: `['milk', 'j', 'a', 'm']`,
+  because `+=` takes the items of what it gets, and the items of a text are its characters. Write
+  `items.append("jam")` or `items += ["jam"]`. (`items + "jam"` is a `TypeError` instead.)
 - **Changing a list while looping over it.** Removing items inside `for item in items` skips
   items: looping over `[1, 2, 3, 4]` and removing each item leaves `[2, 4]`. Loop over a copy
   (`for item in items[:]`) or build a new list instead.
 
 **Takeaway:** A list is mutable: `items[i] = x`, `append`, `insert`, `extend`, `remove`, `pop` and
 `del` change it in place. `b = a` gives one list two names, so a change through either shows in
-both. `copy(), `list(a)`and`a[:]` make a new list.
+both. `a.copy()`, `list(a)` and `a[:]` make a new list. `a += [x]` changes the list in place,
+`a = a + [x]` makes a new one.

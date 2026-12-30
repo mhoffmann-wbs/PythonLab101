@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { hasVenvPython, runProgram } from '#lib/python/testing.ts';
+import { hasVenvPython, runProgram, traceSnippets } from '#lib/python/testing.ts';
 import type { TraceStep } from '#lib/python/traceTypes.ts';
 import examples from './examples.ts';
+import specs from './traces.ts';
 import traces from './traces.generated.json';
 
 // Pins the claims content.{en,de}.md makes about the step-through, the Python panels, the Predict
@@ -20,6 +21,23 @@ describe('decisions/booleans-comparisons step-through', () => {
 
 	it('prints True', () => {
 		expect(steps.map((s) => s.out).join('')).toBe('True\n');
+	});
+});
+
+describe('decisions/booleans-comparisons is step-through', () => {
+	const steps = traces.traces.same.steps as TraceStep[];
+	const last = steps.at(-1)!;
+	const ref = (name: string) =>
+		(last.frames[0]!.vars.find((b) => b.name === name)!.value as { ref: number }).ref;
+
+	it('a and b point to two objects 1000; c points to the object of a', () => {
+		expect(last.heap.map((o) => (o as { repr: string }).repr)).toEqual(['1000', '1000']);
+		expect(ref('a')).not.toBe(ref('b'));
+		expect(ref('c')).toBe(ref('a'));
+	});
+
+	it('prints True False, then True', () => {
+		expect(steps.map((s) => s.out).join('')).toBe('True False\nTrue\n');
 	});
 });
 
@@ -56,5 +74,16 @@ describe.skipIf(!hasVenvPython())('decisions/booleans-comparisons (Python in .ve
 		);
 		expect(runProgram('print(int("5") < 5)').stdout).toBe('False\n');
 		expect(lastLine('print(true)')).toMatch(/^NameError: name 'true' is not defined\b/);
+	});
+
+	it('is: a fresh CPython trace gives the same two objects; None checks', () => {
+		const [trace] = traceSnippets([specs.same]);
+		expect(trace!.steps.map((s) => s.out).join('')).toBe('True False\nTrue\n');
+		expect(runProgram(examples.none).stdout).toBe('True\nFalse\n');
+	});
+
+	it('mistake: 0.1 + 0.2 is not 0.3, rounded it is', () => {
+		expect(runProgram(examples.floats).stdout).toBe('False\nTrue\n');
+		expect(runProgram('print(0.1 + 0.2)').stdout).toBe('0.30000000000000004\n');
 	});
 });

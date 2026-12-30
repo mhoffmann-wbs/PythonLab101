@@ -72,6 +72,28 @@ Equal speeds, three questions. What do the three lines print?
 
 </TryThis>
 
+## Same value, or same object: `is`
+
+`==` asks whether two values are **equal**. Python has a second question, `is`: do two names point to
+the **same object** in memory? Usually the answers agree, but not always. Press → or **Play**.
+
+<StepPlayer spec={specs.same} trace={traces.traces.same} />
+
+`a` points to an object `1000`. `int("1000")` makes a number from text while the program runs, so
+`b` gets a **second** object with the same value. `c = a` makes no new object: `c` points to the one
+`a` points to. The first line prints `True False`: `a` and `b` are equal but not the same object. The
+second prints `True`. `is not` asks the opposite of `is`. Both are described
+in <DocLink doc="reference:is" />.
+
+Whether two equal numbers or texts happen to be one object is up to Python, and it changes from
+case to case. So for numbers and text, always ask with `==`. `is` has one everyday use: asking
+about <DocLink doc="None" label="None" />, the value that means "nothing here". There is only one `None`
+object, and Python's style guide asks you to check for it with `is`:
+
+<PythonPanel code={examples.none} />
+
+It prints `True`, then `False`.
+
 ## Common mistakes
 
 - **`=` instead of `==`.** `height = 140` does not ask anything: it changes `height`. When you want
@@ -79,6 +101,11 @@ Equal speeds, three questions. What do the three lines print?
 - **Comparing text and numbers with `<`.** `"5" == 5` is just `False`, but `"5" < 5` stops with
   `TypeError: '<' not supported between instances of 'str' and 'int'`. If the text came from
   `input()`, convert it first: `int("5") < 5`.
+- **Comparing decimal numbers with `==`.** `0.1 + 0.2 == 0.3` is `False`, because `0.1 + 0.2` is
+  `0.30000000000000004` (the module on operators explains why). Round first: `round(x, 2)` rounds
+  `x` to two decimal places, and `round(0.1 + 0.2, 2) == 0.3` is `True`.
+- **Using `is` for numbers or text.** `a is b` can be `False` for two equal values, as in the
+  step-through. Compare values with `==`, and keep `is` for `None`.
 - **Forgetting the boundary.** Whether `>` or `>=` is right depends on the case: "older than 18"
   and "18 or older" differ for exactly one age.
 
@@ -86,4 +113,5 @@ Equal speeds, three questions. What do the three lines print?
 
 **Takeaway:** A comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) gives `True` or `False`, a value of type
 `bool`. `=` assigns, `==` asks. Case matters in strings, a string never equals a number, and
-`0 <= x < 10` chains two comparisons.
+`0 <= x < 10` chains two comparisons. `is` asks whether two names point to the same object: use it
+for `None`, and `==` for everything else. Round decimal numbers before comparing them with `==`.

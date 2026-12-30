@@ -248,9 +248,14 @@ appears. Missions use only what their chapter teaches.
       swap with a tuple; so a section on multiple assignment (`width, height = 4, 3`), the swap step-through (the
       same two objects, the arrows trade places), the two-line swap that fails (`coffee coffee`) and the
       `ValueError` for too many values; the glossary's unpacking term links the module
-- [ ] Memory pitfalls: `is` vs. `==` (`decisions/booleans-comparisons`, with `is None` as the one common use);
+- [x] Memory pitfalls: `is` vs. `==` (`decisions/booleans-comparisons`, with `is None` as the one common use);
       `0.1 + 0.2 == 0.3` is `False`; `items += [...]` changes the list in place while `items = items + [...]`
-      builds a new one, as a step-through with an alias (`lists/list-mutation`)
+      builds a new one, as a step-through with an alias (`lists/list-mutation`) (2026-12-30): an `is`
+      step-through (`int("1000")` is a second object `1000`, so `a == b` but not `a is b`), `is None` with
+      PEP 8's rule; the float trap as a mistake with `round(x, 2)` (operators already explains the binary
+      reason); a `+=` / `+` step-through (`plan is week` True, then False), `items += "jam"` adds characters;
+      the list-mutation takeaway's broken backticks fixed; doc name `reference:is`; glossary: `is` (identity),
+      augmented assignment on lists
 - [ ] Error pages: a doc link per exception type (`library/exceptions.html#NameError` etc. in `python.ts`) in
       `start/reading-error-messages` and chapter 8; `raise … from error` and `return` inside `finally` as a
       pitfall (`craft/else-finally-custom`)
@@ -284,7 +289,7 @@ appears. Missions use only what their chapter teaches.
   (stdlib chapter).
 - `values/numbers-bits-notation`: `permissions |= write` / `&= ~write` as rebinding; `format(n, "08b")`; two's
   complement for `~x`.
-- `decisions/booleans-comparisons`: `in`.
+- `decisions/booleans-comparisons`: `in`; `is` with a list (after chapter 5).
 - `decisions/if-else`: checking `input()` text with `==`.
 - `decisions/elif-chains`: a ticket price by age; a menu choice from `input()`.
 - `decisions/nested-and-compound`: the leap-year rule; `in` with a tuple instead of `x == 1 or x == 2`.

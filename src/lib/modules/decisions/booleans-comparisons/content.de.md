@@ -73,6 +73,30 @@ Gleiche Geschwindigkeiten, drei Fragen. Was geben die drei Zeilen aus?
 
 </TryThis>
 
+## Gleicher Wert oder dasselbe Objekt: `is`
+
+`==` fragt, ob zwei Werte **gleich** sind. Python hat eine zweite Frage, `is`: Zeigen zwei Namen auf
+**dasselbe Objekt** im Speicher? Meist stimmen die Antworten überein, aber nicht immer. Drück → oder
+**Play**.
+
+<StepPlayer spec={specs.same} trace={traces.traces.same} />
+
+`a` zeigt auf ein Objekt `1000`. `int("1000")` macht während des Programmlaufs aus Text eine Zahl,
+also bekommt `b` ein **zweites** Objekt mit demselben Wert. `c = a` erzeugt kein neues Objekt: `c`
+zeigt auf das, auf das `a` zeigt. Die erste Zeile gibt `True False` aus: `a` und `b` sind gleich,
+aber nicht dasselbe Objekt. Die zweite gibt `True` aus. `is not` fragt das Gegenteil von `is`. Beide
+sind in <DocLink doc="reference:is" /> beschrieben.
+
+Ob zwei gleiche Zahlen oder Texte zufällig ein einziges Objekt sind, entscheidet Python, und das
+ändert sich von Fall zu Fall. Frag bei Zahlen und Text also immer mit `==`. `is` hat einen
+alltäglichen Einsatz: die Frage nach <DocLink doc="None" label="None" />, dem Wert, der „hier ist
+nichts“ bedeutet. Es gibt nur ein einziges `None`-Objekt, und Pythons Stilrichtlinie verlangt, mit
+`is` danach zu fragen:
+
+<PythonPanel code={examples.none} />
+
+Es gibt `True` aus, dann `False`.
+
 ## Typische Fehler
 
 - **`=` statt `==`.** `height = 140` fragt nichts: Es ändert `height`. Willst du die Antwort, schreib
@@ -80,6 +104,11 @@ Gleiche Geschwindigkeiten, drei Fragen. Was geben die drei Zeilen aus?
 - **Text und Zahlen mit `<` vergleichen.** `"5" == 5` ist einfach `False`, aber `"5" < 5` bricht mit
   `TypeError: '<' not supported between instances of 'str' and 'int'` ab. Stammt der Text aus
   `input()`, wandle ihn zuerst um: `int("5") < 5`.
+- **Dezimalzahlen mit `==` vergleichen.** `0.1 + 0.2 == 0.3` ist `False`, denn `0.1 + 0.2` ist
+  `0.30000000000000004` (das Modul über Operatoren erklärt, warum). Runde vorher: `round(x, 2)` rundet
+  `x` auf zwei Nachkommastellen, und `round(0.1 + 0.2, 2) == 0.3` ist `True`.
+- **`is` für Zahlen oder Text benutzen.** `a is b` kann für zwei gleiche Werte `False` sein, wie in der
+  Schritt-für-Schritt-Ansicht. Vergleiche Werte mit `==`, und heb dir `is` für `None` auf.
 - **Die Grenze vergessen.** Ob `>` oder `>=` richtig ist, hängt vom Fall ab: „älter als 18“ und
   „18 oder älter“ unterscheiden sich in genau einem Alter.
 
@@ -87,4 +116,6 @@ Gleiche Geschwindigkeiten, drei Fragen. Was geben die drei Zeilen aus?
 
 **Merke:** Ein Vergleich (`==`, `!=`, `<`, `<=`, `>`, `>=`) ergibt `True` oder `False`, einen Wert vom
 Typ `bool`. `=` weist zu, `==` fragt. In Strings zählt die Schreibweise, ein String ist nie gleich
-einer Zahl, und `0 <= x < 10` verkettet zwei Vergleiche.
+einer Zahl, und `0 <= x < 10` verkettet zwei Vergleiche. `is` fragt, ob zwei Namen auf dasselbe
+Objekt zeigen: Nimm es für `None` und `==` für alles andere. Runde Dezimalzahlen, bevor du sie mit
+`==` vergleichst.

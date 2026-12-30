@@ -20,5 +20,10 @@ limit = 80
 print(speed < limit)
 print(speed <= limit)
 print(speed == limit)`,
-	mixed: String.raw`print("5" < 5)`
+	mixed: String.raw`print("5" < 5)`,
+	none: String.raw`answer = None
+print(answer is None)
+print(answer is not None)`,
+	floats: String.raw`print(0.1 + 0.2 == 0.3)
+print(round(0.1 + 0.2, 2) == 0.3)`
 };

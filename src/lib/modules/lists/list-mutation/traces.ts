@@ -13,5 +13,15 @@ playlist[0] = "opener"
 print(saved)
 print(playlist)
 print(alias)`
+	},
+	// `+=` changes the shared list in place; `plan = plan + [...]` builds a new list and moves only
+	// `plan`, so `week` stays behind.
+	plusEquals: {
+		code: String.raw`week = ["mon", "tue"]
+plan = week
+plan += ["wed"]
+print(week, plan is week)
+plan = plan + ["thu"]
+print(week, plan is week)`
 	}
 } satisfies Record<string, TraceSpec>;

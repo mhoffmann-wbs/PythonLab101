@@ -555,6 +555,11 @@ export const pythonDocs = {
 		'guide'
 	],
 	'reference:comparisons': ['reference/expressions.html#comparisons', 'Comparisons', 'guide'],
+	'reference:is': [
+		'reference/expressions.html#identity-comparisons',
+		'Identity comparisons',
+		'guide'
+	],
 	'reference:boolean': [
 		'reference/expressions.html#boolean-operations',
 		'Boolean operations',

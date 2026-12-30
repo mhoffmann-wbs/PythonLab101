@@ -260,6 +260,17 @@ export const terms: GlossaryTerm[] = [
 		see: ['return-value']
 	},
 	{
+		id: 'identity',
+		term: { en: 'is (identity)', de: 'is (Identität)' },
+		definition: {
+			en: 'a is b asks whether two names point to the same object; a == b asks whether the values are equal. Two equal values can be two objects. Use is for None (x is None), == for everything else.',
+			de: 'a is b fragt, ob zwei Namen auf dasselbe Objekt zeigen; a == b fragt, ob die Werte gleich sind. Zwei gleiche Werte können zwei Objekte sein. Nimm is für None (x is None), == für alles andere.'
+		},
+		modules: ['decisions/booleans-comparisons', 'lists/list-mutation'],
+		docs: ['reference:is'],
+		see: ['none', 'object', 'alias']
+	},
+	{
 		id: 'expression',
 		term: { en: 'expression', de: 'Ausdruck' },
 		definition: {
@@ -307,10 +318,10 @@ export const terms: GlossaryTerm[] = [
 		id: 'augmented-assignment',
 		term: { en: 'augmented assignment', de: 'erweiterte Zuweisung' },
 		definition: {
-			en: 'count += 1 is short for count = count + 1: the name moves to the new value. -=, *= and the others work the same way.',
-			de: 'count += 1 ist kurz für count = count + 1: Der Name wandert zum neuen Wert. -=, *= und die anderen funktionieren genauso.'
+			en: 'count += 1 is short for count = count + 1: the name moves to the new value. -=, *= and the others work the same way. On a list, += changes the list in place instead, like extend.',
+			de: 'count += 1 ist kurz für count = count + 1: Der Name wandert zum neuen Wert. -=, *= und die anderen funktionieren genauso. Bei einer Liste ändert += dagegen die Liste an Ort und Stelle, wie extend.'
 		},
-		modules: ['values/operators-and-expressions'],
+		modules: ['values/operators-and-expressions', 'lists/list-mutation'],
 		docs: ['reference:augmented-assignment'],
 		see: ['assignment']
 	},
