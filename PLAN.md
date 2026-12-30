@@ -272,6 +272,10 @@ appears. Missions use only what their chapter teaches.
       points ahead (the books by year); `DictWriter` (`fieldnames`, `writeheader`, `writerows`; a missing key
       is an empty value, an extra key a `ValueError`); `ensure_ascii=False` (`\u00fc` vs. `ü`, both load
       back the same, files with `encoding="utf-8"`)
+- [x] Final pass: check / lint / test, both languages, both themes, `W=500`, a11y audit at zero (2026-12-30):
+      axe `{}` on all pages in light and dark; in Pyodide the `raise … from` panel shows the same chained
+      traceback as CPython, and `return` in `finally` shows the `SyntaxWarning`, then `saved`; the `is` and
+      `+=` step-throughs checked at their last steps (DE, light, `W=500`; EN, wide)
 
 ## Risks to watch
 
